@@ -40,9 +40,9 @@ bloque la synchronisation. Les versions internes identifient les bases amont,
 pas de nouvelles releases de ces dépôts. Le commit du plugin identifie la
 variante complète. Aucun dépôt amont n'est modifié.
 
-DSI 0.2.2 est figé à `252fd0d7abd8bb064ff31133003f92a1bd5b3813` :
-sélection runtime de #11, sans cache de valeurs. DPO 0.2.3 est figé à
-`5b338627cd2b503bec919e20f2b23424875d494c`. Les épingles courantes font foi
+DSI 0.3.0 est figé à `739dc136053821fd54273ec80dc8626f0116b830` :
+même sélection runtime que la 0.2.2, sans cache de valeurs. DPO 0.2.4 est figé à
+`95fce20b307418e61d9000a8473fe61c95665ed7`. Les épingles courantes font foi
 dans `upstream.json`.
 Les renvois DCP, les STOP et l'abstention sans source primaire sont conservés ;
 les transferts imposent l'activation effective et une attribution persistante.

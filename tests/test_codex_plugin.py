@@ -456,8 +456,8 @@ class CodexPluginTests(unittest.TestCase):
         pinned = load_json("upstream.json")["skills"]
         self.assertIn("dcp-fpt", pinned)
         self.assertIn("dsi-fpt", pinned)
-        # ADR 0040 : DCP 0.2.2 au commit de preuve 86d9896 ; DSI 0.2.2 (veille 2026-11-03).
-        self.assertEqual(pinned["dsi-fpt"]["commit"], "252fd0d7abd8bb064ff31133003f92a1bd5b3813")
+        # ADR 0040 : DCP 0.2.2 au commit de preuve 86d9896 ; DSI 0.3.0 (routage des enregistrements, 2026-12-07).
+        self.assertEqual(pinned["dsi-fpt"]["commit"], "739dc136053821fd54273ec80dc8626f0116b830")
         self.assertEqual(pinned["dcp-fpt"]["commit"], "86d9896a9e72f0e5e9a5700e813ea60034f2191f")
         self.assert_dcp_source_l24(pinned["dcp-fpt"])
         dcp = (ROOT / "skills/dcp-fpt/SKILL.md").read_text(encoding="utf-8")

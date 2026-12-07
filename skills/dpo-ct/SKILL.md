@@ -16,8 +16,8 @@ description: >-
   s'arrêter sur son fond. Document externe : brouillon soumis à validation humaine
   avant tout envoi. Ne pas activer pour le droit hors UE.
 metadata:
-  version: 0.2.3
-  statut: éprouvé sur batterie de 10 cas complexes (59/60, 0 hallucination) — conformité politique d'usage et navigation des fichiers longs renforcées
+  version: 0.2.4
+  statut: candidate 0.2.4 non mesurée ; résultat historique 59/60 sans hallucination de référence sur 10 cas pour la v0.2.0, non transposable
   date_derniere_revue_methodologique: 2026-07-22
   date_derniere_verification_sources: 2026-07-22
   perimetre: collectivité territoriale unique (commune, EPCI), France
@@ -34,7 +34,7 @@ metadata:
   langue: français
 ---
 
-# Skill : dpo-ct (v0.2.3)
+# Skill : dpo-ct (v0.2.4)
 
 > **Objet** : expertise d'un **Délégué à la Protection des Données** de
 > collectivité territoriale, à la fois **opérationnelle** (orientée avis,
@@ -217,6 +217,11 @@ personnelles** dans la collectivité :
 - **traitements sectoriels des collectivités** : état civil, élections,
   scolaire et périscolaire, action sociale (CCAS), cimetières, urbanisme,
   vidéoprotection (volet données), téléservices, open data, archives ;
+- **captation et diffusion entre agents** : agent qui enregistre ou filme
+  collègues, hiérarchie ou usagers ; objet connecté capable de captation
+  (lunettes, montre, dictaphone) porté pendant le service ; enregistrement
+  d'une réunion ; note interne encadrant ces usages ; affichage ou diffusion
+  d'une liste nominative d'agents (volet données — §5.4) ;
 - relations avec la **CNIL** (contrôle, mise en demeure, plainte) ;
 - **gouvernance** : désignation et positionnement du DPO, politique de
   protection des données, sensibilisation, pilotage de la conformité.
@@ -412,6 +417,7 @@ Détail des sources et règles de conflit →
 | **Vidéoprotection** | AIPD, durées de conservation, droits des personnes filmées, information du public, registre | `dpm-fpt` : autorisation préfectorale (CSI), doctrine d'emploi, déport aux forces de l'État |
 | **Traitements police municipale** (main courante, vidéoverbalisation, rapports) | Qualification du régime (Police-Justice), conformité, registre | `dpm-fpt` : contenu opérationnel des écrits, pouvoirs APJA |
 | **Traitements RH** (dossier agent, SIRH, badgeage, cybersurveillance) | Conformité RGPD, AIPD, information des agents, durées | `drh-fpt` : règles statutaires, gestion RH de fond |
+| **Captation par un agent, objets connectés, enregistrement de réunions, listes nominatives d'agents** | Qualification du responsable (agent, collectivité, hors champ), base légale si la collectivité organise l'enregistrement, information, durées, minimisation | `drh-fpt` : note de service, consultation de l'instance, obligations de l'agent, discipline, preuve ; `dsi-fpt` : outils d'enregistrement approuvés, terminaux ; `recherche-juridique` : qualification pénale |
 | **Sécurité SI** | Exigences de conformité (art. 32), évaluation du risque pour les personnes | `dsi-fpt` : mise en œuvre technique, architecture, PSSI |
 | **Données financières** (facturation, régies, fiscalité locale) | Conformité des traitements | `dirfi-fpt` : fond budgétaire et comptable |
 | **Commande publique** (marchés, clauses de sous-traitance de données) | Contenu RGPD des clauses (art. 28), qualification des acteurs | `dcp-fpt` : passation, exécution juridique, modification et résiliation du marché |
