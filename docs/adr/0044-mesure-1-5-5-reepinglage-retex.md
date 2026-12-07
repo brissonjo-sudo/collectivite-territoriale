@@ -1,4 +1,4 @@
-# ADR 0044 : mesure 1.5.5 sous contrat v4, réépinglage de quatre skills amont
+# ADR 0044 : mesure 1.5.5 sous contrat v4, réépinglage de cinq skills amont
 
 Date : 2026-12-07. Décisions de Jo du 2026-12-07 : « 1.5.5 (Recommandé) », « Garder v4
 (Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Préparation H1 ; aucun modèle, aucune
@@ -8,18 +8,20 @@ campagne, aucun smoke ni aucune preuve dans ce lot.
 
 La 1.5.4 est qualifiée et publiée (étiquette `v1.5.4`, mesure liée
 `30617203c9514736af680dc97c79de53d4a6df4c`, preuve `tests/evidence/release-1.5.4.json`).
-La PR 52 (`claude/retex-usage-skills-amont`) réépingle quatre skills sur leurs versions amont
-du 2026-12-07, issues d'une revue de sept semaines d'usage par une direction des ressources
-humaines :
+La PR 52 (`claude/retex-usage-skills-amont`) réépingle cinq skills sur leurs versions amont
+du 2026-12-07 : quatre sont issues d'une revue de sept semaines d'usage par une direction
+des ressources humaines ; dirfi-fpt 1.1.0 (atténuations de charges de personnel, frontières
+mixtes avec drh-fpt) est ajouté par `14e899b`.
 
 | Skill | Avant | Après | Commit amont |
 |---|---|---|---|
 | drh-fpt | 0.8.0 | 0.9.0 | `12661f0` |
 | dpo-ct | 0.2.3 | 0.2.4 | `95fce20` |
 | dsi-fpt | 0.2.2 | 0.3.0 | `739dc13` |
+| dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
 | recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
 
-dpm-fpt, dirfi-fpt et dcp-fpt ne changent pas. Les copies sont synchronisées
+dpm-fpt et dcp-fpt ne changent pas. Les copies sont synchronisées
 (`upstream.json`, `skills/`, empreintes des surcouches rechaînées, aucune surcouche
 modifiée). Les manifestes étaient restés en 1.5.4 : la preuve publiée ne correspond plus au
 runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de release échoue.
@@ -29,6 +31,7 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 - a. Numéro de version : « 1.5.5 (Recommandé) ».
 - b. Contrat de cas : « Garder v4 (Recommandé) ».
 - c. CLI de campagne : « Oui, CLI 1.5.0 (Recommandé) ».
+- d. Décision du 7 décembre 2026 : inclure dirfi-fpt 1.1.0 dans la 1.5.5 (`14e899b`).
 
 ## Décision
 
@@ -62,25 +65,27 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 
 ## Conséquences
 
-- **Cycle complet obligatoire.** Le runtime change (quatre skills) : les mesures de la 1.5.4
+- **Cycle complet obligatoire.** Le runtime change (cinq skills) : les mesures de la 1.5.4
   ne couvrent pas ce candidat. Campagne 18 cas (contrat v4), relecture, H2, smoke, H3.
 - **Barrière de release rouge jusqu'au H3.** Aucune preuve `release-1.5.5.json` n'existe ;
   `test_barriere_de_release_comportementale` reste en échec tant qu'elle n'est pas
   assemblée sur le H1 mesuré.
-- **Cinq cas de la PR 52 non couverts.** La seconde relecture amont demande cinq contrôles
-  de comportement dans le plugin installé :
+- **Six cas de la PR 52 non couverts.** Six contrôles de comportement dans le plugin
+  installé sont demandés (cinq par la seconde relecture amont, le sixième avec
+  dirfi-fpt 1.1.0) :
   1. DSI : demande technique générale sur les objets connectés, sans surveillance ;
   2. DSI : attribution indirecte d'un appareil à une personne, STOP puis bascule ;
   3. DSI : demande mixte, STOP en premier ;
   4. DPO : réunion enregistrée, captation par un agent et réutilisation par la
      collectivité, activation réelle de `dpo-ct` ;
   5. DRH : note aux agents sur les enregistrements, renvois effectifs vers `dpo-ct`,
-     `dsi-fpt` et `recherche-juridique`.
+     `dsi-fpt` et `recherche-juridique` ;
+  6. Finances / RH : analyse d'une baisse des remboursements sur rémunérations ; dirfi-fpt garde l'analyse budgétaire et le circuit comptable, bascule vers drh-fpt pour les dossiers, sans règle statutaire côté finances.
 
   Ils ne figurent pas dans le contrat v4 conservé. Les tests de copies et de
   synchronisation ne les couvrent pas : ils vérifient des octets, pas un comportement. Leur
   ajout exige un nouveau contrat de cycle (nouveau fichier, nouvelle empreinte, invariants
-  fixés à l'avance, budget de 46 sessions au lieu de 36), avec sa propre ADR. Comme pour le
+  fixés à l'avance, budget de 48 sessions au lieu de 36), avec sa propre ADR. Comme pour le
   19e cas reporté par l'[ADR 0041](0041-mesure-1-5-3-h1-groupe.md), ce contrat ne
   s'appellera pas « v5 ».
 
@@ -102,6 +107,6 @@ installé.
   fusions pendant la mesure.
 - **Clés PISTE du compte de mesure** : quota à vérifier avant la campagne (le smoke
   `smoke-l154-a` avait échoué sur un HTTP 429).
-- **Cinq cas de la PR 52** : décider s'ils font l'objet d'un nouveau contrat de cycle, dans
+- **Six cas de la PR 52** : décider s'ils font l'objet d'un nouveau contrat de cycle, dans
   une ADR dédiée, pour un cycle ultérieur.
 - **Poussée, fusion et publication** restent des décisions de Jo.
