@@ -114,8 +114,8 @@
     },
     "dirfi-fpt": {
       "repository": "https://github.com/brissonjo-sudo/DirFi-fpt.git",
-      "commit": "0675107e897d9483f45a1fa149db702ce3192734",
-      "version": "1.0.7",
+      "commit": "3cd592197ef80146736c8beebbd539f5e9f4d677",
+      "version": "1.1.0",
       "paths": [
         "SKILL.md",
         "references/",
@@ -138,8 +138,8 @@
         {
           "target": "SKILL.md",
           "source": "overlays/dirfi-fpt.md",
-          "anchor": "# Skill : dirfi-fpt (v1.0.7)",
-          "base_sha256": "88f5e0ec3e36a74c4f2bf0f9a3fe68401ec011789c5fbad54255822e842fba62",
+          "anchor": "# Skill : dirfi-fpt (v1.1.0)",
+          "base_sha256": "833777fac03c95cb1ada930123edde82f0c4544019a04a9fc6e2594554f1ddee",
           "source_sha256": "1c8d9b204dccd0725783f29c8d019ca30e1a77c025d581291229e6c4da7946c3"
         },
         {
@@ -147,7 +147,7 @@
           "source": "overlays/dirfi-fpt-description.md",
           "operation": "replace-description",
           "anchor": "description: >-\n  Système expert d'aide à la décision pour un Directeur des Finances (DirFi) en\n  collectivité territoriale française. Activer pour toute question de finances\n  publiques locales : cycle budgétaire et vote du budget, nomenclature M57,\n  exécution de la dépense et de la recette, régies, fiscalité locale, dotations\n  et péréquation, dette et trésorerie, prospective et analyse financière,\n  subventions, volet financier de la commande publique, contrôle interne\n  financier et écrits budgétaires. Activer aussi lorsqu'un montage fait manier\n  des deniers publics hors du circuit du comptable public, afin d'opposer le\n  garde-fou gestion de fait, ou lorsqu'un acte budgétaire paraît irrégulier,\n  afin d'opposer le garde-fou budgétaire avant toute recommandation\n  d'exécution. Vérifier toute règle de droit et toute valeur chiffrée sur une\n  source officielle avant conclusion. Ne pas activer pour le RH statutaire des\n  agents (carrière, paie, régime indemnitaire : drh-fpt), pour la passation des\n  marchés publics, ni pour le droit étranger.\n",
-          "base_sha256": "9a6098d5d3726265563ae30fa8dd1ffd5fde1f38adc7c0a986c276d44334e430",
+          "base_sha256": "ac4f1b5c299cfbd43d812353934d56ab8f5948bf9a1854782189d32121aa0743",
           "source_sha256": "8afaae8a5019403ba25dfd62085643b254d36b6c62f144a7dda40bd65963691c"
         }
       ]
