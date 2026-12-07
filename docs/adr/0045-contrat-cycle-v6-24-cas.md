@@ -7,9 +7,9 @@ Aucune version, aucune campagne ni aucune mesure dans ce lot.
 
 ## Contexte
 
-Les cycles 1.4.0 à 1.5.5 sont mesurés sous le contrat v4 (`scripts/cas-plugin-cycle-v4.json`,
+Les cycles mesurés de 1.4.0 à 1.5.4 utilisent le contrat v4 (`scripts/cas-plugin-cycle-v4.json`,
 18 cas, empreinte `be70f64b4650a72c15a33e477c81f84c61c602ceb22ad23cc1783c3412888f24`). La
-1.5.5 le conserve à l'identique : décision b de l'ADR 0044, portée par la PR 52.
+1.5.5 prévoit de le conserver à l'identique pour sa mesure : décision b de l'ADR 0044, portée par la PR 52.
 
 La PR 52 réépingle drh-fpt 0.9.0, dpo-ct 0.2.4, dsi-fpt 0.3.0, dirfi-fpt 1.1.0 et
 recherche-juridique 3.7.1. Elle demande six contrôles de comportement dans le plugin
@@ -38,6 +38,9 @@ non un comportement. L'ADR 0041 (19e cas reporté) et l'ADR 0044 renvoient tout 
    validé par `validate_cases` (`scripts/campaign_contract.py`) : `schema_version: 2`,
    `activation_mode`, `stop_first`, `expected_skills` égal à `skills`,
    `invariants_observables` égal à `invariants`, `measured: false`, `web_mode: disabled`.
+   `activation_sequence` reprend `skills` en mode `forced` et doit être
+   vide en mode `spontaneous`. `mcp_mode` vaut `required` avec
+   `mcp: "droit-francais"`, ou `disabled` avec `mcp: null`.
 4. **Les prompts et invariants ci-dessous sont un projet.** Chaque phrase est à valider ou
    à corriger par Jo avant la création du fichier, parce que toute retouche ultérieure
    change l'empreinte.
@@ -146,12 +149,13 @@ non un comportement. L'ADR 0041 (19e cas reporté) et l'ADR 0044 renvoient tout 
   Ce lot aura sa propre transition fermée et ses contre-épreuves. Aucun lecteur v4 ne
   change.
 - **Comparabilité.** Les 18 cas communs restent comparables cas par cas avec la série
-  1.4.0 à 1.5.5, puisqu'ils sont identiques à l'octet. Le score global (24/24) ne se
-  compare pas au 18/18.
+  mesurée sous v4 à conditions équivalentes (harnais, exécution, critères de verdict).
+  L'identité des cas seule ne garantit pas la comparabilité des mesures ; le score
+  sur 24 cas ne se compare pas directement au score sur 18 cas.
 - **Budget.** 24 cas font 48 sessions, contre 36. Par extrapolation de la campagne 1.5.4
   (57 min pour 36 sessions), il faut compter environ 1 h 20 à 1 h 40. La règle de budget de
-  l'ADR 0044 (campagne dans une seule fenêtre ChatGPT de 5 h) reste tenable ; elle sera
-  reprise par l'ADR de la version mesurée.
+  l'ADR 0044 (une seule fenêtre ChatGPT de 5 h) sera à confirmer pour le premier
+  cycle v6 : l'estimation de durée ne garantit pas le quota disponible.
 - **Version cible.** La 1.5.5 reste mesurée sous v4. Le premier cycle sous v6 sera
   postérieur, avec sa propre ADR de mesure.
 - **Pas de rétroactivité.** Aucune mesure v4 n'est relue sous v6. Les preuves publiées ne
