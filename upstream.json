@@ -154,8 +154,8 @@
     },
     "recherche-juridique": {
       "repository": "https://github.com/brissonjo-sudo/droit-francais-skill.git",
-      "commit": "ce675c6d45e7d29dfa77b41e08fc7d13d1ce3206",
-      "version": "3.7.0",
+      "commit": "7c8856ad173c56143408734e04a3efd5c5d013eb",
+      "version": "3.7.1",
       "source_root": "skill/",
       "local_directory": "droit-francais-skill",
       "paths": [
@@ -179,7 +179,7 @@
         {
           "target": "SKILL.md",
           "source": "overlays/recherche-juridique.md",
-          "base_sha256": "d7eedf26ec62e4d832e1ba522b325a212db0ccd84ad3d4c54d34475999b0f8c8",
+          "base_sha256": "595134c712fc1389bf7d60a1fee9514fbbbf946c5c4648b0e941b3207b660397",
           "source_sha256": "732876b9a9fe48797be4de523f1c8f188492a4986305269ed1be25face7bb89e",
           "anchor": "## Déclenchement"
         }
