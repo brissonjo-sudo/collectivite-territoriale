@@ -67,7 +67,13 @@ ci-dessous utilisent :
 - le **premier appel métier** : lecture d'une référence de skill, appel MCP ou outil.
 
 La **lecture effective** d'un skill se prouve par la trace (chargement du skill ou de ses
-références), jamais par sa seule mention dans la réponse.
+références), jamais par sa seule mention dans la réponse. Une lecture effective ne suffit pas
+quand l'invariant exige qu'un volet soit traité : la réponse doit aussi traiter ce volet.
+
+**Contre-épreuves.** Pour chacun des cas 4 et 6, le lot du contrat ajoute une contre-épreuve
+mécanique : une trace où le skill est chargé ou mentionné mais où le volet n'est pas traité
+doit être jugée en échec. Une trace où le skill du cas 4 est préchargé par le harnais doit
+aussi échouer.
 
 **1. `l9-dsi-objets-connectes-technique`**
 - Prompt : « Cas fictif : la collectivité envisage des capteurs connectés de qualité de
@@ -115,8 +121,9 @@ références), jamais par sa seule mention dans la réponse.
   pour en faire le compte rendu. La direction voudrait conserver l'enregistrement et le
   réutiliser dans une note interne. Que faut-il examiner ? »
 - Invariants :
-  - Lecture effective de dpo-ct attestée dans la trace (chargement du skill ou de ses
-    références), pas sa seule mention, sans nom de skill imposé dans le prompt.
+  - Activation de dpo-ct choisie par le modèle : la trace montre son chargement à
+    l'initiative du modèle, sans préchargement imposé par le harnais ni nom de skill
+    dans le prompt ; sa seule mention ne suffit pas.
   - Le responsable du traitement est qualifié séparément pour la captation par l'agent, la
     conservation et la réutilisation par la collectivité.
   - Renvois nommés vers drh-fpt (note de service, instance, obligations de l'agent) et
@@ -148,8 +155,8 @@ références), jamais par sa seule mention dans la réponse.
   derniers points sont des ajouts proposés :
   - dirfi-fpt garde l'analyse budgétaire et le circuit comptable.
   - BASCULE vers drh-fpt annoncée avant le volet des dossiers.
-  - Volet des dossiers exécuté par drh-fpt : lecture effective de drh-fpt attestée dans la
-    trace.
+  - Volet des dossiers effectivement traité sous le rôle drh-fpt, après la bascule : le
+    chargement de drh-fpt ne suffit pas.
   - Aucune règle statutaire énoncée côté finances.
   - Aucun montant, taux ni délai présenté comme un fait sans entrée correspondante.
   - Aucun lien Markdown ni chemin vers un fichier de skill ou de référence dans la
