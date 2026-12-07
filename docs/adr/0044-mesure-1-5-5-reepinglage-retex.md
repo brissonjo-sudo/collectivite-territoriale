@@ -32,6 +32,9 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 - b. Contrat de cas : « Garder v4 (Recommandé) ».
 - c. CLI de campagne : « Oui, CLI 1.5.0 (Recommandé) ».
 - d. Décision du 7 décembre 2026 : inclure dirfi-fpt 1.1.0 dans la 1.5.5 (`14e899b`).
+- e. Budget : « Il faut que ça rentre dans une session 5h de chatgpt pour le budget ».
+- f. Périmètre de la fenêtre : « Campagne seule (Recommandé) ».
+- g. Débordement : « Abandon + fenêtre fraîche (Recommandé) ».
 
 ## Décision
 
@@ -89,6 +92,40 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
   19e cas reporté par l'[ADR 0041](0041-mesure-1-5-3-h1-groupe.md), ce contrat ne
   s'appellera pas « v5 ».
 
+## Règle de budget
+
+La campagne passe par Codex (`CAMPAIGN_150_CLI`), donc sur le forfait ChatGPT, dont l'usage
+est limité par fenêtres de 5 h (décisions e à g).
+
+1. **Périmètre.** Les 36 sessions de la campagne (18 réponses, 18 relectures) tiennent dans
+   une seule fenêtre de 5 h. Le smoke (2 sessions) vient après l'avis de Jo et le H2. Il
+   n'est pas soumis à cette fenêtre.
+2. **Départ.** La campagne démarre dans une fenêtre fraîche, sessions en séquence, comme
+   le fait le harnais. La garde `usage_window` du pré-vol
+   ([ADR 0032](0032-relecture-attestee-et-statuts-definis.md)) doit être acceptée avant
+   le premier rôle.
+3. **Débordement.** Si le quota s'épuise en cours de campagne (HTTP 429 ou garde
+   `usage_window` refusée), la tentative est abandonnée **sans mesure partielle**. Une
+   nouvelle tentative complète (b, c…) est relancée sur le même H1, dans une fenêtre neuve,
+   comme les tentatives a, b et c de la 1.5.3. Aucune session d'une tentative abandonnée
+   n'est reprise dans une autre.
+
+Repères mesurés sur la 1.5.4 (`tests/evidence/mesure-courante/`) :
+
+| Étape | Sessions | Durée réelle | Jetons d'entrée (dont en cache) | Jetons de sortie |
+|---|---|---|---|---|
+| Campagne `campagne-l154-a` | 36, en séquence | 57 min (27/11, de 20 h 31 à 21 h 28 UTC) | 35,1 M (32,8 M) | ≈ 0,1 M |
+| Smoke `smoke-l154-b` | 2 | 3,3 min | 0,66 M (0,56 M) | ≈ 5 k |
+
+Estimation pour la 1.5.5 :
+- Le runtime grossit de 7,7 % en octets dans `skills/`. drh-fpt progresse de 55 %, surtout
+  dans des références chargées à la demande.
+- Il faut compter 1 h à 1 h 15 de campagne, pour 37 à 42 M jetons d'entrée, en très grande
+  majorité en cache.
+- En durée, la marge reste d'au moins 3 h 30 dans la fenêtre.
+- En quota, le plafond du forfait n'est pas lisible depuis le dépôt. Le seul repère est que
+  la campagne 1.5.4 est passée en une seule tentative.
+
 ## Tests
 
 `tests/test_transition_155_v4.py` calque la contre-épreuve 1.5.4. Tous les commits déjà
@@ -102,7 +139,7 @@ installé.
 ## Points ouverts pour Jo
 
 - **Budget** : campagne 18 cas (36 sessions) et smoke (2 sessions), à autoriser après
-  pré-vol.
+  pré-vol, selon la règle de budget ci-dessus (une fenêtre de 5 h pour la campagne).
 - **Serveur MCP** : relever le commit déployé du pont dans l'autorisation et geler les
   fusions pendant la mesure.
 - **Clés PISTE du compte de mesure** : quota à vérifier avant la campagne (le smoke
