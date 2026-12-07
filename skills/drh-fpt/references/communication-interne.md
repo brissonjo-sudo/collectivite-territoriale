@@ -38,10 +38,14 @@ de changement.
 - Certaines productions RH doivent être **portées à la connaissance des agents**
   (ex. **LDG**, **RSU**, dispositifs **PSC**). La communication interne est le
   vecteur de cette obligation : vérifier ce qui doit être diffusé et selon
-  quelles modalités. Exemple d'actualité immédiate : la **participation
-  employeur PSC santé** est obligatoire depuis le **1er janvier 2026**
-  (ordonnance n° 2021-175, décret n° 2022-581) — sujet de communication
-  interne à traiter sans délai s'il ne l'a pas déjà été.
+  quelles modalités. Exemple d'actualité immédiate : la **participation de
+  l'employeur** à la PSC santé est obligatoire depuis le **1er janvier 2026**
+  (CGFP L827-10 ; ordonnance n° 2021-175, art. 4, I, 3°, version du
+  31/12/2025, consultée sur Légifrance le 07/12/2026), sous la réserve des
+  conventions de participation en cours au 1er janvier 2022 ; l'adhésion de
+  l'agent en santé reste facultative sauf accord (voir `references/qvt-sante.md` §5.6)
+  — sujet de communication interne à traiter sans délai s'il ne l'a pas
+  déjà été.
 
 ### 5.3 Marque employeur et supports
 - **Marque employeur** : attractivité, fidélisation, valorisation des métiers
@@ -62,7 +66,8 @@ Sans objet.
 - **Obligation d'information** : quelles productions doivent être diffusées
   (LDG, RSU, PSC) et comment.
 - **RGPD** : toute diffusion de données relatives aux agents doit respecter la
-  protection des données (minimisation, finalité, accès).
+  protection des données (finalité et minimisation : RGPD art. 5.1.b-c, lus
+  par extraits le 07/12/2026 ; règles d'accès à faire confirmer par `dpo-ct`).
 - **Cohérence avec le dialogue social** : information des instances avant la
   communication générale quand requis.
 
@@ -86,7 +91,8 @@ en vigueur (LDG, RSU) et les règles RGPD applicables.
 2. **Organisation** — plan de communication interne, parcours d'onboarding.
 3. **Pilotage** — note de cadrage d'une campagne (PSC, réorganisation).
 4. **Communication** — **livret d'accueil**, note de service, article intranet,
-   FAQ agents, courrier d'information.
+   FAQ agents, courrier d'information ; note aux agents sur les
+   enregistrements et appareils connectés (`assets/note-agents-enregistrements.md`).
 
 ## 11. Niveau de confiance (repères de la branche)
 

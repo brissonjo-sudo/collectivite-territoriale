@@ -64,3 +64,4 @@ Le prochain ADR prend le numéro qui suit le plus grand de la liste.
 | 0041 | [`0041-mesure-1-5-3-h1-groupe.md`](0041-mesure-1-5-3-h1-groupe.md) | Nouveau H1 de la 1.5.3 : cycle groupé, même contrat v4 |
 | 0042 | [`0042-mesure-1-5-4-pont-mcp.md`](0042-mesure-1-5-4-pont-mcp.md) | Mesure 1.5.4 sous contrat v4, bascule du serveur MCP vers le pont |
 | 0043 | [`0043-open-data-decp.md`](0043-open-data-decp.md) | DECP par l'open data de la DAJ (proposée) |
+| 0044 | [`0044-mesure-1-5-5-reepinglage-retex.md`](0044-mesure-1-5-5-reepinglage-retex.md) | Mesure 1.5.5 sous contrat v4, réépinglage de quatre skills amont |

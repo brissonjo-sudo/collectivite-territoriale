@@ -222,9 +222,9 @@ Cet inventaire atteste la présence des fichiers, pas la vigueur de leur contenu
 - `references/templates/rapport-incident.md`
 <!-- ct-reference-inventory:end -->
 
-# Skill : dsi-fpt (v0.2.2)
+# Skill : dsi-fpt (v0.3.0)
 
-> **Métadonnées** — version : **0.2.2** · statut : **candidat corrigé à mesurer** ;
+> **Métadonnées** — version : **0.3.0** · statut : **candidat corrigé à mesurer** ;
 > les résultats des candidats précédents ne qualifient pas cette version ;
 > relecture par un praticien DSI/RSSI de collectivité requise avant publication · dernière revue du
 > socle : 2026-11-03 · périmètre : fonction systèmes d'information des
@@ -281,7 +281,12 @@ collectivité territoriale ou d'un groupement** :
 - **exécution des contrats informatiques** : niveaux de service, réversibilité,
   restitution des données, éditeur défaillant ;
 - production d'un **écrit de la DSI** (fiche projet, rapport d'incident, cahier
-  des charges technique, charte d'usage, note d'homologation).
+  des charges technique, charte d'usage, note d'homologation) ;
+- **enregistrement ou captation par un agent** (objet connecté porté, téléphone,
+  enregistrement de réunion), ou volonté de les encadrer techniquement : volet
+  technique seulement, le reste est renvoyé (§5.6). Si la demande vise à
+  identifier, suivre ou observer une personne, même indirectement, appliquer
+  d'abord le §5.3 : **STOP**, puis **BASCULE**, sans contenu technique.
 
 **Ne pas activer** pour :
 - la **conformité RGPD** d'un traitement, l'AIPD, le registre, la notification
@@ -585,6 +590,7 @@ session **ne vaut pas autorisation de produire** son contenu.
 | Inscription budgétaire, imputation, amortissement, financement | → **`dirfi-fpt`** ; `dsi-fpt` garde le besoin et le coût complet exprimé en besoins |
 | Vigueur d'un texte, conflit de normes, jurisprudence, citation traçable | → **`recherche-juridique`** |
 | **Passation** d'un marché (procédure, critères, publicité, recours) | **Hors périmètre** : le signaler, nommer le service de la commande publique, s'arrêter |
+| Enregistrement ou captation par un agent (objet connecté porté, téléphone, réunion) ; encadrement de ces usages | Le §5.3 prime : établir qui a enregistré, chercher ses contenus ou exploiter des traces rattachables à une personne déclenche **STOP puis BASCULE**, sans méthode technique. Cela inclut la détection sur le réseau si elle sert à attribuer un appareil à une personne ou à suivre son activité, même sans champ nominatif. Sinon, le volet DSI se limite aux règles d'accès des appareils au réseau et aux outils, à l'outil de réunion approuvé (hébergement, accès, suppression), et aux exigences générales de conservation et de contrôle prévues au §5.3 ; aucune extraction de traces d'agent. Données → **`dpo-ct`** ; règle d'usage, obligations, discipline → **`drh-fpt`** (même format `BASCULE`) ; qualification pénale → **`recherche-juridique`**. |
 | Archivage électronique, ouverture des données publiques | **Hors périmètre de cette version** : le signaler |
 
 **Une frontière ne s'illustre pas.** Signaler qu'un sujet est hors périmètre

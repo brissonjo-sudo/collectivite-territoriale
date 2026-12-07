@@ -1,6 +1,6 @@
 # Branche — Traitements sectoriels des collectivités
 
-> **Table des matières** — fichier long (350 lignes) : lire le §1 (périmètre)
+> **Table des matières** — fichier long (environ 450 lignes) : lire le §1 (périmètre)
 > puis aller **directement** à la sous-famille concernée en §5 plutôt que de
 > tout relire. Les §6 à 12 (procédures, pièges, livrables, checklist)
 > s'appliquent transversalement à toutes les familles.
@@ -190,9 +190,79 @@ skill **drh-fpt** ; la qualification du régime → `analyse-situation.md`.
   doctrine CNIL à dater) ; **vidéosurveillance des locaux** (pas de
   surveillance permanente des postes) ; **données syndicales** = **données
   sensibles** (art. 9 — à confirmer) — cloisonner, hors dossier de carrière.
-- Tout dispositif de contrôle : **information individuelle des agents** et
-  consultation des instances compétentes (compétence exacte → **drh-fpt**).
-  Accès de l'agent à son dossier → `droits-personnes.md`.
+- Tout dispositif de contrôle **mis en place par l'employeur** :
+  **information des personnes concernées** (RGPD, art. 13 si collecte
+  auprès de la personne, art. 14 sinon ; modalités : `droits-personnes.md`
+  §5.1) et **consultation de l'instance** : le CST connaît du
+  fonctionnement des services et des dispositifs de régulation de
+  l'utilisation des outils numériques (CGFP, art. L. 253-5 1° et 7°) et
+  est saisi pour avis des projets de décision relatifs au fonctionnement et
+  à l'organisation des services (art. R. 253-7 1°) — lus le 07/12/2026 ;
+  nécessité de la saisine au cas par cas →
+  **drh-fpt**. Accès de l'agent à son dossier → `droits-personnes.md`.
+- **Captation par un agent** (enregistrement audio ou vidéo, objet connecté
+  porté en service : lunettes, montre, dictaphone) — distinguer le champ du
+  RGPD de la responsabilité. Identifier qui décide des **finalités et moyens**
+  pour chaque opération (captation, conservation, réutilisation, diffusion) :
+  art. 4.7 et, en cas de décisions conjointes, art. 26. Ni le port par un agent
+  ni la propriété de l'appareil ne suffisent à qualifier le responsable.
+  - **l'agent, à ses propres fins** : l'art. 2.2.c exclut l'activité
+    « strictement personnelle ou domestique ». Cette exception **n'est pas
+    acquise** au travail. La [déclaration 1/2026 du CEPD](https://www.edpb.europa.eu/system/files/2026-11/20261013_edpb_012026_statement_smart-glasses_en.pdf)
+    (13/10/2026, points 13–14) écarte l'exception si des lunettes connectées
+    sont utilisées dans une activité professionnelle, officielle ou politique.
+    Le CEPD présente ce texte comme des réflexions préliminaires et demande
+    une appréciation au cas par cas : c'est son interprétation sur les
+    lunettes, pas une décision de justice ni une règle propre à tous les
+    objets. CJUE, 4e ch., 11/12/2014,
+    C-212/13 (directive 95/46 ;
+    points 29, 31 et 33 lus par extraits sur EUR-Lex le 07/12/2026) :
+    dérogation d'interprétation stricte, limitée à la sphère
+    « exclusivement » personnelle ou domestique ; une caméra couvrant même
+    partiellement l'espace public n'en relève pas — sa transposition au
+    travail est une inférence. Ne donner à l'agent aucune assurance que son
+    enregistrement échappe au RGPD ;
+  - **la collectivité** : si elle détermine les finalités et moyens d'une
+    captation (ex. réunion enregistrée pour établir le compte rendu), examiner
+    base légale, minimisation, information, durée, accès et registre. Une
+    captation prise de sa propre initiative par un agent ne rend pas la
+    collectivité responsable d'office et ne l'exonère pas d'office non plus.
+    Distinguer une éventuelle utilisation ultérieure par la collectivité
+    (conservation, instruction d'un dossier ou diffusion) : qualifier cette
+    opération et sa base légale avant usage, sans en déduire la licéité de
+    l'enregistrement initial. Si les rôles restent incertains → DPO et
+    `recherche-juridique`.
+- **Règle interne** (note encadrant appareils et enregistrements) :
+  inférence du dossier — une note qui interdit ou restreint des appareils ne
+  crée pas en soi de traitement ; une note qui organise l'enregistrement en
+  crée un (volet traité ici). Vérifier finalité, minimisation (art. 5.1.c)
+  et base légale. Pour une mission d'intérêt public, rattacher la nécessité
+  du traitement à une mission fondée en droit (art. 6.1.e et 6.3) ; l'intérêt
+  légitime de l'art. 6.1.f est exclu pour les autorités publiques **dans
+  l'exécution de leurs missions**, pas par le seul statut public. L'art. 88
+  permet des règles nationales plus spécifiques pour les relations de
+  travail ; vérifier leur existence et leur champ. Informer les personnes
+  et vérifier la saisine de l'instance. **Règle de prudence,
+  non prouvée** : une interdiction générale se motive par les besoins du
+  service et se limite (lieux, moments, fonctions). Auteur, opposabilité,
+  obligations de l'agent, discipline et preuve → **drh-fpt** ; outils
+  d'enregistrement approuvés et terminaux → **dsi-fpt** ; qualification
+  pénale → `recherche-juridique`.
+- **Doctrine datée** : CNIL, « Les lunettes connectées : la CNIL appelle à
+  la vigilance » (11/05/2026) — vise les utilisateurs, rien sur l'employeur.
+  La fiche CNIL de 2009 sur l'écoute des appels au travail est indiquée
+  « obsolète » par la CNIL : ne pas la citer comme doctrine actuelle.
+- **Listes nominatives d'agents** (affichage, diffusion, organigramme) :
+  minimisation (art. 5.1.c) : ne diffuser que ce que la finalité exige.
+  **Candidatures au CST** : distinguer la liste régulièrement déposée
+  (mentions prévues à [R. 211-58](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050546957))
+  des déclarations signées qui accompagnent le dépôt : ne pas afficher ces
+  pièces. [R. 211-88](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050547025)
+  impose l'affichage dans la collectivité ou l'établissement auprès duquel
+  le CST est placé, avec la répartition des suffrages en cas de candidature
+  commune. Limiter l'affichage aux mentions nécessaires ; ne pas en déduire
+  une autorisation de mise en ligne ou de rediffusion plus large. CAP, CCP
+  et autres listes : vérifier leurs textes propres. Fond électoral → **drh-fpt**.
 
 ### 5.8 Cimetières et funéraire
 
@@ -273,7 +343,9 @@ sur :
 - la **répartition des responsabilités** commune / État / CCAS / EPCI ;
 - le caractère **obligatoire d'une AIPD** (listes CNIL en vigueur) ;
 - toute **doctrine CNIL ou CADA** mobilisée (version à dater) ;
-- la **qualification de régime** aux frontières PM (`analyse-situation.md`).
+- la **qualification de régime** aux frontières PM (`analyse-situation.md`) ;
+- l'**exception domestique** et le responsable d'une captation par un agent
+  (§5.7 : doctrine datée, aucune décision lue sur le lieu de travail).
 
 ---
 
@@ -297,6 +369,9 @@ sur :
 - **Conclure « supprimer » sans le croisement archives** (§5.11).
 - **Analyser la vidéoverbalisation sous le seul RGPD** : erreur de régime →
   `analyse-situation.md` §2.
+- **Faire de la collectivité, d'office, le responsable d'un enregistrement
+  fait par un agent** (§5.7), ou écrire qu'un enregistrement de réunion est
+  « illégal » sans la qualification pénale de `recherche-juridique`.
 
 ---
 
@@ -316,6 +391,10 @@ Ne jamais citer de mémoire ; vérifier en version consolidée ou dater :
 - Référentiels et durées CNIL sectoriels (collectivités, GRU, RH, vidéo) ;
   doctrine élections, cookies et traceurs, publication des documents
   administratifs (CNIL/CADA) ; listes AIPD — **toujours dater la version**.
+- [RGPD consolidé](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02016R0679-20160504),
+  art. 2.2.c, 4.7, 5.1.c, 6, 13, 14, 26 et 88 (consultés le 07/12/2026) ;
+  CJUE C-212/13 ; CNIL 11/05/2026 ; déclaration CEPD 1/2026 du 13 octobre
+  2026, points 13–14 (consultée le 07/12/2026) — captation par un agent (§5.7).
 
 ---
 
@@ -340,7 +419,8 @@ Repères par famille (cf. `SKILL.md` §5.1) :
   vulnérables), données de santé scolaires (PAI), régime mal qualifié.
 - **Élevé** : scolaire et petite enfance (mineurs, grande échelle),
   vidéoprotection, publication non occultée, fichiers en période
-  électorale, données syndicales.
+  électorale, données syndicales, captation par un agent (collègues ou
+  usagers enregistrés à leur insu).
 - **Moyen** : GRU, urbanisme courant, téléservices standard, funéraire.
 - **Faible** : traitements internes sans donnée sensible ni diffusion.
 - **Confiance** : « stable » pour les principes ; « à vérifier » pour toute
@@ -361,6 +441,8 @@ Repères par famille (cf. `SKILL.md` §5.1) :
 5. Publication ou transmission → occultation / anonymisation traitée ?
 6. Frontière fichiers de service / usage politique vérifiée si élu en cause ?
 7. Cumul droit à l'image + données personnelles traité si images ?
+   Captation par un agent : responsable qualifié (agent, collectivité, hors
+   champ) avant tout conseil (§5.7) ?
 8. Croisement archives fait avant toute conclusion d'effacement ?
 9. Doctrine CNIL / CADA citée **avec sa date** ?
 10. Renvois `dpm-fpt` / `drh-fpt` et branches transverses sans duplication ?

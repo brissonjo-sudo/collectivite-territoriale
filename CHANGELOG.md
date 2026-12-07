@@ -1,5 +1,32 @@
 # Historique des versions
 
+## 1.5.5 : candidat non mesuré, non qualifié
+
+Patch : réépinglage de cinq skills amont (PR 52) : quatre issus d'une revue de sept
+semaines d'usage par une direction des ressources humaines, plus dirfi-fpt 1.1.0
+(décision de Jo du 7 décembre 2026). Les trois manifestes passent en 1.5.5 ; les
+catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
+
+| Skill | Avant | Après | Commit amont |
+|---|---|---|---|
+| drh-fpt | 0.8.0 | 0.9.0 | `12661f0` |
+| dpo-ct | 0.2.3 | 0.2.4 | `95fce20` |
+| dsi-fpt | 0.2.2 | 0.3.0 | `739dc13` |
+| dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
+| recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
+
+- Cycle 1.5.5 préparé en H1 (ADR 0044) : contrat v4 inchangé, même CLI figée que la
+  1.5.0, transition 0044 non fermée. Le runtime change : cycle complet (campagne 18 cas,
+  relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de release
+  reste rouge jusqu'au H3.
+- **Non couverts** : les six contrôles de comportement demandés (cinq par la seconde
+  relecture amont, un avec dirfi-fpt 1.1.0) : objets connectés sans surveillance, attribution indirecte d'un appareil, STOP en
+  premier sur une demande mixte, activation réelle de `dpo-ct` sur un enregistrement de
+  réunion, renvois DRH vers `dpo-ct`, `dsi-fpt` et `recherche-juridique`, et « Finances / RH : analyse d'une baisse des remboursements sur rémunérations ; dirfi-fpt garde l'analyse budgétaire et le circuit comptable, bascule vers drh-fpt pour les dossiers, sans règle statutaire côté finances ». Les tests de
+  copies ne les mesurent pas ; ils exigent un nouveau contrat de cycle et sa propre ADR.
+- Points ouverts pour Jo : budget de la campagne et du smoke, commit déployé du pont et gel
+  des fusions, quota PISTE du compte de mesure, sort des six cas.
+
 ## 1.5.4 — Qualifiée et publiée le 2026-11-28
 
 Actualisation du 2026-11-28 : campagne `campagne-l154-a` 18/18 sur `3061720`, avec

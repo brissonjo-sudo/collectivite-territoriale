@@ -40,8 +40,8 @@ class CodexPluginTests(unittest.TestCase):
     def test_recherche_juridique_est_autonome_et_sans_secret(self) -> None:
         skill = ROOT / "skills/recherche-juridique"
         entrypoint = (skill / "SKILL.md").read_text(encoding="utf-8")
-        # Décision Jo du 26/11 (cycle groupé 1.5.3) : épinglage explicite de RJ 3.7.0.
-        self.assertIn("version: 3.7.0", entrypoint)
+        # Réépinglage du 07/12/2026 : RJ 3.7.1, candidate amont non étiquetée (3.7.0 épinglée le 26/11).
+        self.assertIn("version: 3.7.1", entrypoint)
         self.assertTrue((skill / "references/format-citation.md").is_file())
         self.assertTrue((skill / "profils/collectivites.md").is_file())
         self.assertTrue((skill / "scripts/legifrance.py").is_file())
@@ -456,8 +456,8 @@ class CodexPluginTests(unittest.TestCase):
         pinned = load_json("upstream.json")["skills"]
         self.assertIn("dcp-fpt", pinned)
         self.assertIn("dsi-fpt", pinned)
-        # ADR 0040 : DCP 0.2.2 au commit de preuve 86d9896 ; DSI 0.2.2 (veille 2026-11-03).
-        self.assertEqual(pinned["dsi-fpt"]["commit"], "252fd0d7abd8bb064ff31133003f92a1bd5b3813")
+        # ADR 0040 : DCP 0.2.2 au commit de preuve 86d9896 ; DSI 0.3.0 (routage des enregistrements, 2026-12-07).
+        self.assertEqual(pinned["dsi-fpt"]["commit"], "739dc136053821fd54273ec80dc8626f0116b830")
         self.assertEqual(pinned["dcp-fpt"]["commit"], "86d9896a9e72f0e5e9a5700e813ea60034f2191f")
         self.assert_dcp_source_l24(pinned["dcp-fpt"])
         dcp = (ROOT / "skills/dcp-fpt/SKILL.md").read_text(encoding="utf-8")
