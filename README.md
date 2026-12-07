@@ -51,13 +51,13 @@ du 22 octobre 2026) :
 
 | Skill | Pour quoi faire | Version |
 |---|---|---:|
-| `dpm-fpt` | Police municipale : pouvoirs du maire, limites des agents (APJA), doctrine de terrain | 1.0.5 |
-| `drh-fpt` | Ressources humaines : carrière, paie, régime indemnitaire, instances | 0.7.0 |
-| `dirfi-fpt` | Finances locales : budget, exécution, régies, dette, fiscalité | 1.0.5 |
-| `dpo-ct` | Données personnelles : registre, AIPD, violations, droits des personnes | 0.2.2 |
-| `dcp-fpt` | Commande publique : passation et exécution juridique des marchés | 0.1.4 |
-| `dsi-fpt` | Informatique : sécurité, continuité, cloud, contrats techniques | 0.2.1 |
-| `recherche-juridique` | Méthode commune : recherche, vigueur et citation du droit français | 3.6.0 |
+| `dpm-fpt` | Police municipale : pouvoirs du maire, limites des agents (APJA), doctrine de terrain | 1.0.7 |
+| `drh-fpt` | Ressources humaines : carrière, paie, régime indemnitaire, instances | 0.9.0 |
+| `dirfi-fpt` | Finances locales : budget, exécution, régies, dette, fiscalité | 1.1.0 |
+| `dpo-ct` | Données personnelles : registre, AIPD, violations, droits des personnes | 0.2.4 |
+| `dcp-fpt` | Commande publique : passation et exécution juridique des marchés | 0.2.2 |
+| `dsi-fpt` | Informatique : sécurité, continuité, cloud, contrats techniques | 0.3.0 |
+| `recherche-juridique` | Méthode commune : recherche, vigueur et citation du droit français | 3.7.1 |
 
 `dsi-fpt` est embarqué depuis la 1.3.0. DCP garde la passation et l'exécution
 juridique du marché ; DSI prend les spécifications, les niveaux de service, la
