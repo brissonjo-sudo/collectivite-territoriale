@@ -2,7 +2,7 @@
 
 Date : 2026-12-07. Décisions de Jo du 2026-12-07 : « 1.5.5 (Recommandé) », « Garder v4
 (Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Complément du 2026-12-21 : « Joindre à
-la 1.5.5 » (dpm-fpt 1.1.0). Préparation H1 ; aucun modèle, aucune campagne, aucun smoke ni
+la 1.5.5 » (dpm-fpt 1.1.0) et report du correctif de provenance. Préparation H1 ; aucun modèle, aucune campagne, aucun smoke ni
 aucune preuve dans ce lot.
 
 ## Contexte
@@ -25,8 +25,9 @@ correction sur les dépôts sauvages) est ajouté le 2026-12-21.
 | dpm-fpt | 1.0.7 | 1.1.0 | `f3150ee` |
 
 dcp-fpt ne change pas. Les copies sont synchronisées (`upstream.json`, `skills/`,
-empreintes des surcouches rechaînées). Seules les deux surcouches de dpm-fpt sont modifiées :
-la nouvelle fiche entre dans l'inventaire local, et la description suit l'amont. Les manifestes étaient restés en 1.5.4 : la preuve publiée ne correspond plus au
+empreintes des surcouches rechaînées). Trois surcouches sont modifiées : les deux de dpm-fpt
+(la nouvelle fiche entre dans l'inventaire local, et la description suit l'amont) et celle
+de recherche-juridique (provenance, décision i). Les manifestes étaient restés en 1.5.4 : la preuve publiée ne correspond plus au
 runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de release échoue.
 
 ## Décisions de Jo (2026-12-07)
@@ -44,6 +45,12 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 - h. « Joindre à la 1.5.5 » : dpm-fpt 1.1.0 rejoint le candidat. Le gel du premier H1
   (`f141879`), jamais mesuré, est levé pour constituer un nouveau H1 sur la même branche.
   Contrat v4, CLI, règle de budget et version restent ceux des décisions a à g.
+- i. « Oui, reporte le correctif et prépare le nouveau H1, sans campagne » : le correctif de
+  provenance de recherche-juridique, préparé le 2026-11-28 pour la 1.5.5 (`d833b7d`, branche
+  `prep/1-5-5`) et absent des H1 précédents, entre dans le candidat. « Texte récupéré » est
+  réservé au libellé reçu du MCP juridique ; une page web se dit « page officielle
+  consultée (site) ». Le gel du deuxième H1 (`5fa9e03`), jamais mesuré, est levé. Contrat v4,
+  CLI, règle de budget et version sont inchangés.
 
 ## Décision
 
@@ -156,6 +163,9 @@ installé.
   fusions pendant la mesure.
 - **Clés PISTE du compte de mesure** : quota à vérifier avant la campagne (le smoke
   `smoke-l154-a` avait échoué sur un HTTP 429).
+- **dcp-fpt 0.2.3** : la préparation du 2026-11-28 prévoyait de l'épingler au H1 (DCP-fpt,
+  PR 27 : 3e ligne de la BASCULE dirfi-fpt, citation de §5.5 sans lien). Ce candidat garde
+  la 0.2.2. L'ajouter avant la campagne demande un nouveau H1.
 - **Six cas de la PR 52** : décider s'ils font l'objet d'un nouveau contrat de cycle, dans
   une ADR dédiée, pour un cycle ultérieur.
 - **Poussée, fusion et publication** restent des décisions de Jo.

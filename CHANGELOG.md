@@ -22,8 +22,14 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   description remplacée ajoute « protoxyde d'azote » et raccourcit « sur une source
   officielle avant conclusion » en « à la source officielle », comme en amont ; elle reste
   au-delà de 1 024 caractères (1 662, contre 1 663 auparavant).
-- Le premier H1 (`f141879`), gelé le 7 décembre, est levé le 21 décembre sans avoir été
-  mesuré.
+- Surcouche `recherche-juridique` (provenance), correctif décidé le 28 novembre 2026 et
+  reporté le 21 décembre : « texte récupéré » ou « lu dans cette session » est réservé au
+  libellé reçu du MCP juridique. Une page web, même officielle, se dit « page officielle
+  consultée (site) », avec le seul passage exact utilisé entre guillemets : la trace ne
+  conserve pas le texte des pages (cas `plugin-prime-depart-retraite`, réservé en 1.5.3 et
+  1.5.4).
+- Les H1 précédents (`f141879`, gelé le 7 décembre, puis `5fa9e03`, gelé le 21 décembre)
+  sont levés sans avoir été mesurés.
 - Cycle 1.5.5 préparé en H1 (ADR 0044) : contrat v4 inchangé, même CLI figée que la
   1.5.0, transition 0044 non fermée. Le runtime change : cycle complet (campagne 18 cas,
   relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de release
@@ -36,7 +42,8 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   Les comportements nouveaux de dpm-fpt 1.1.0 (protoxyde d'azote, dépôts sauvages) ne
   figurent pas non plus dans le contrat v4.
 - Points ouverts pour Jo : budget de la campagne et du smoke, commit déployé du pont et gel
-  des fusions, quota PISTE du compte de mesure, sort des six cas.
+  des fusions, quota PISTE du compte de mesure, sort des six cas, épinglage de dcp-fpt 0.2.3
+  (à reprendre au H1 selon la préparation du 28 novembre, absent de ce candidat).
 
 ## 1.5.4 — Qualifiée et publiée le 2026-11-28
 
