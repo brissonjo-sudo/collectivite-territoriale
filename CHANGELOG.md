@@ -1,5 +1,25 @@
 # Historique des versions
 
+## Non publié — `dpm-fpt` 1.1.0, version du plugin à décider
+
+Réépinglage seul, préparé le 2026-12-21. Les trois manifestes et les catalogues restent
+en 1.5.4. **Candidat non mesuré, non qualifié** : ni campagne, ni smoke, ni relecture
+humaine du plugin, et aucun cycle de mesure ouvert (la 1.5.5 est réservée par la
+préparation de l'ADR 0044).
+
+- `dpm-fpt` 1.0.7 → **1.1.0**, commit amont `f3150ee2090a841a834ef66f1cd0c114bb002e16` :
+  fiche `objets/protoxyde-azote.md`, et correction d'une erreur sur les dépôts sauvages
+  (la police municipale peut les constater, article R. 15-33-29-3 du code de procédure
+  pénale).
+- Surcouche d'inventaire : ajout de `objets/protoxyde-azote.md`, sans quoi le skill
+  s'interdirait de lire la nouvelle fiche.
+- Surcouche de description : ancre alignée sur la description amont, « protoxyde
+  d'azote » ajouté, « sur une source officielle avant conclusion » raccourci en « à la
+  source officielle » comme en amont. La description reste au-delà de 1 024 caractères
+  (1 662, contre 1 663 auparavant).
+- Empreintes rechaînées (`rehash_overlays.py`), copie resynchronisée.
+- **Échecs attendus** : la preuve de release 1.5.4 est liée à l'ancien commit amont.
+
 ## 1.5.4 — Qualifiée et publiée le 2026-11-28
 
 Actualisation du 2026-11-28 : campagne `campagne-l154-a` 18/18 sur `3061720`, avec
