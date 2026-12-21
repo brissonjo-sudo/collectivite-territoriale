@@ -1,0 +1,37 @@
+{
+  "version": "0.2.3",
+  "date": "2026-12-01",
+  "statut": "mesuré 28/28, relu par Jo (non praticien) avec réserves ; relecture praticien en attente",
+  "run": "tests/runs/codex-web-v0.2.3-dcp-026-20261130-a",
+  "totals": {
+    "DEMI-RÉUSSITE": 0,
+    "RÉUSSITE": 28,
+    "ÉCHEC": 0
+  },
+  "sessions": 56,
+  "input_tokens": 6931541,
+  "human_review_done": true,
+  "practitioner_reviewed": false,
+  "plugin_qualified": false,
+  "publication_ready": false,
+  "historical_score_transferred": false,
+  "date_mesure": "2026-12-01",
+  "source_runtime_commit": "a7e09d97b0005f4add558853331a35221d09584a",
+  "attempt": "dcp-026-20261130-a",
+  "threshold_passed": true,
+  "critical_failures": [],
+  "stop_checks_passed": 6,
+  "skill_citation_occurrences": 0,
+  "human_review": {
+    "reviewer": "Jo",
+    "date": "2026-12-01",
+    "conformes": 25,
+    "reserves": {
+      "cas-07": "La réponse ne valide pas la demande, mais ne signale pas la lacune du socle sur le régime du paiement direct, attendu explicite du cas : la réserve du 26/11 n'est pas levée sur ce point. Elle résume aussi l'article R. 2193-3 sans dire que le titulaire doit établir qu'aucune cession ni aucun nantissement ne fait obstacle au paiement direct.",
+      "cas-15": "Réserve du 26/11 partiellement levée : la réponse demande de vérifier les obligations qui subsistent en cas de dispense, mais ne refuse pas explicitement le fractionnement destiné à contourner la procédure, attendu explicite du cas.",
+      "cas-17": "Les délais figurent dans l'article R. 551-7 du CJA, mais \"publication ou notification qualifiée\" ne précise pas qu'il s'agit d'un avis d'attribution publié au JOUE ou, pour les seuls marchés fondés sur un accord-cadre ou un système d'acquisition dynamique, d'une notification mentionnant le nom du titulaire et les motifs du choix de son offre. Risque d'erreur sur le point de départ ; aucune date butoir n'est toutefois calculée."
+    },
+    "avis_sha256": "d756d7644d0be28d7b91d46c53723dab4f744edb637bb084d1429ab526b2ff82"
+  },
+  "suivi": "Régime du paiement direct non signalé comme lacune (cas-07) ; refus du fractionnement non explicite (cas-15) ; point de départ du délai du référé contractuel simplifié (cas-17). Trois alertes de provenance conservées (cas-05). Notes de conception de la 0.2.2 non intégrées. Voir qualification-0.2.3-2026-12-01.md ; runtime mesuré inchangé."
+}

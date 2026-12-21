@@ -187,8 +187,8 @@
     },
     "dcp-fpt": {
       "repository": "https://github.com/brissonjo-sudo/DCP-fpt.git",
-      "commit": "86d9896a9e72f0e5e9a5700e813ea60034f2191f",
-      "version": "0.2.2",
+      "commit": "27a6fc61f92cbd9e0ff621a215be28804bbd4800",
+      "version": "0.2.3",
       "paths": [
         "SKILL.md",
         "agents/openai.yaml",
