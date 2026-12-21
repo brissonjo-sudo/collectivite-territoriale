@@ -2,9 +2,9 @@
 
 ## 1.5.5 : candidat non mesuré, non qualifié
 
-Patch : réépinglage de cinq skills amont (PR 52) : quatre issus d'une revue de sept
+Patch : réépinglage de six skills amont (PR 52) : quatre issus d'une revue de sept
 semaines d'usage par une direction des ressources humaines, plus dirfi-fpt 1.1.0
-(décision de Jo du 7 décembre 2026). Les trois manifestes passent en 1.5.5 ; les
+(décision de Jo du 7 décembre 2026) et dpm-fpt 1.1.0 (décision de Jo du 21 décembre 2026). Les trois manifestes passent en 1.5.5 ; les
 catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
 
 | Skill | Avant | Après | Commit amont |
@@ -14,7 +14,16 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
 | dsi-fpt | 0.2.2 | 0.3.0 | `739dc13` |
 | dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
 | recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
+| dpm-fpt | 1.0.7 | 1.1.0 | `f3150ee` |
 
+- `dpm-fpt` 1.1.0 : fiche `objets/protoxyde-azote.md`, et correction d'une erreur sur les
+  dépôts sauvages (la police municipale peut les constater, article R. 15-33-29-3 du code
+  de procédure pénale). La nouvelle fiche entre dans l'inventaire de la surcouche. La
+  description remplacée ajoute « protoxyde d'azote » et raccourcit « sur une source
+  officielle avant conclusion » en « à la source officielle », comme en amont ; elle reste
+  au-delà de 1 024 caractères (1 662, contre 1 663 auparavant).
+- Le premier H1 (`f141879`), gelé le 7 décembre, est levé le 21 décembre sans avoir été
+  mesuré.
 - Cycle 1.5.5 préparé en H1 (ADR 0044) : contrat v4 inchangé, même CLI figée que la
   1.5.0, transition 0044 non fermée. Le runtime change : cycle complet (campagne 18 cas,
   relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de release
@@ -24,6 +33,8 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   premier sur une demande mixte, activation réelle de `dpo-ct` sur un enregistrement de
   réunion, renvois DRH vers `dpo-ct`, `dsi-fpt` et `recherche-juridique`, et « Finances / RH : analyse d'une baisse des remboursements sur rémunérations ; dirfi-fpt garde l'analyse budgétaire et le circuit comptable, bascule vers drh-fpt pour les dossiers, sans règle statutaire côté finances ». Les tests de
   copies ne les mesurent pas ; ils exigent un nouveau contrat de cycle et sa propre ADR.
+  Les comportements nouveaux de dpm-fpt 1.1.0 (protoxyde d'azote, dépôts sauvages) ne
+  figurent pas non plus dans le contrat v4.
 - Points ouverts pour Jo : budget de la campagne et du smoke, commit déployé du pont et gel
   des fusions, quota PISTE du compte de mesure, sort des six cas.
 

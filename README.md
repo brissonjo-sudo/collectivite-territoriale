@@ -51,7 +51,7 @@ du 22 octobre 2026) :
 
 | Skill | Pour quoi faire | Version |
 |---|---|---:|
-| `dpm-fpt` | Police municipale : pouvoirs du maire, limites des agents (APJA), doctrine de terrain | 1.0.7 |
+| `dpm-fpt` | Police municipale : pouvoirs du maire, limites des agents (APJA), doctrine de terrain | 1.1.0 |
 | `drh-fpt` | Ressources humaines : carrière, paie, régime indemnitaire, instances | 0.9.0 |
 | `dirfi-fpt` | Finances locales : budget, exécution, régies, dette, fiscalité | 1.1.0 |
 | `dpo-ct` | Données personnelles : registre, AIPD, violations, droits des personnes | 0.2.4 |
