@@ -1,17 +1,19 @@
-# ADR 0044 : mesure 1.5.5 sous contrat v4, réépinglage de cinq skills amont
+# ADR 0044 : mesure 1.5.5 sous contrat v4, réépinglage de six skills amont
 
 Date : 2026-12-07. Décisions de Jo du 2026-12-07 : « 1.5.5 (Recommandé) », « Garder v4
-(Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Préparation H1 ; aucun modèle, aucune
-campagne, aucun smoke ni aucune preuve dans ce lot.
+(Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Complément du 2026-12-21 : « Joindre à
+la 1.5.5 » (dpm-fpt 1.1.0). Préparation H1 ; aucun modèle, aucune campagne, aucun smoke ni
+aucune preuve dans ce lot.
 
 ## Contexte
 
 La 1.5.4 est qualifiée et publiée (étiquette `v1.5.4`, mesure liée
 `30617203c9514736af680dc97c79de53d4a6df4c`, preuve `tests/evidence/release-1.5.4.json`).
-La PR 52 (`claude/retex-usage-skills-amont`) réépingle cinq skills sur leurs versions amont
-du 2026-12-07 : quatre sont issues d'une revue de sept semaines d'usage par une direction
+La PR 52 (`claude/retex-usage-skills-amont`) réépingle six skills. Cinq sont pris sur leurs
+versions amont du 2026-12-07 : quatre sont issues d'une revue de sept semaines d'usage par une direction
 des ressources humaines ; dirfi-fpt 1.1.0 (atténuations de charges de personnel, frontières
-mixtes avec drh-fpt) est ajouté par `14e899b`.
+mixtes avec drh-fpt) est ajouté par `14e899b`. dpm-fpt 1.1.0 (fiche protoxyde d'azote,
+correction sur les dépôts sauvages) est ajouté le 2026-12-21.
 
 | Skill | Avant | Après | Commit amont |
 |---|---|---|---|
@@ -20,10 +22,11 @@ mixtes avec drh-fpt) est ajouté par `14e899b`.
 | dsi-fpt | 0.2.2 | 0.3.0 | `739dc13` |
 | dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
 | recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
+| dpm-fpt | 1.0.7 | 1.1.0 | `f3150ee` |
 
-dpm-fpt et dcp-fpt ne changent pas. Les copies sont synchronisées
-(`upstream.json`, `skills/`, empreintes des surcouches rechaînées, aucune surcouche
-modifiée). Les manifestes étaient restés en 1.5.4 : la preuve publiée ne correspond plus au
+dcp-fpt ne change pas. Les copies sont synchronisées (`upstream.json`, `skills/`,
+empreintes des surcouches rechaînées). Seules les deux surcouches de dpm-fpt sont modifiées :
+la nouvelle fiche entre dans l'inventaire local, et la description suit l'amont. Les manifestes étaient restés en 1.5.4 : la preuve publiée ne correspond plus au
 runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de release échoue.
 
 ## Décisions de Jo (2026-12-07)
@@ -35,6 +38,12 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 - e. Budget : « Il faut que ça rentre dans une session 5h de chatgpt pour le budget ».
 - f. Périmètre de la fenêtre : « Campagne seule (Recommandé) ».
 - g. Débordement : « Abandon + fenêtre fraîche (Recommandé) ».
+
+## Complément de Jo (2026-12-21)
+
+- h. « Joindre à la 1.5.5 » : dpm-fpt 1.1.0 rejoint le candidat. Le gel du premier H1
+  (`f141879`), jamais mesuré, est levé pour constituer un nouveau H1 sur la même branche.
+  Contrat v4, CLI, règle de budget et version restent ceux des décisions a à g.
 
 ## Décision
 
@@ -68,7 +77,7 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 
 ## Conséquences
 
-- **Cycle complet obligatoire.** Le runtime change (cinq skills) : les mesures de la 1.5.4
+- **Cycle complet obligatoire.** Le runtime change (six skills) : les mesures de la 1.5.4
   ne couvrent pas ce candidat. Campagne 18 cas (contrat v4), relecture, H2, smoke, H3.
 - **Barrière de release rouge jusqu'au H3.** Aucune preuve `release-1.5.5.json` n'existe ;
   `test_barriere_de_release_comportementale` reste en échec tant qu'elle n'est pas
@@ -91,6 +100,9 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
   fixés à l'avance, budget de 48 sessions au lieu de 36), avec sa propre ADR. Comme pour le
   19e cas reporté par l'[ADR 0041](0041-mesure-1-5-3-h1-groupe.md), ce contrat ne
   s'appellera pas « v5 ».
+- **Comportements de dpm-fpt 1.1.0 non couverts.** Le protoxyde d'azote et les dépôts
+  sauvages ne figurent pas dans le contrat v4. Ils n'ont été mesurés qu'en amont, sur un
+  partiel non comparable aux campagnes complètes.
 
 ## Règle de budget
 
@@ -118,8 +130,8 @@ Repères mesurés sur la 1.5.4 (`tests/evidence/mesure-courante/`) :
 | Smoke `smoke-l154-b` | 2 | 3,3 min | 0,66 M (0,56 M) | ≈ 5 k |
 
 Estimation pour la 1.5.5 :
-- Le runtime grossit de 7,7 % en octets dans `skills/`. drh-fpt progresse de 55 %, surtout
-  dans des références chargées à la demande.
+- Le runtime grossit de 8,3 % en octets dans `skills/` (7,7 % avant l'ajout de dpm-fpt).
+  drh-fpt progresse de 55 %, surtout dans des références chargées à la demande.
 - Il faut compter 1 h à 1 h 15 de campagne, pour 37 à 42 M jetons d'entrée, en très grande
   majorité en cache.
 - En durée, la marge reste d'au moins 3 h 30 dans la fenêtre.
