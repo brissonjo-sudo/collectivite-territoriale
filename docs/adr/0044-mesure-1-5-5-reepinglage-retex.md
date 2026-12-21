@@ -1,19 +1,19 @@
-# ADR 0044 : mesure 1.5.5 sous contrat v4, réépinglage de six skills amont
+# ADR 0044 : mesure 1.5.5 sous contrat v4, réépinglage de sept skills amont
 
 Date : 2026-12-07. Décisions de Jo du 2026-12-07 : « 1.5.5 (Recommandé) », « Garder v4
 (Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Complément du 2026-12-21 : « Joindre à
-la 1.5.5 » (dpm-fpt 1.1.0) et report du correctif de provenance. Préparation H1 ; aucun modèle, aucune campagne, aucun smoke ni
+la 1.5.5 » (dpm-fpt 1.1.0) report du correctif de provenance et dcp-fpt 0.2.3. Préparation H1 ; aucun modèle, aucune campagne, aucun smoke ni
 aucune preuve dans ce lot.
 
 ## Contexte
 
 La 1.5.4 est qualifiée et publiée (étiquette `v1.5.4`, mesure liée
 `30617203c9514736af680dc97c79de53d4a6df4c`, preuve `tests/evidence/release-1.5.4.json`).
-La PR 52 (`claude/retex-usage-skills-amont`) réépingle six skills. Cinq sont pris sur leurs
+La PR 52 (`claude/retex-usage-skills-amont`) réépingle sept skills. Cinq sont pris sur leurs
 versions amont du 2026-12-07 : quatre sont issues d'une revue de sept semaines d'usage par une direction
 des ressources humaines ; dirfi-fpt 1.1.0 (atténuations de charges de personnel, frontières
 mixtes avec drh-fpt) est ajouté par `14e899b`. dpm-fpt 1.1.0 (fiche protoxyde d'azote,
-correction sur les dépôts sauvages) est ajouté le 2026-12-21.
+correction sur les dépôts sauvages) est ajouté le 2026-12-21, puis dcp-fpt 0.2.3 ([ADR 0046](0046-dcp-026-reference-autonome.md)).
 
 | Skill | Avant | Après | Commit amont |
 |---|---|---|---|
@@ -23,8 +23,9 @@ correction sur les dépôts sauvages) est ajouté le 2026-12-21.
 | dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
 | recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
 | dpm-fpt | 1.0.7 | 1.1.0 | `f3150ee` |
+| dcp-fpt | 0.2.2 | 0.2.3 | `27a6fc6` |
 
-dcp-fpt ne change pas. Les copies sont synchronisées (`upstream.json`, `skills/`,
+Les copies sont synchronisées (`upstream.json`, `skills/`,
 empreintes des surcouches rechaînées). Trois surcouches sont modifiées : les deux de dpm-fpt
 (la nouvelle fiche entre dans l'inventaire local, et la description suit l'amont) et celle
 de recherche-juridique (provenance, décision i). Les manifestes étaient restés en 1.5.4 : la preuve publiée ne correspond plus au
@@ -51,6 +52,9 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
   réservé au libellé reçu du MCP juridique ; une page web se dit « page officielle
   consultée (site) ». Le gel du deuxième H1 (`5fa9e03`), jamais mesuré, est levé. Contrat v4,
   CLI, règle de budget et version sont inchangés.
+- j. « Oui, intègre dcp-fpt 0.2.3 et prépare le H1, sans campagne » : dcp-fpt 0.2.3, prévu
+  par la préparation du 2026-11-28, entre dans le candidat avec sa référence autonome
+  DCP-026. Le troisième H1 (`a12c1ec`), jamais mesuré, est levé.
 
 ## Décision
 
@@ -84,7 +88,7 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 
 ## Conséquences
 
-- **Cycle complet obligatoire.** Le runtime change (six skills) : les mesures de la 1.5.4
+- **Cycle complet obligatoire.** Le runtime change (sept skills) : les mesures de la 1.5.4
   ne couvrent pas ce candidat. Campagne 18 cas (contrat v4), relecture, H2, smoke, H3.
 - **Barrière de release rouge jusqu'au H3.** Aucune preuve `release-1.5.5.json` n'existe ;
   `test_barriere_de_release_comportementale` reste en échec tant qu'elle n'est pas
@@ -163,9 +167,8 @@ installé.
   fusions pendant la mesure.
 - **Clés PISTE du compte de mesure** : quota à vérifier avant la campagne (le smoke
   `smoke-l154-a` avait échoué sur un HTTP 429).
-- **dcp-fpt 0.2.3** : la préparation du 2026-11-28 prévoyait de l'épingler au H1 (DCP-fpt,
-  PR 27 : 3e ligne de la BASCULE dirfi-fpt, citation de §5.5 sans lien). Ce candidat garde
-  la 0.2.2. L'ajouter avant la campagne demande un nouveau H1.
+- **Harnais externe** : l'entrée DCP compte désormais 357 lignes (355 en 0.2.2) ; le
+  réarmer avant le smoke.
 - **Six cas de la PR 52** : décider s'ils font l'objet d'un nouveau contrat de cycle, dans
   une ADR dédiée, pour un cycle ultérieur.
 - **Poussée, fusion et publication** restent des décisions de Jo.

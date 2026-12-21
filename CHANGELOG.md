@@ -2,9 +2,9 @@
 
 ## 1.5.5 : candidat non mesuré, non qualifié
 
-Patch : réépinglage de six skills amont (PR 52) : quatre issus d'une revue de sept
+Patch : réépinglage de sept skills amont (PR 52) : quatre issus d'une revue de sept
 semaines d'usage par une direction des ressources humaines, plus dirfi-fpt 1.1.0
-(décision de Jo du 7 décembre 2026) et dpm-fpt 1.1.0 (décision de Jo du 21 décembre 2026). Les trois manifestes passent en 1.5.5 ; les
+(décision de Jo du 7 décembre 2026), dpm-fpt 1.1.0 et dcp-fpt 0.2.3 (décisions de Jo du 21 décembre 2026). Les trois manifestes passent en 1.5.5 ; les
 catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
 
 | Skill | Avant | Après | Commit amont |
@@ -15,6 +15,7 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
 | dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
 | recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
 | dpm-fpt | 1.0.7 | 1.1.0 | `f3150ee` |
+| dcp-fpt | 0.2.2 | 0.2.3 | `27a6fc6` |
 
 - `dpm-fpt` 1.1.0 : fiche `objets/protoxyde-azote.md`, et correction d'une erreur sur les
   dépôts sauvages (la police municipale peut les constater, article R. 15-33-29-3 du code
@@ -28,8 +29,11 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   consultée (site) », avec le seul passage exact utilisé entre guillemets : la trace ne
   conserve pas le texte des pages (cas `plugin-prime-depart-retraite`, réservé en 1.5.3 et
   1.5.4).
-- Les H1 précédents (`f141879`, gelé le 7 décembre, puis `5fa9e03`, gelé le 21 décembre)
-  sont levés sans avoir été mesurés.
+- `dcp-fpt` 0.2.3 (ADR 0046) : la 3e ligne de la BASCULE dirfi-fpt devient « Ce volet est
+  renvoyé à dirfi-fpt ; DCP ne le détaille ni ne le traite » et une frontière se cite
+  « dcp-fpt, §5.5 », sans lien ni chemin. Nouvelle référence autonome DCP-026 (28/28 à
+  `a7e09d9`, relue par Jo avec trois réserves) ; aucune mesure plugin transférée.
+- Les H1 précédents (`f141879`, `5fa9e03` puis `a12c1ec`) sont levés sans avoir été mesurés.
 - Cycle 1.5.5 préparé en H1 (ADR 0044) : contrat v4 inchangé, même CLI figée que la
   1.5.0, transition 0044 non fermée. Le runtime change : cycle complet (campagne 18 cas,
   relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de release
@@ -42,8 +46,8 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   Les comportements nouveaux de dpm-fpt 1.1.0 (protoxyde d'azote, dépôts sauvages) ne
   figurent pas non plus dans le contrat v4.
 - Points ouverts pour Jo : budget de la campagne et du smoke, commit déployé du pont et gel
-  des fusions, quota PISTE du compte de mesure, sort des six cas, épinglage de dcp-fpt 0.2.3
-  (à reprendre au H1 selon la préparation du 28 novembre, absent de ce candidat).
+  des fusions, quota PISTE du compte de mesure, sort des six cas, harnais externe à réarmer sur
+  les 357 lignes de l'entrée DCP.
 
 ## 1.5.4 — Qualifiée et publiée le 2026-11-28
 

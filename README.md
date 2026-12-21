@@ -55,7 +55,7 @@ du 22 octobre 2026) :
 | `drh-fpt` | Ressources humaines : carrière, paie, régime indemnitaire, instances | 0.9.0 |
 | `dirfi-fpt` | Finances locales : budget, exécution, régies, dette, fiscalité | 1.1.0 |
 | `dpo-ct` | Données personnelles : registre, AIPD, violations, droits des personnes | 0.2.4 |
-| `dcp-fpt` | Commande publique : passation et exécution juridique des marchés | 0.2.2 |
+| `dcp-fpt` | Commande publique : passation et exécution juridique des marchés | 0.2.3 |
 | `dsi-fpt` | Informatique : sécurité, continuité, cloud, contrats techniques | 0.3.0 |
 | `recherche-juridique` | Méthode commune : recherche, vigueur et citation du droit français | 3.7.1 |
 
@@ -181,7 +181,7 @@ reste recommandée : voir la [note praticien](docs/deploiement-collectivite.md).
 | Qualification | Campagne 18/18, smoke d'installation 2/2 | Relecture humaine avec deux réserves sur des cas DCP : contrôle de légalité placé après la notification ; lien local vers le skill DCP, réserve déjà portée en 1.4.0 ([ADR 0029](docs/adr/0029-retrait-surcharge-dcp-et-reserve-0-1-5.md)) |
 
 **Candidat 1.5.5 en préparation, non mesuré, non qualifié** : réépinglage de drh-fpt 0.9.0,
-dpo-ct 0.2.4, dsi-fpt 0.3.0, dirfi-fpt 1.1.0, dpm-fpt 1.1.0 et recherche-juridique 3.7.1
+dpo-ct 0.2.4, dsi-fpt 0.3.0, dirfi-fpt 1.1.0, dpm-fpt 1.1.0, dcp-fpt 0.2.3 et recherche-juridique 3.7.1
 ([ADR 0044](docs/adr/0044-mesure-1-5-5-reepinglage-retex.md)). Les marketplaces
 distribuent toujours la dernière version publiée.
 
