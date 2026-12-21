@@ -180,7 +180,7 @@
           "target": "SKILL.md",
           "source": "overlays/recherche-juridique.md",
           "base_sha256": "595134c712fc1389bf7d60a1fee9514fbbbf946c5c4648b0e941b3207b660397",
-          "source_sha256": "732876b9a9fe48797be4de523f1c8f188492a4986305269ed1be25face7bb89e",
+          "source_sha256": "35974749c6782c0f5e6bbd9c60692a356f962dfbc9b81986da268e258b245f36",
           "anchor": "## Déclenchement"
         }
       ]
