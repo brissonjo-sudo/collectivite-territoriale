@@ -92,9 +92,10 @@ l'assemblage attend après H2.
   inconnu en `trace_error`, et `sanitize` ignore les types qu'il ne connaît pas. Le
   `--dry-run` ne lance aucun processus et ne le vérifie pas.
 - **Fichiers non épinglés.** Le format de pin couvre `codex.exe` et trois compagnons. Le
-  paquet 0.179.0 contient aussi `bin/codex-exec-server.exe` et `codex-path/rg.exe`, non
-  couverts, ainsi que des copies de deux compagnons sous `codex-resources/`, identiques
-  aux fichiers épinglés le 2026-12-22 mais non vérifiées à l'exécution.
+  paquet 0.179.0 contient aussi `bin/codex-exec-server.exe`, `codex-path/rg.exe` et, sous
+  `codex-resources/voice/`, un exécutable et ses bibliothèques, non couverts, ainsi que des
+  copies de deux compagnons sous `codex-resources/`, identiques aux fichiers épinglés le
+  2026-12-22 mais non vérifiées à l'exécution.
 - **Cycle complet obligatoire**, et barrière de release rouge jusqu'au H3, comme le prévoit
   l'ADR 0044.
 
