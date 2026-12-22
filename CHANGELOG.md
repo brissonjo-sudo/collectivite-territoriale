@@ -1,5 +1,16 @@
 # Historique des versions
 
+## Non publié : serveur MCP `donnees-publiques` (version à fixer)
+
+Proposition de l'[ADR 0047](docs/adr/0047-donnees-publiques-insee.md), non mesurée. Ne pas
+publier avant la 1.5.5 et avant la levée des conditions de l'ADR.
+
+- `.mcp.json` et `mcp_config.json` : seconde entrée `donnees-publiques`, sans
+  authentification (communes, entreprises, statistiques locales de l'Insee). L'entrée
+  `droit-francais` est inchangée. Aucun manifeste, skill, épingle ni catalogue ne change.
+- Changer `.mcp.json` change l'empreinte de configuration : cycle complet obligatoire.
+- README et politique de confidentialité mis à jour pour ce second serveur.
+
 ## 1.5.4 — Qualifiée et publiée le 2026-11-28
 
 Actualisation du 2026-11-28 : campagne `campagne-l154-a` 18/18 sur `3061720`, avec

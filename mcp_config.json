@@ -5,6 +5,9 @@
       "oauth": {
         "clientId": "tpc_gCoyj4qPSuyrg1ZZWDyp4D"
       }
+    },
+    "donnees-publiques": {
+      "serverUrl": "https://donnees-publiques-mcp.onrender.com/mcp"
     }
   }
 }

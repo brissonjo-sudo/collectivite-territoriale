@@ -28,12 +28,14 @@ class AntigravityPluginTests(unittest.TestCase):
 
     def test_mcp_juridique_sans_pont_ni_secret(self) -> None:
         servers = load_json("mcp_config.json")["mcpServers"]
-        self.assertEqual(set(servers), {"droit-francais"})
+        self.assertEqual(set(servers), {"droit-francais", "donnees-publiques"})
         server = servers["droit-francais"]
         reference = load_json(".mcp.json")["mcpServers"]["droit-francais"]
         self.assertEqual(set(server), {"serverUrl", "oauth"})
         self.assertEqual(server["serverUrl"], reference["url"])
         self.assertEqual(server["oauth"], {"clientId": reference["oauth"]["clientId"]})
+        publiques = load_json(".mcp.json")["mcpServers"]["donnees-publiques"]
+        self.assertEqual(servers["donnees-publiques"], {"serverUrl": publiques["url"]})
 
 
 if __name__ == "__main__":

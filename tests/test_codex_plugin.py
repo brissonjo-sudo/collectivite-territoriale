@@ -60,7 +60,7 @@ class CodexPluginTests(unittest.TestCase):
         manifest = load_json(".codex-plugin/plugin.json")
         self.assertEqual(manifest["mcpServers"], "./.mcp.json")
         server = load_json(".mcp.json")["mcpServers"]["droit-francais"]
-        self.assertEqual(len(load_json(".mcp.json")["mcpServers"]), 1)
+        self.assertEqual(set(load_json(".mcp.json")["mcpServers"]), {"droit-francais", "donnees-publiques"})
         self.assertEqual(server["type"], "http")
         self.assertTrue(server["url"].startswith("https://"))
         self.assertEqual(
@@ -71,6 +71,13 @@ class CodexPluginTests(unittest.TestCase):
             },
         )
         self.assertNotIn("clientSecret", server["oauth"])
+
+    def test_mcp_donnees_publiques_sans_authentification(self) -> None:
+        """Serveur public (ADR 0047) : ni OAuth, ni en-tête, ni secret."""
+        server = load_json(".mcp.json")["mcpServers"]["donnees-publiques"]
+        self.assertEqual(set(server), {"type", "url"})
+        self.assertEqual(server["type"], "http")
+        self.assertTrue(server["url"].startswith("https://"))
 
     def test_identite_du_plugin_coherente(self) -> None:
         codex = load_json(".codex-plugin/plugin.json")

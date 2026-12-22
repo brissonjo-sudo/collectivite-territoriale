@@ -139,6 +139,15 @@ compte à e-mail vérifié (OAuth) et utilise **ses propres clés PISTE**.
 **Réserve ouverte** : la question des conditions générales de PISTE (§ 3.1.2, partage
 des clés) n'est pas tranchée.
 
+### Données publiques
+
+Le serveur `donnees-publiques` donne la population et le rattachement d'une commune, l'état
+d'une entreprise et des statistiques locales de l'Insee. **Aucune action n'est requise** :
+ni compte, ni clé, ni connexion. Il fournit des données, pas des règles : un seuil ou une
+obligation se vérifie sur le serveur juridique. Après une période sans usage, il lui faut
+environ 30 secondes pour se réveiller ; s'il est affiché en échec, reconnectez-le avec `/mcp`
+(Claude Code) ou redémarrez le client.
+
 ## Ce que vous obtenez
 
 - Face à un acte réservé à un officier de police judiciaire, un incident cyber
@@ -161,6 +170,8 @@ des clés) n'est pas tranchée.
 **Où vont mes questions ?** Les requêtes juridiques passent par le serveur MCP
 `droit-francais`. Voir la [politique de confidentialité](PRIVACY.md). Le
 serveur peut être désactivé si vous ne voulez pas transmettre vos requêtes.
+Une demande de données publiques (commune, SIREN, SIRET, dénomination, territoire)
+passe par `donnees-publiques`, désactivable de la même façon.
 
 **Et sans le serveur juridique ?** Les skills métier fonctionnent. La réponse
 signale qu'elle n'a pas pu vérifier le droit et ne cite rien de mémoire.
