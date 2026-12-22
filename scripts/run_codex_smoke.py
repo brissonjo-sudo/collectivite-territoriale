@@ -28,6 +28,7 @@ from typing import Any, NoReturn
 from measurement_common import (CONFIGURATION, binding, bound, candidate, checked, digest,
                                 fingerprint, output_outside, run_cli, seal, snapshot, write_new)
 from measurement_common import verify_codex_cli
+from cli_toolchains import current_model
 from codex_event_contract import timeline, stop_errors
 from run_codex_campaign import read_body, sanitize
 
@@ -534,7 +535,7 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--phase", choices=("install", "run"), default="install")
     parser.add_argument("--prepared-env", type=Path)
-    parser.add_argument("--model", default="gpt-6.1-sol")
+    parser.add_argument("--model", help="Défaut : modèle de mesure de la version du candidat (ADR 0047)")
     parser.add_argument("--timeout", type=int, default=360)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--authorize-install", action="store_true")
@@ -554,7 +555,7 @@ def main() -> int:
             install(args.candidate.resolve(), args.plugin_commit, str(Path(cli).resolve()), args.output_dir)
         else:
             run(args.candidate.resolve(), args.plugin_commit, str(Path(cli).resolve()), args.output_dir,
-                args.prepared_env.resolve(), args.model, args.timeout)
+                args.prepared_env.resolve(), args.model or current_model(args.candidate.resolve()), args.timeout)
         return 0
     except (OSError, ValueError, KeyError, subprocess.SubprocessError, queue.Empty) as exc:
         print(json.dumps({"status": "blocked", "reason_type": type(exc).__name__,

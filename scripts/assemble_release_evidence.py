@@ -21,7 +21,7 @@ from public_projection import publish
 from dcp_reference import reference, copy_reference
 from review_codex_campaign import validate_report
 from human_resolution import load_bundle
-from cli_toolchains import (contract_file, measurement_contract, prove_toolchains,
+from cli_toolchains import (contract_file, measurement_contract, measurement_model, prove_toolchains,
                             require_cycle_version, toolchains)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +72,8 @@ def campaign_inputs(root: Path, commit: str, directory: Path, baseline: dict) ->
         raise ValueError("Un run manque, est ajouté ou dupliqué")
     summary = checked(summary_path, commit, {"real_campaign"})
     cases = measurement_cases(root, commit)
+    # measurement_cases a déjà lié cette version au commit ; le modèle en découle (ADR 0047).
+    model = measurement_model(json.loads((root / '.codex-plugin/plugin.json').read_bytes())['version'])
     if any(summary.get(k) != v for k, v in baseline.items()):
         raise ValueError("Baseline de campagne divergente")
     loaded = {}
@@ -85,7 +87,7 @@ def campaign_inputs(root: Path, commit: str, directory: Path, baseline: dict) ->
             raise ValueError("Événements altérés")
         if proof["case_sha256"] != digest(json.dumps(case, sort_keys=True, ensure_ascii=False).encode()):
             raise ValueError("Cas de mesure divergent")
-        if (proof.get("model_requested") != "gpt-6.1-sol"
+        if (proof.get("model_requested") != model
                 or proof["origin"]["prompt_sha256"] != digest(campaign.prompt(case).encode())):
             raise ValueError("Modèle ou entrée de campagne divergent")
         if proof["runner_sha256"] != fingerprint(root / "scripts/run_codex_campaign.py"):

@@ -66,3 +66,4 @@ Le prochain ADR prend le numéro qui suit le plus grand de la liste.
 | 0043 | [`0043-open-data-decp.md`](0043-open-data-decp.md) | DECP par l'open data de la DAJ (proposée) |
 | 0044 | [`0044-mesure-1-5-5-reepinglage-retex.md`](0044-mesure-1-5-5-reepinglage-retex.md) | Mesure 1.5.5 sous contrat v4, réépinglage de sept skills amont |
 | 0046 | [`0046-dcp-026-reference-autonome.md`](0046-dcp-026-reference-autonome.md) | Référence autonome DCP 0.2.3 (DCP-026) |
+| 0047 | [`0047-mesure-1-5-5-cli-0179-gpt-6-2-sol.md`](0047-mesure-1-5-5-cli-0179-gpt-6-2-sol.md) | Mesure 1.5.5 avec la CLI Codex 0.179.0 et gpt-6.2-sol |

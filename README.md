@@ -182,7 +182,9 @@ reste recommandée : voir la [note praticien](docs/deploiement-collectivite.md).
 
 **Candidat 1.5.5 en préparation, non mesuré, non qualifié** : réépinglage de drh-fpt 0.9.0,
 dpo-ct 0.2.4, dsi-fpt 0.3.0, dirfi-fpt 1.1.0, dpm-fpt 1.1.0, dcp-fpt 0.2.3 et recherche-juridique 3.7.1
-([ADR 0044](docs/adr/0044-mesure-1-5-5-reepinglage-retex.md)). Les marketplaces
+([ADR 0044](docs/adr/0044-mesure-1-5-5-reepinglage-retex.md)). Sa mesure est prévue avec
+la CLI Codex 0.179.0 et le modèle gpt-6.2-sol : elle ne sera pas comparable aux cycles 1.4.0
+à 1.5.4 ([ADR 0047](docs/adr/0047-mesure-1-5-5-cli-0179-gpt-6-2-sol.md)). Les marketplaces
 distribuent toujours la dernière version publiée.
 
 ## Mesure de la qualité

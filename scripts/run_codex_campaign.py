@@ -24,6 +24,7 @@ from run_plugin_campaign import ROOT, MCP_TOOLS, load_cases
 from codex_event_contract import timeline, behavior_errors
 from campaign_contract import CYCLE_CASES_FILE, campaign_cycle, load_cycle_cases
 from measurement_common import candidate, output_outside, write_new, run_cli, seal, digest, canonical, fingerprint
+from cli_toolchains import current_model
 
 PROFILE = "codex-copies-natives-mcp-v5"
 CHUNK_BYTES = 6000
@@ -346,7 +347,7 @@ def main() -> int:
     parser.add_argument("--case", action="append", dest="case_ids")
     parser.add_argument("--cycle-v4", action="store_true", help="Contrat v4 explicite, sans équivalence v2/v3")
     parser.add_argument("--codex", default="codex")
-    parser.add_argument("--model", default="gpt-6.1-sol")
+    parser.add_argument("--model", help="Défaut : modèle de mesure de la version courante (ADR 0047)")
     parser.add_argument("--timeout", type=int, default=360)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--stop-on-failure", action="store_true")
@@ -356,6 +357,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error("--timeout doit être positif")
+    args.model = args.model or current_model(ROOT)
     case_contract, cases = campaign_cycle(ROOT, args.plugin_commit, preparation=args.dry_run, cycle_v4=args.cycle_v4)
     selected = [c for c in cases if not args.case_ids or c["id"] in args.case_ids]
     if args.case_ids and len(selected) != len(set(args.case_ids)):

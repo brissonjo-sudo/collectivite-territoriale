@@ -1,0 +1,116 @@
+# ADR 0047 : mesure 1.5.5 avec la CLI Codex 0.179.0 et le modèle gpt-6.2-sol
+
+Date : 2026-12-22. Décision de Jo du 2026-12-22 : la 1.5.5 se mesure avec la CLI Codex
+stable 0.179.0 et le modèle gpt-6.2-sol (effort `high`), au lieu de
+`codex-cli 0.164.0-alpha.11.1` et de gpt-6.1-sol. La mesure Claude est reportée à un lot
+séparé. Préparation H1 ; aucun appel modèle, aucune campagne, aucun smoke ni aucune preuve
+dans ce lot.
+
+## Contexte
+
+La 1.5.5 n'a jamais été mesurée. L'[ADR 0044](0044-mesure-1-5-5-reepinglage-retex.md)
+prévoyait la CLI figée des versions 1.5.0 à 1.5.4 ; sa transition
+`toolchain-transition-0044.json` n'a jamais été fermée. Le H1 précédent (`185167c`), jamais
+mesuré, est levé : ce lot en constitue un nouveau. Deux éléments ont changé :
+
+- le harnais de mesure externe est perdu et il est réécrit, hors de ce dépôt ;
+- la CLI `codex-cli 0.164.0-alpha.11.1` n'a pas été retrouvée à l'identique : les binaires
+  publiés sur GitHub n'ont pas les empreintes mesurées.
+
+## Portée de la supersession
+
+Cette ADR additive supersède, dans l'ADR 0044 :
+
+- la décision c et le point 2 de la décision (même CLI figée et série comparable) ;
+- la transition et la CLI du tableau de la décision ;
+- les repères chiffrés de budget (tableau mesuré sur la 1.5.4 et estimation pour la 1.5.5).
+
+Tout le reste de l'ADR 0044 reste applicable, sans réécriture : la version, le runtime à
+sept skills, le contrat de cycle v4, la règle de budget de Jo (les 36 sessions de la
+campagne dans une seule fenêtre de 5 h, abandon sans mesure partielle en cas de
+débordement), la réserve sur dpo-ct et les comportements non couverts.
+
+## Décision
+
+1. **CLI.** `CAMPAIGN_155_CLI` (`scripts/cli_toolchains.py`), pour la seule 1.5.5 :
+
+   | Fichier | SHA-256 |
+   |---|---|
+   | `codex.exe` (`codex-cli 0.179.0`) | `a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213` |
+   | `codex-code-mode-host.exe` | `99dda69333934211bbe36af14bd281dfd9627f82926bb383dd48d40758217cfa` |
+   | `codex-command-runner.exe` | `3ad337c73777210c366cb95898b62e95bcc131fb37025088b1780d9ec71f6eb4` |
+   | `codex-windows-sandbox-setup.exe` | `234e98f05228836f1702e1fa0046f1a30d5222ad20ebda6f76b3ed76d18b5040` |
+
+2. **Modèle.** `measurement_model(version)` porte une table explicite : `gpt-6.2-sol` pour
+   la 1.5.5, `gpt-6.1-sol` pour les versions 1.1.0 à 1.5.4. Une version absente de la table
+   est refusée. L'assemblage et la résolution humaine lisent cette table. L'effort reste
+   `high`. Sans `--model`, les trois lanceurs du dépôt prennent le modèle de la version
+   courante du plugin.
+3. **Transition.** `scripts/toolchain-transition-0047.json`, préparée non fermée, remplace
+   la 0044. `MEASUREMENT_155_V4` reste à `None`.
+
+| Version | Commit lié | Transition | CLI | Modèle |
+|---|---|---|---|---|
+| 1.5.5 | `MEASUREMENT_155_V4` (`None` en H1) | `toolchain-transition-0047.json` | `CAMPAIGN_155_CLI` | `gpt-6.2-sol` |
+
+4. **Aucun assouplissement.** Le contrat v4, les pins antérieurs, les verrous `codex` et
+   `smoke_cli`, les transitions fermées et les preuves publiées ne changent pas. Une 1.5.5
+   présentée avec l'ancienne CLI ou avec gpt-6.1-sol est refusée ; une version antérieure
+   présentée avec gpt-6.2-sol l'est aussi.
+
+## Harnais réécrit
+
+Comme depuis l'[ADR 0031](0031-mesure-1-5-0-contrat-v4.md), la mesure réelle passe par un
+harnais externe. La consigne de relecture d'origine est perdue : la nouvelle est rédigée
+d'après l'[ADR 0032](0032-relecture-attestee-et-statuts-definis.md). Ce n'est pas le même
+texte, et cette ADR ne vérifie pas le nouveau harnais.
+
+Les lanceurs du dépôt ne peuvent pas mesurer la 1.5.5 :
+
+- `run_codex_campaign.py` et `review_codex_campaign.py` vérifient le binaire de campagne
+  sans commit de mesure, donc contre le verrou historique `codex` de `measurement-cli.json`.
+  Ils refusent la 0.179.0 en exécution réelle, avant comme après H2.
+- La relecture d'un reçu enregistré dépend, elle, du commit : tant que la mesure n'est pas
+  liée, un reçu de campagne 1.5.5 est comparé à ce même verrou et refusé ; après H2, il est
+  attendu sous `CAMPAIGN_155_CLI`.
+
+Le harnais vérifie donc lui-même `CAMPAIGN_155_CLI` (compagnons compris, placés à côté de
+`codex.exe`) et écrit des reçus dont `cli_phase` et `cli_toolchain` sont ceux que
+l'assemblage attend après H2.
+
+## Conséquences
+
+- **Comparabilité rompue.** La 1.5.5 n'est plus comparable aux cycles 1.4.0 à 1.5.4 : la
+  CLI, le modèle, le harnais et la consigne de relecture changent en même temps que le
+  runtime. Un écart de résultat ne peut pas être attribué aux seuls skills.
+- **Consommation inconnue.** Aucune mesure de gpt-6.2-sol n'est disponible. Le repère de
+  la 1.5.4 (environ 35 M de jetons d'entrée et 57 minutes avec gpt-6.1-sol) n'est plus
+  transposable, et l'estimation de l'ADR 0044 est retirée sans être remplacée. Le respect
+  de la fenêtre de 5 h n'est pas prévisible ; la règle d'abandon s'applique.
+- **Événements JSON non prouvés.** La compatibilité des événements de la 0.179.0 avec le
+  lanceur n'est pas établie sans session réelle. `timeline` classe tout type d'élément
+  inconnu en `trace_error`, et `sanitize` ignore les types qu'il ne connaît pas. Le
+  `--dry-run` ne lance aucun processus et ne le vérifie pas.
+- **Fichiers non épinglés.** Le format de pin couvre `codex.exe` et trois compagnons. Le
+  paquet 0.179.0 contient aussi `bin/codex-exec-server.exe` et `codex-path/rg.exe`, non
+  couverts, ainsi que des copies de deux compagnons sous `codex-resources/`, identiques
+  aux fichiers épinglés le 2026-12-22 mais non vérifiées à l'exécution.
+- **Cycle complet obligatoire**, et barrière de release rouge jusqu'au H3, comme le prévoit
+  l'ADR 0044.
+
+## Contre-épreuves
+
+`tests/test_transition_155_v4.py` vise la transition 0047 et refuse la CLI de la 1.5.0
+dans le manifeste comme dans le verrou. `tests/test_cli_toolchains.py` vérifie les pins, la
+table des modèles et le refus des reçus sous l'ancienne CLI.
+`tests/test_human_resolution.py` refuse une 1.5.5 sous gpt-6.1-sol et une version
+antérieure sous gpt-6.2-sol, à l'assemblage et à la résolution humaine.
+
+## Points ouverts pour Jo
+
+- **Compatibilité de la 0.179.0** : une session réelle préalable, à autoriser, avant de
+  consommer la fenêtre de la campagne.
+- **Budget** de la campagne (36 sessions) et du smoke (2 sessions).
+- **Mesure Claude** : lot séparé.
+- Les autres points ouverts de l'ADR 0044 (pont MCP, clés PISTE, réarmement du harnais sur
+  357 lignes, relecture de dpo-ct, six cas non couverts) restent ouverts.

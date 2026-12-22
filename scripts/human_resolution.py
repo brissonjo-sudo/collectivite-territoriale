@@ -13,7 +13,8 @@ from typing import Any
 import run_codex_campaign as campaign
 from measurement_common import bound, canonical, checked, digest, fingerprint
 from review_codex_campaign import validate_report
-from cli_toolchains import compatibility_files, contract_file, measurement_contract, require_cycle_version
+from cli_toolchains import (compatibility_files, contract_file, measurement_contract, measurement_model,
+                            require_cycle_version)
 import campaign_contract
 
 # ADR 0032 : familles d'invariants déjà vérifiées par le code du harnais (c1c3315), non abaissables.
@@ -211,13 +212,16 @@ def load_bundle(root: Path, directory: Path, target: dict) -> dict[str, Any]:
         for role, value in [('reponse', source), ('relecture', review)]:
             if (value.get('case_id') != name or value.get('role') != role
                     or value.get('campaign_attempt_id') != attempt or value.get('campaign_only') is not True
-                    or value.get('diagnostic_only') is True or value.get('model_requested') != 'gpt-6.1-sol'
+                    or value.get('diagnostic_only') is True
                     or value.get('effort_requested') != 'high' or value.get('process_exit') != 0
                     or value.get('execution_errors') or value.get('failures')
                     or value.get('technical_status') != 'passed' or value.get('response_technical_failures')):
                 raise ValueError('Échec technique ou session étrangère non résoluble')
             compatible(root, value, target)
             require_cycle_version(measurement_contract(root, commit), version, commit)
+            # ADR 0047 : après la compatibilité, la version de la cible est celle de la mesure.
+            if value.get('model_requested') != measurement_model(version):
+                raise ValueError('Modèle de mesure différent de celui de la version')
             identity = value['origin']['thread_id']
             if identity in threads:
                 raise ValueError('Conversation réutilisée')

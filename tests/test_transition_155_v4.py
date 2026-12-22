@@ -1,4 +1,4 @@
-"""Transition fermée 1.5.5 sous contrat v4 (ADR 0044) sur un vrai SHA de fixture locale, jamais une mesure."""
+"""Transition fermée 1.5.5 sous contrat v4 (ADR 0047) sur un vrai SHA de fixture locale, jamais une mesure."""
 from pathlib import Path
 import copy
 import json
@@ -39,7 +39,7 @@ class Transition155V4Tests(unittest.TestCase):
         self.write(self.config_path, config)
         self.manifest_path = self.root / cli.TRANSITION_155_V4
         self.open_manifest = {'adr': cli.ADR_155_V4, 'measurement_commit': None,
-            'case_contract_sha256': cli.CYCLE_V4[1], 'campaign_cli': cli.CAMPAIGN_150_CLI,
+            'case_contract_sha256': cli.CYCLE_V4[1], 'campaign_cli': cli.CAMPAIGN_155_CLI,
             'source_files_sha256': {n: None for n in self.names}, 'target_files_sha256': {n: None for n in self.names}}
         self.write(self.manifest_path, self.open_manifest)
         for name, _ in (*cli.CYCLE_CONTRACTS.values(), cli.CYCLE_V4):
@@ -53,7 +53,7 @@ class Transition155V4Tests(unittest.TestCase):
         self.cli_path.write_text(raw.replace(UNBOUND + '\n', "MEASUREMENT_155_V4: str | None = '" + self.h1 + "'\n", 1),
                                  encoding='utf-8', newline='\n')
         config['prepared_cycles']['1.5.5-v4']['measurement_commit'] = self.h1
-        config['campaign_measurements'][self.h1] = {'campaign_cli': cli.CAMPAIGN_150_CLI,
+        config['campaign_measurements'][self.h1] = {'campaign_cli': cli.CAMPAIGN_155_CLI,
                                                   'case_contract_sha256': cli.CYCLE_V4[1]}
         self.write(self.config_path, config)
         self.transition = {**copy.deepcopy(self.open_manifest), 'measurement_commit': self.h1,
@@ -212,7 +212,7 @@ class Transition155V4Tests(unittest.TestCase):
     def test_cli_ou_compagnon_non_exact_refuse(self):
         for mutate in ('version', 'companion', 'sha256'):
             with self.subTest(champ=mutate):
-                pin = copy.deepcopy(cli.CAMPAIGN_150_CLI)
+                pin = copy.deepcopy(cli.CAMPAIGN_155_CLI)
                 if mutate == 'version':
                     pin['version'] = 'codex-cli 0.162.0-alpha.17.2'
                 elif mutate == 'sha256':
@@ -224,18 +224,23 @@ class Transition155V4Tests(unittest.TestCase):
                 self.refused()
 
     def test_cli_d_une_autre_version_refusee(self):
-        self.transition['campaign_cli'] = copy.deepcopy(cli.CAMPAIGN_140_CLI)
-        self.refresh()
-        self.refused('Manifeste 1.5.5 non fermé')
+        # ADR 0047 : la CLI de la 1.5.0, prévue par l'ADR 0044, n'est plus admise pour la 1.5.5.
+        for other in (cli.CAMPAIGN_140_CLI, cli.CAMPAIGN_150_CLI):
+            with self.subTest(cli=other['version']):
+                self.transition['campaign_cli'] = copy.deepcopy(other)
+                self.refresh()
+                self.refused('Manifeste 1.5.5 non fermé')
 
     def test_cli_d_une_autre_version_dans_le_verrou_refusee(self):
-        config = json.loads(self.config_path.read_bytes())
-        config['campaign_measurements'][self.h1]['campaign_cli'] = copy.deepcopy(cli.CAMPAIGN_140_CLI)
-        self.write(self.config_path, config)
-        self.retarget('scripts/measurement-cli.json')
-        self.refused('Modification du verrou autre que la liaison H1')
-        with self.assertRaisesRegex(ValueError, 'Mesure v4 sans contrat CLI/cas épinglé'):
-            cli.measurement_contract(self.root, self.h1)
+        for other in (cli.CAMPAIGN_140_CLI, cli.CAMPAIGN_150_CLI):
+            with self.subTest(cli=other['version']):
+                config = json.loads(self.config_path.read_bytes())
+                config['campaign_measurements'][self.h1]['campaign_cli'] = copy.deepcopy(other)
+                self.write(self.config_path, config)
+                self.retarget('scripts/measurement-cli.json')
+                self.refused('Modification du verrou autre que la liaison H1')
+                with self.assertRaisesRegex(ValueError, 'Mesure v4 sans contrat CLI/cas épinglé'):
+                    cli.measurement_contract(self.root, self.h1)
 
     def test_lecteur_modifie_meme_avec_hash_cible_recalcule_refuse(self):
         self.cli_path.write_bytes(self.cli_path.read_bytes() + b'# hors liaison\n')
@@ -304,7 +309,7 @@ class Repository155V4Tests(unittest.TestCase):
         manifest = json.loads((ROOT / cli.TRANSITION_155_V4).read_bytes())
         commit, measurements = cli.MEASUREMENT_155_V4, self.config['campaign_measurements']
         self.assertEqual(manifest['adr'], cli.ADR_155_V4)
-        self.assertEqual(manifest['campaign_cli'], cli.CAMPAIGN_150_CLI)
+        self.assertEqual(manifest['campaign_cli'], cli.CAMPAIGN_155_CLI)
         self.assertEqual(manifest['case_contract_sha256'], cli.CYCLE_V4[1])
         if commit is None:
             self.assertIsNone(manifest['measurement_commit'])
@@ -314,7 +319,7 @@ class Repository155V4Tests(unittest.TestCase):
                                                  cli.MEASUREMENT_153_V4, cli.MEASUREMENT_154_V4})
             self.assertIsNone(cli.measurement_contract(ROOT, '0' * 40))
         else:
-            self.assertEqual(measurements[commit], {'campaign_cli': cli.CAMPAIGN_150_CLI,
+            self.assertEqual(measurements[commit], {'campaign_cli': cli.CAMPAIGN_155_CLI,
                                                     'case_contract_sha256': cli.CYCLE_V4[1]})
 
     def test_pins_fermes_et_distincts(self):
@@ -325,6 +330,20 @@ class Repository155V4Tests(unittest.TestCase):
         self.assertNotEqual(cli.CAMPAIGN_150_CLI['sha256'], cli.CAMPAIGN_140_CLI['sha256'])
         self.assertEqual(self.config['campaign_measurements'][cli.MEASUREMENT_140_V4]['campaign_cli'],
                          cli.CAMPAIGN_140_CLI)
+
+    def test_pin_155_exact_et_transition_0047_a_la_place_de_0044(self):
+        self.assertEqual(cli.CAMPAIGN_155_CLI, {
+            'version': 'codex-cli 0.179.0',
+            'sha256': 'a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213',
+            'companions_sha256': {
+                'codex-code-mode-host.exe': '99dda69333934211bbe36af14bd281dfd9627f82926bb383dd48d40758217cfa',
+                'codex-command-runner.exe': '3ad337c73777210c366cb95898b62e95bcc131fb37025088b1780d9ec71f6eb4',
+                'codex-windows-sandbox-setup.exe': '234e98f05228836f1702e1fa0046f1a30d5222ad20ebda6f76b3ed76d18b5040'}})
+        self.assertEqual(cli.v4_measurements()['1.5.5'][4], cli.CAMPAIGN_155_CLI)
+        self.assertEqual({v for v, entry in cli.v4_measurements().items() if entry[4] == cli.CAMPAIGN_155_CLI}, {'1.5.5'})
+        self.assertEqual(cli.TRANSITION_155_V4, 'scripts/toolchain-transition-0047.json')
+        self.assertFalse((ROOT / 'scripts/toolchain-transition-0044.json').exists())
+        self.assertTrue((ROOT / cli.ADR_155_V4).is_file())
 
     def test_contrat_v4_inchange(self):
         self.assertEqual(cli.CYCLE_V4[1], 'be70f64b4650a72c15a33e477c81f84c61c602ceb22ad23cc1783c3412888f24')

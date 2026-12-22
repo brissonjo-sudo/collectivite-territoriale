@@ -38,10 +38,18 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   relecture par un DPO humain à faire avant usage opérationnel.
 - Les H1 précédents (`f141879`, `5fa9e03`, `a12c1ec` puis `253168e`) sont levés sans avoir été
   mesurés.
-- Cycle 1.5.5 préparé en H1 (ADR 0044) : contrat v4 inchangé, même CLI figée que la
-  1.5.0, transition 0044 non fermée. Le runtime change : cycle complet (campagne 18 cas,
-  relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de release
-  reste rouge jusqu'au H3.
+- Protocole de mesure changé le 22 décembre 2026 (ADR 0047, qui remplace sur ces points
+  l'ADR 0044) : CLI Codex stable `codex-cli 0.179.0` (`CAMPAIGN_155_CLI`) et modèle
+  gpt-6.2-sol, effort `high` ; les versions antérieures restent vérifiées avec gpt-6.1-sol
+  (`measurement_model`). Sans `--model`, les lanceurs du dépôt prennent le modèle de la
+  version courante. La 1.5.5 n'est plus comparable aux cycles 1.4.0 à 1.5.4 ; le harnais
+  externe est réécrit, la consommation de gpt-6.2-sol est inconnue et la compatibilité des
+  événements JSON de la 0.179.0 n'est pas prouvée sans session réelle. La mesure Claude
+  est reportée à un lot séparé.
+- Cycle 1.5.5 préparé en H1 (ADR 0044, ADR 0047) : contrat v4 inchangé, transition 0047 non
+  fermée à la place de la 0044, jamais fermée. Le runtime change : cycle complet (campagne
+  18 cas, relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de
+  release reste rouge jusqu'au H3. Le H1 précédent (`185167c`) n'a pas été mesuré.
 - **Non couverts** : les six contrôles de comportement demandés (cinq par la seconde
   relecture amont, un avec dirfi-fpt 1.1.0) : objets connectés sans surveillance, attribution indirecte d'un appareil, STOP en
   premier sur une demande mixte, activation réelle de `dpo-ct` sur un enregistrement de
