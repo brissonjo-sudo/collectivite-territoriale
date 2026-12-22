@@ -60,12 +60,8 @@ réutilisation. L'ADR 0043 demande un cadrage `dpo-ct` avant tout branchement : 
 La branche des manifestes reste en brouillon tant que ces points ne sont pas levés :
 
 1. **La 1.5.5 est publiée.** Son H1 est gelé ; ce lot n'entre pas dans sa mesure.
-2. **Heures gratuites Render.** Le serveur et le pont `droit-francais` sont tous deux sur
-   l'offre gratuite et partagent 750 heures par mois, dont la marge est déjà faible. Une fois
-   ce quota épuisé, Render suspend tous les services gratuits jusqu'au
-   mois suivant, donc aussi l'accès à Légifrance. Chaque client du plugin peut réveiller le
-   nouveau serveur à son démarrage. Une offre payante, ou un autre hébergement, est à
-   décider par Jo.
+2. **Hébergement.** L'offre actuelle de Render est gratuite ; sa capacité doit être revue
+   avant une diffusion à tous les utilisateurs du plugin. Décision de Jo.
 3. **Réveil du service.** Endormi après 15 minutes sans trafic, le service a mis 28,7 s à
    répondre à la première connexion (une mesure, le 2026-12-22), puis 0,1 s. Codex attend 10 s
    par défaut (`startup_timeout_sec`) : le premier démarrage échouera probablement. Pour
