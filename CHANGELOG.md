@@ -54,6 +54,8 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
 - Mesure 1.5.5 : bac à sable Windows `unelevated` au lieu d'`elevated`, faute de droits
   d'administrateur sur le poste (ADR 0047, amendement). Isolement plus faible, fonctionnement
   non vérifié.
+- Lecture des événements de la CLI 0.179.0 : les éléments `tool_call` `exec` et `wait` du mode
+  « code » sont admis, tout autre outil reste refusé (ADR 0047, amendement).
 - Cycle 1.5.5 préparé en H1 (ADR 0044, ADR 0047) : contrat v4 inchangé, transition 0047 non
   fermée à la place de la 0044, jamais fermée. Le runtime change : cycle complet (campagne
   18 cas, relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de

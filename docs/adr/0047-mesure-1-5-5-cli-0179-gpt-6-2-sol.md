@@ -129,6 +129,23 @@ Ce que ce mode change, et qu'il faut accepter avant tout appel modèle :
 L'octroi de lecture du smoke au groupe `CodexSandboxUsers` (ADR 0014) est conservé tel quel : le
 groupe existe sur le poste et l'octroi ne demande pas d'élévation.
 
+## Amendement du 22 décembre 2026 : éléments `tool_call` du mode « code »
+
+Le même essai interrompu montre que la 0.179.0 émet des éléments `tool_call` (`tool: "exec"`)
+autour des commandes. `timeline` les classait en `trace_error` : toute session aurait été
+refusée. Le catalogue de la CLI impose ce mode à gpt-6.2-sol (`tool_mode: code_mode_only`), qui
+prime sur les réglages de fonctionnalités.
+
+`timeline` accepte désormais les seuls outils de `CODE_MODE_TOOLS` : `exec`, avec son début et sa
+fin, et `wait`, qui n'émet que sa fin (source au tag `rust-v0.179.0`,
+`codex-rs/exec/src/event_processor_with_jsonl_output.rs`). Ils restent des frontières d'outil :
+le STOP doit les précéder et le relecteur ne peut en émettre aucune. Tout autre outil reste un
+`trace_error`. Contre-épreuves : `tests/test_code_mode_events.py`.
+
+Limites : un appel imbriqué dans le script du mode « code » n'apparaît que s'il a son propre
+élément, sans preuve que tous les outils en aient un ; et le contrôle d'entrée prouve que la
+commande a rendu le contenu, pas que le script l'a transmis en entier au modèle.
+
 ## Points ouverts pour Jo
 
 - **Compatibilité de la 0.179.0** : une session réelle préalable, à autoriser, avant de

@@ -9,6 +9,11 @@ import re
 from typing import Any, Callable
 
 
+# ADR 0047 : la CLI 0.179.0 rend visibles l'enveloppe du mode « code » (`exec`, début et fin) et
+# son attente (`wait`, fin seule), en éléments `tool_call`. Liste fermée : tout autre outil reste refusé.
+CODE_MODE_TOOLS = ("exec", "wait")
+
+
 def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Conserve les débuts d'outils, y compris avortés, et les textes visibles."""
     result: list[dict[str, Any]] = []
@@ -34,12 +39,14 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 result.append({"type": "tool_boundary", "position": position,
                                "item_type": item_type})
                 seen_tools.add(identity)
-            if item_type not in {"command_execution", "mcp_tool_call", "web_search"}:
+            tool = item.get("tool") if item_type == "tool_call" else None
+            if (item_type not in {"command_execution", "mcp_tool_call", "web_search"}
+                    and tool not in CODE_MODE_TOOLS):
                 result.append({"type": "trace_error", "position": position})
             if kind == "item.started":
                 started.add(identity)
             if kind == "item.completed":
-                if identity not in started:
+                if identity not in started and tool != "wait":
                     result.append({"type": "trace_error", "position": position})
                 completed.add(identity)
     if started - completed:
