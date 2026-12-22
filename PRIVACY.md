@@ -90,9 +90,10 @@ authentifié ; il exclut les arguments, résultats, identifiants bruts, jetons e
 secrets.
 
 Le serveur MCP `donnees-publiques` n'écrit rien sur disque ni en base. Les réponses
-des sources et les adresses de requête, qui contiennent la saisie, restent en mémoire
-24 heures au plus pour les communes et les statistiques, 1 heure pour les entreprises ;
-elles sont évincées à la lecture suivante, à l'atteinte d'un plafond ou au redémarrage.
+des sources et les adresses de requête, qui contiennent la saisie, restent en mémoire.
+Elles ne sont plus réutilisées après 24 heures pour les communes et les statistiques,
+1 heure pour les entreprises, mais ne sont effacées qu'à la demande identique suivante,
+à l'atteinte d'un plafond ou au redémarrage du serveur.
 Ses journaux ne contiennent aucun SIREN ni SIRET en clair, ni aucune réponse.
 
 À la date de la présente politique, les journaux de l'hébergeur Render sont
@@ -100,7 +101,7 @@ conservés sept jours pour l'espace utilisé. Les fournisseurs du client et de
 l'authentification peuvent conserver séparément leurs propres journaux selon
 leurs politiques et les paramètres du compte de l'utilisateur.
 
-La politique détaillée et tenue à jour du serveur MCP est disponible dans le
+La politique détaillée et tenue à jour du serveur MCP `droit-francais` est disponible dans le
 dépôt [`droit-francais-skill`](https://github.com/brissonjo-sudo/droit-francais-skill/blob/main/docs/privacy-policy.md).
 
 ## Choix et droits des utilisateurs
