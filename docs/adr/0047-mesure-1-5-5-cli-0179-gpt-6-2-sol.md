@@ -107,6 +107,28 @@ table des modèles et le refus des reçus sous l'ancienne CLI.
 `tests/test_human_resolution.py` refuse une 1.5.5 sous gpt-6.1-sol et une version
 antérieure sous gpt-6.2-sol, à l'assemblage et à la résolution humaine.
 
+## Amendement du 22 décembre 2026 : bac à sable sans élévation
+
+Décision de Jo. Le poste de mesure n'a pas de droits d'administrateur : lors d'un essai réel
+interrompu, chaque commande de lecture a échoué avec le code Windows 1223 (lancement de
+l'assistant d'installation du bac à sable `elevated` annulé). La campagne et le smoke passent
+donc `windows.sandbox="unelevated"` (constante `WINDOWS_SANDBOX`). La politique reste
+`--sandbox read-only`.
+
+Ce que ce mode change, et qu'il faut accepter avant tout appel modèle :
+
+- les commandes du modèle s'exécutent sous le compte de l'utilisateur, et non sous un compte
+  local distinct : la politique `read-only` laisse lire tout ce que ce compte peut lire ;
+- une lecture hors de `.agents/skills` est refusée par les contrôles (`unexpected_command`),
+  **après coup** : elle n'est pas empêchée, et son contenu a alors déjà été transmis au modèle ;
+- les règles de pare-feu du bac à sable appartiennent à l'installation `elevated` : aucun
+  blocage réseau équivalent n'est attendu ;
+- le fonctionnement de ce mode avec la 0.179.0 sur ce poste n'est pas vérifié à la date de cet
+  amendement.
+
+L'octroi de lecture du smoke au groupe `CodexSandboxUsers` (ADR 0014) est conservé tel quel : le
+groupe existe sur le poste et l'octroi ne demande pas d'élévation.
+
 ## Points ouverts pour Jo
 
 - **Compatibilité de la 0.179.0** : une session réelle préalable, à autoriser, avant de

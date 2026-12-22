@@ -51,6 +51,9 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   externe est réécrit, la consommation de gpt-6.2-sol est inconnue et la compatibilité des
   événements JSON de la 0.179.0 n'est pas prouvée sans session réelle. La mesure Claude
   est reportée à un lot séparé.
+- Mesure 1.5.5 : bac à sable Windows `unelevated` au lieu d'`elevated`, faute de droits
+  d'administrateur sur le poste (ADR 0047, amendement). Isolement plus faible, fonctionnement
+  non vérifié.
 - Cycle 1.5.5 préparé en H1 (ADR 0044, ADR 0047) : contrat v4 inchangé, transition 0047 non
   fermée à la place de la 0044, jamais fermée. Le runtime change : cycle complet (campagne
   18 cas, relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de

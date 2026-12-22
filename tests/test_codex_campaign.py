@@ -42,7 +42,7 @@ class CodexCampaignTests(unittest.TestCase):
         self.assertFalse(any("mcp_servers." in s for s in degraded_cmd))
         self.assertIn("--ignore-user-config", degraded_cmd)
         self.assertIn('web_search="disabled"', degraded_cmd)
-        self.assertIn('windows.sandbox="elevated"', degraded_cmd)
+        self.assertIn('windows.sandbox="unelevated"', degraded_cmd)
         self.assertIn("read-only", degraded_cmd)
 
     def test_timeout_ne_fabrique_pas_de_reponse(self):

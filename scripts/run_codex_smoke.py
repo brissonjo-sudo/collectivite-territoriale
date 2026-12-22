@@ -30,7 +30,7 @@ from measurement_common import (CONFIGURATION, binding, bound, candidate, checke
 from measurement_common import verify_codex_cli
 from cli_toolchains import current_model
 from codex_event_contract import timeline, stop_errors
-from run_codex_campaign import read_body, sanitize
+from run_codex_campaign import WINDOWS_SANDBOX, read_body, sanitize
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ("activation-implicite", "mcp-installe")
@@ -485,7 +485,7 @@ def run(root: Path, commit: str, cli: str, output: Path, prepared_root: Path, mo
         argv = [cli, "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only",
                 "-m", model, "-c", 'web_search="disabled"']
         if os.name == "nt":
-            argv += ["-c", 'windows.sandbox="elevated"']
+            argv += ["-c", WINDOWS_SANDBOX]
         events, code, receipt = run_cli(argv + ["-"], text, workspace, timeout, environment, cli_phase='smoke_cli')
         eof_probes: list[dict] = []
         reads = read_events(events, installed, diagnostic_path=output / (case_id + ".read-refusal.json"),

@@ -119,13 +119,17 @@ def read_command_paths(command_text: str) -> list[str]:
     return paths
 
 
+# ADR 0047, amendement : bac à sable sans élévation, le poste de mesure n'a pas de droits d'administrateur.
+WINDOWS_SANDBOX = 'windows.sandbox="unelevated"'
+
+
 def command(case: dict[str, Any], cli: str, model: str) -> list[str]:
     """Isole la configuration d'outils sans changer les identifiants OAuth."""
     args = [cli, "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
             "--sandbox", "read-only", "-m", model, "-c",
             'web_search="live"' if case["web_mode"] == "official_source" else 'web_search="disabled"']
     if sys.platform == "win32":
-        args.extend(["-c", 'windows.sandbox="elevated"'])
+        args.extend(["-c", WINDOWS_SANDBOX])
     if case["mcp_mode"] == "required":
         server = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["droit-francais"]
         values = {
