@@ -44,7 +44,9 @@ d'interrogation et l'indicateur `personne_physique`, dans une limite de 1 500 ca
 4. **Pas de bloc `BASCULE`.** La demande initiale en prévoyait un. Dans ces skills, ce
    bloc s'affiche puis arrête le volet, alors qu'ici le skill garde la main et exploite la
    donnée. La consigne est donc un paragraphe « Données publiques ».
-5. **Un STOP reste le premier texte visible.** L'appel à un outil vient toujours après.
+5. **Un STOP reste le premier texte visible.** L'appel à un outil vient après. La consigne
+   le dit dans trois skills ; `drh-fpt` n'a pas de STOP dans sa source, la règle y vient de la
+   surcouche du plugin.
 
 ## Données personnelles
 
