@@ -14,7 +14,7 @@
   "decision_date": "2026-12-21",
   "reference": {
     "evidence_path": "tests/evidence/2026-12-01-dcp-026/dcp-autonome.json",
-    "sha256": "8a6dd6ed2b5de50aac7c5f9ec58424cb403257d996c4f764018e6ee58e82d8cf",
+    "sha256": "90a7811d766fba8e349a2634aa483bf84720919574245a8e1973672498c0594c",
     "source_repository": "https://github.com/brissonjo-sudo/DCP-fpt",
     "source_proof_commit": "27a6fc61f92cbd9e0ff621a215be28804bbd4800",
     "source_summary_sha256": "d819e8ab7a1e3ccce1544fb4daee680362988c19a15d2692109da2a226ebdec0",

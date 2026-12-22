@@ -27,13 +27,17 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   reporté le 21 décembre : « texte récupéré » ou « lu dans cette session » est réservé au
   libellé reçu du MCP juridique. Une page web, même officielle, se dit « page officielle
   consultée (site) », avec le seul passage exact utilisé entre guillemets : la trace ne
-  conserve pas le texte des pages (cas `plugin-prime-depart-retraite`, réservé en 1.5.3 et
-  1.5.4).
+  conserve pas le texte des pages (cas `plugin-prime-depart-retraite`, jugé conforme en 1.5.3
+  et 1.5.4 après levée par Jo de points `non_verifiable` ; en 1.5.4, avec un commentaire sur
+  l'affirmation fausse « texte récupéré »).
 - `dcp-fpt` 0.2.3 (ADR 0046) : la 3e ligne de la BASCULE dirfi-fpt devient « Ce volet est
   renvoyé à dirfi-fpt ; DCP ne le détaille ni ne le traite » et une frontière se cite
   « dcp-fpt, §5.5 », sans lien ni chemin. Nouvelle référence autonome DCP-026 (28/28 à
-  `a7e09d9`, relue par Jo avec trois réserves) ; aucune mesure plugin transférée.
-- Les H1 précédents (`f141879`, `5fa9e03` puis `a12c1ec`) sont levés sans avoir été mesurés.
+  `a7e09d9`, avis de Jo avec trois réserves) ; aucune mesure plugin transférée.
+- `dpo-ct` 0.2.4 maintenu avec réserve (ADR 0044) : version non qualifiée dans son dépôt amont,
+  relecture par un DPO humain à faire avant usage opérationnel.
+- Les H1 précédents (`f141879`, `5fa9e03`, `a12c1ec` puis `253168e`) sont levés sans avoir été
+  mesurés.
 - Cycle 1.5.5 préparé en H1 (ADR 0044) : contrat v4 inchangé, même CLI figée que la
   1.5.0, transition 0044 non fermée. Le runtime change : cycle complet (campagne 18 cas,
   relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de release

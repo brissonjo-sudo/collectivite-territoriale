@@ -19,9 +19,11 @@ justification d'une frontière produisait un lien vers un fichier du skill. DCP-
 
 DCP-fpt 0.2.3 a été mesuré au commit `a7e09d97b0005f4add558853331a35221d09584a` (tentative
 `dcp-026-20261130-a`) : 28 RÉUSSITE, aucune DEMI-RÉUSSITE, aucun ÉCHEC ; seuil atteint.
-Jo (non praticien) a relu les 28 réponses : 25 conformes et trois réserves (cas-07,
-cas-15, cas-17). Les preuves publiques sont fusionnées dans DCP-fpt (PR 28) au commit
-`27a6fc61f92cbd9e0ff621a215be28804bbd4800`.
+Jo (non praticien) a donné son avis en chat le 1er décembre sur les 28 cas : 25 conformes et
+trois réserves (cas-07, cas-15, cas-17). Les textes des réserves ont été proposés par Claude
+et repris sans modification ; le choix s'appuie sur des retours d'autres modèles d'IA, qui ne
+valent pas avis humain (champ `source` de l'avis public). Les preuves publiques sont
+fusionnées dans DCP-fpt (PR 28) au commit `27a6fc61f92cbd9e0ff621a215be28804bbd4800`.
 
 Le pin est le commit de preuve, comme pour les références précédentes : `27a6fc6`. Entre
 le commit mesuré et lui, aucun fichier runtime ne change ; les 30 fichiers mesurés sont
@@ -41,8 +43,8 @@ DCP-025 et son pin `86d9896` sont refusés pour le candidat courant. Son contrat
 dans `scripts/dcp-protocol-0025.json` ; sa batterie de mutations reste exercée sur son
 runtime 0.2.2 exact, restauré depuis `main` (`474636e`).
 
-Les champs `human_legal_validation` et `publication_ready` restent faux. La relecture
-autonome de Jo ne vaut ni relecture des cas du plugin, ni validation du smoke, ni relecture
+Les champs `human_legal_validation` et `publication_ready` restent faux. L'avis de
+Jo sur la mesure autonome ne vaut ni relecture des cas du plugin, ni validation du smoke, ni relecture
 praticien.
 
 ## Conséquences

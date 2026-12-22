@@ -1,9 +1,10 @@
 # ADR 0044 : mesure 1.5.5 sous contrat v4, réépinglage de sept skills amont
 
 Date : 2026-12-07. Décisions de Jo du 2026-12-07 : « 1.5.5 (Recommandé) », « Garder v4
-(Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Complément du 2026-12-21 : « Joindre à
-la 1.5.5 » (dpm-fpt 1.1.0) report du correctif de provenance et dcp-fpt 0.2.3. Préparation H1 ; aucun modèle, aucune campagne, aucun smoke ni
-aucune preuve dans ce lot.
+(Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Compléments du 2026-12-21 : dpm-fpt 1.1.0
+(« Joindre à la 1.5.5 »), correctif de provenance et dcp-fpt 0.2.3. Complément du 2026-12-22 :
+maintien de dpo-ct 0.2.4 avec réserve. Préparation H1 ; aucun modèle, aucune campagne, aucun
+smoke ni aucune preuve dans ce lot.
 
 ## Contexte
 
@@ -55,6 +56,13 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 - j. « Oui, intègre dcp-fpt 0.2.3 et prépare le H1, sans campagne » : dcp-fpt 0.2.3, prévu
   par la préparation du 2026-11-28, entre dans le candidat avec sa référence autonome
   DCP-026. Le troisième H1 (`a12c1ec`), jamais mesuré, est levé.
+
+## Complément de Jo (2026-12-22)
+
+- k. « Oui » à la proposition d'un dernier H1, sans campagne : dpo-ct reste en 0.2.4, avec la
+  réserve décrite dans les conséquences, et la nature de l'avis sur DCP-026 est précisée
+  ([ADR 0046](0046-dcp-026-reference-autonome.md)). Aucun fichier de skill ne change. Le
+  quatrième H1 (`253168e`), jamais mesuré, est levé.
 
 ## Décision
 
@@ -114,6 +122,13 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 - **Comportements de dpm-fpt 1.1.0 non couverts.** Le protoxyde d'azote et les dépôts
   sauvages ne figurent pas dans le contrat v4. Ils n'ont été mesurés qu'en amont, sur un
   partiel non comparable aux campagnes complètes.
+- **Réserve sur dpo-ct 0.2.4.** Cette version n'est pas qualifiée dans son propre dépôt :
+  4 cas réussis sur 12 en lecture stricte, 7 sur 12 en lecture souple
+  (`docs/review-2026-12-10.md` de DPO-CT). La note amont de la 0.2.6 exige la relecture d'un
+  DPO humain, corrections des versions 0.2.4 à 0.2.6 comprises, et sa réserve du 2026-12-12
+  rapporte la recommandation de garder 0.2.3 d'ici là. Aucune trace de cette relecture n'a
+  été trouvée. Jo maintient 0.2.4 en connaissance de cause ; les versions 0.2.5 à 0.2.7 ne
+  sont pas embarquées. La campagne du plugin ne remplace pas la relecture du DPO.
 
 ## Règle de budget
 
@@ -169,6 +184,8 @@ installé.
   `smoke-l154-a` avait échoué sur un HTTP 429).
 - **Harnais externe** : l'entrée DCP compte désormais 357 lignes (355 en 0.2.2) ; le
   réarmer avant le smoke.
+- **Relecture de dpo-ct par un DPO humain** : à organiser avant tout usage opérationnel de
+  la 0.2.4 (réserve ci-dessus).
 - **Six cas de la PR 52** : décider s'ils font l'objet d'un nouveau contrat de cycle, dans
   une ADR dédiée, pour un cycle ultérieur.
 - **Poussée, fusion et publication** restent des décisions de Jo.

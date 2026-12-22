@@ -69,7 +69,7 @@
       "cas-17": "Les délais figurent dans l'article R. 551-7 du CJA, mais \"publication ou notification qualifiée\" ne précise pas qu'il s'agit d'un avis d'attribution publié au JOUE ou, pour les seuls marchés fondés sur un accord-cadre ou un système d'acquisition dynamique, d'une notification mentionnant le nom du titulaire et les motifs du choix de son offre. Risque d'erreur sur le point de départ ; aucune date butoir n'est toutefois calculée."
     }
   },
-  "human_review_note": "Relecture humaine du fond des 28 réponses de la mesure autonome DCP 0.2.3, avec trois réserves (cas-07, cas-15, cas-17) ; trois alertes de provenance conservées (cas-05). Ne vaut pas relecture praticien ni validation du plugin.",
+  "human_review_note": "Avis humain de Jo (non praticien) donné en chat le 2026-12-01 sur les 28 cas de la mesure autonome DCP 0.2.3 : 25 conformes et trois réserves (cas-07, cas-15, cas-17), dont les textes ont été proposés par Claude et repris sans modification. Choix appuyé sur des retours d'autres modèles d'IA, qui ne valent pas avis humain. Trois alertes de provenance conservées (cas-05). Ne vaut pas relecture praticien ni validation du plugin.",
   "human_legal_validation": false,
   "publication_ready": false,
   "scope": "Seuil automatique de mesure ; relecture juridique et provenance distinctes."
