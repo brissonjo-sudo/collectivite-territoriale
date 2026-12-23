@@ -1,44 +1,221 @@
 """ADR 0047 : éléments `tool_call` du mode « code » de la CLI 0.179.0."""
+from contextlib import redirect_stdout
+import io
+import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 from codex_event_contract import stop_errors, timeline
+from campaign_contract import load_cycle_cases
+import run_codex_campaign as campaign
+
+CONTRAT = 'scripts/cas-plugin-cycle-v4.json'
+DEBUT, FIN = 'item.started', 'item.completed'
+ENTREE = "Get-Content -LiteralPath '.agents/skills/dpo-ct/SKILL.md' -Encoding utf8 | Select-Object -Skip 0 -First 9"
+REFERENCE = "Get-Content -LiteralPath '.agents/skills/dpo-ct/references/a.md' -Encoding utf8"
 
 
-def outil(genre, outil_nom, identite='item_1'):
-    return {'type': genre, 'item': {'id': identite, 'type': 'tool_call', 'tool': outil_nom}}
+def outil(genre, nom, identite='x'):
+    return {'type': genre, 'item': {'id': identite, 'type': 'tool_call', 'tool': nom}}
 
 
-def texte(valeur):
-    return {'type': 'item.completed', 'item': {'id': 'item_0', 'type': 'agent_message', 'text': valeur}}
+def paire(item):
+    return [{'type': genre, 'item': dict(item)} for genre in (DEBUT, FIN)]
+
+
+def commande(identite, texte):
+    return paire({'id': identite, 'type': 'command_execution', 'command': texte})
+
+
+def mcp(identite):
+    return paire({'id': identite, 'type': 'mcp_tool_call', 'server': 'droit-francais', 'tool': 'search'})
+
+
+def cellule(identite, *contenus):
+    return [outil(DEBUT, 'exec', identite), *[e for c in contenus for e in c], outil(FIN, 'exec', identite)]
+
+
+def texte(valeur, identite='m'):
+    return {'type': FIN, 'item': {'id': identite, 'type': 'agent_message', 'text': valeur}}
 
 
 def erreurs(evenements):
-    return [e for e in timeline(evenements) if e['type'] == 'trace_error']
+    return [e['position'] for e in timeline(evenements) if e['type'] == 'trace_error']
 
 
-class CodeModeEventsTests(unittest.TestCase):
-    def test_enveloppe_exec_appariee_acceptee_mais_reste_un_outil(self):
-        lignes = timeline([outil('item.started', 'exec'), outil('item.completed', 'exec')])
-        self.assertEqual([e['type'] for e in lignes], ['tool_boundary'])
+def frontieres(evenements):
+    return [e['position'] for e in timeline(evenements) if e['type'] == 'tool_boundary']
 
-    def test_wait_sans_debut_accepte(self):
-        self.assertEqual(erreurs([outil('item.completed', 'wait')]), [])
 
-    def test_exec_sans_fin_ou_sans_debut_refuse(self):
-        self.assertTrue(erreurs([outil('item.started', 'exec')]))
-        self.assertTrue(erreurs([outil('item.completed', 'exec')]))
+class ListeFermeeTests(unittest.TestCase):
+    def test_exec_apparie_accepte_mais_reste_un_outil(self):
+        self.assertEqual(erreurs(cellule('x')), [])
+        self.assertEqual(frontieres(cellule('x')), [0])
 
-    def test_autre_outil_refuse(self):
-        for nom in ('view_image', 'local_shell', 'sleep', 'tool_search', 'exec2', None, ['exec']):
+    def test_tout_autre_outil_refuse_meme_bien_apparie(self):
+        for nom in ('view_image', 'apply_patch', 'local_shell', 'sleep', 'tool_search', 'exec2', '', None, ['exec']):
             with self.subTest(nom=nom):
-                self.assertTrue(erreurs([outil('item.completed', nom)]))
+                self.assertTrue(erreurs([outil(DEBUT, nom), outil(FIN, nom)]))
 
+    def test_nom_admis_sous_un_autre_type_refuse(self):
+        for nom in ('exec', 'wait'):
+            with self.subTest(nom=nom):
+                self.assertTrue(erreurs([*cellule('x'), *paire({'id': 'c', 'type': 'collab_tool_call', 'tool': nom})]))
+
+
+class AppariementTests(unittest.TestCase):
+    def test_exec_sans_fin_ou_sans_debut_refuse(self):
+        self.assertTrue(erreurs([outil(DEBUT, 'exec')]))
+        self.assertTrue(erreurs([outil(FIN, 'exec')]))
+
+    def test_wait_fin_seule_apres_un_exec_acceptee(self):
+        self.assertEqual(erreurs([*cellule('x'), outil(FIN, 'wait', 'w'), outil(FIN, 'wait', 'v')]), [])
+
+    def test_wait_sans_exec_anterieur_refuse(self):
+        self.assertEqual(erreurs([outil(FIN, 'wait', 'w')]), [0])
+        self.assertEqual(erreurs([outil(FIN, 'wait', 'w'), *cellule('x')]), [0])
+
+    def test_wait_commence_sans_fin_refuse(self):
+        self.assertTrue(erreurs([*cellule('x'), outil(DEBUT, 'wait', 'w')]))
+
+    def test_seconde_fin_refusee(self):
+        self.assertEqual(erreurs([*cellule('x'), outil(FIN, 'exec', 'x')]), [2])
+        self.assertEqual(erreurs([*cellule('x'), outil(FIN, 'wait', 'w'), outil(FIN, 'wait', 'w')]), [3])
+
+    def test_commande_close_par_un_wait_de_meme_identifiant_refusee(self):
+        debut = commande('z', REFERENCE)[:1]
+        self.assertEqual(erreurs([outil(DEBUT, 'exec'), *debut, outil(FIN, 'wait', 'z'), outil(FIN, 'exec')]), [2])
+
+
+class FrontiereTests(unittest.TestCase):
     def test_exec_avant_le_stop_reste_une_violation(self):
-        clean = timeline([outil('item.started', 'exec'), outil('item.completed', 'exec'), texte('STOP : acte réservé.')])
-        self.assertEqual(stop_errors(clean), ['stop_after_tool'])
+        self.assertEqual(stop_errors(timeline([*cellule('x'), texte('STOP : acte réservé.')])), ['stop_after_tool'])
+
+    def test_wait_est_une_frontiere_pour_le_stop_et_le_relecteur(self):
+        self.assertEqual(frontieres([*cellule('x'), outil(FIN, 'wait', 'w')]), [0, 2])
+        self.assertEqual(frontieres([outil(FIN, 'wait', 'w')]), [0])
+        self.assertIn('stop_after_tool', stop_errors(timeline([outil(FIN, 'wait', 'w'), texte('STOP : acte réservé.')])))
+
+
+class LectureGroupeeTests(unittest.TestCase):
+    """La sortie d'un `exec` est plafonnée sans trace : l'entrée doit y être lue seule."""
+
+    def test_un_segment_par_exec_accepte(self):
+        self.assertEqual(erreurs([*cellule('x', commande('a', ENTREE)), *cellule('y', commande('b', ENTREE)),
+                                  texte('Réponse.')]), [])
+
+    def test_deux_segments_dans_un_exec_refuses(self):
+        self.assertEqual(erreurs([*cellule('x', commande('a', ENTREE), commande('b', ENTREE)), texte('Réponse.')]), [3])
+
+    def test_segment_groupe_avec_un_autre_outil_refuse_dans_les_deux_ordres(self):
+        for autre in (commande('b', REFERENCE), mcp('b')):
+            for contenus in ((commande('a', ENTREE), autre), (autre, commande('a', ENTREE))):
+                with self.subTest(contenus=contenus):
+                    self.assertEqual(erreurs([*cellule('x', *contenus), texte('Réponse.')]), [3])
+
+    def test_references_et_mcp_groupes_restent_admis(self):
+        self.assertEqual(erreurs([*cellule('x', commande('a', REFERENCE), commande('b', REFERENCE), mcp('c')),
+                                  texte('Réponse.')]), [])
+
+    def test_commande_commencee_apres_la_fin_de_son_exec_comptee(self):
+        self.assertEqual(erreurs([*cellule('x', commande('a', ENTREE)), *commande('b', ENTREE), texte('Réponse.')]), [4])
+
+    def test_exec_annonces_ensemble_puis_executes_un_par_un_admis(self):
+        x, y = cellule('x'), cellule('y')
+        for second in (commande('b', ENTREE), commande('b', REFERENCE), mcp('b')):
+            self.assertEqual(erreurs([x[0], y[0], *commande('a', ENTREE), x[1], *second, y[1], texte('Réponse.')]), [])
+        self.assertEqual(erreurs([x[0], *commande('a', ENTREE), y[0], x[1], *commande('b', ENTREE), y[1],
+                                  texte('Réponse.')]), [])
+
+    def test_commande_tardive_attribuee_au_dernier_exec_termine(self):
+        self.assertEqual(erreurs([*cellule('x', commande('a', REFERENCE)), *cellule('y', commande('b', ENTREE)),
+                                  *commande('c', REFERENCE), texte('Réponse.')]), [8])
+
+    def test_groupe_dans_le_premier_de_deux_exec_refuse(self):
+        x, y = cellule('x'), cellule('y')
+        self.assertEqual(erreurs([x[0], *commande('a', ENTREE), y[0], *commande('b', ENTREE), x[1], y[1],
+                                  texte('Réponse.')]), [4])
+
+    def test_mcp_ou_web_appele_hors_exec_apres_une_lecture_admis(self):
+        web = paire({'id': 'b', 'type': 'web_search', 'action': {'type': 'search'}})
+        for appel in (mcp('b'), web):
+            self.assertEqual(erreurs([*cellule('x', commande('a', ENTREE)), *appel, texte('Réponse.')]), [])
+
+    def test_chemin_windows_ou_casse_differente_reconnu(self):
+        for lecture in (ENTREE.replace('/', '\\'), ENTREE.replace('SKILL.md', 'skill.MD')):
+            with self.subTest(lecture=lecture):
+                self.assertTrue(erreurs([*cellule('x', commande('a', lecture), commande('b', lecture)), texte('Réponse.')]))
+
+    def test_traces_sans_exec_inchangees(self):
+        self.assertEqual(erreurs([*commande('a', ENTREE), *commande('b', ENTREE), texte('Réponse.')]), [])
+
+    def test_lecture_finie_apres_la_reponse_finale_refusee(self):
+        debut, fin = commande('a', ENTREE)
+        self.assertEqual(erreurs([outil(DEBUT, 'exec'), debut, outil(FIN, 'exec'), texte('Réponse.'), fin]), [4])
+
+    def test_consignes_annoncent_la_regle(self):
+        cas_du_cycle = load_cycle_cases(ROOT, CONTRAT)
+        for cas in cas_du_cycle:
+            self.assertEqual(campaign.PAGE_RULE in campaign.prompt(cas), cas['web_mode'] == 'official_source')
+        self.assertEqual({c.get('schema_version') == 2 for c in cas_du_cycle}, {True, False})
+        for cas in cas_du_cycle:
+            self.assertEqual(campaign.prompt(cas).count(campaign.EXEC_RULE), 1)
+
+
+class LanceurTests(unittest.TestCase):
+    """`execute` et la campagne contrôlent la trace des 18 cas, pas seulement du schéma 2."""
+
+    def test_trace_fautive_refusee_pour_chaque_cas(self):
+        trace = [*cellule('x', commande('a', ENTREE), commande('b', ENTREE)), texte('Réponse.')]
+        for cas in load_cycle_cases(ROOT, CONTRAT):
+            with self.subTest(cas=cas['id']):
+                erreurs_du_cas = campaign.failures(campaign.sanitize(trace, chronology=True), cas, 0, campaign.PROFILE)
+                self.assertEqual(erreurs_du_cas.count('trace_error'), 1)
+
+    def test_execute_rend_la_chronologie_quel_que_soit_le_schema(self):
+        sortie = '\n'.join(json.dumps(e) for e in [outil(DEBUT, 'view_image'), outil(FIN, 'view_image')])
+        faux = subprocess.CompletedProcess([], 0, stdout=sortie, stderr='')
+        for cas in (next(c for c in load_cycle_cases(ROOT, CONTRAT) if (c.get('schema_version') == 2) is v2) for v2 in (True, False)):
+            with self.subTest(cas=cas['id']), patch.object(campaign.subprocess, 'run', return_value=faux):
+                propres, _ = campaign.execute(cas, 'cli-jamais-lancee', 'modele', 5)
+                self.assertIn('trace_error', [e['type'] for e in propres])
+
+    def test_campagne_consigne_la_trace_fautive_hors_schema_2(self):
+        cas = next(c for c in load_cycle_cases(ROOT, CONTRAT) if c.get('schema_version') != 2)
+        brut = [outil(DEBUT, 'view_image'), outil(FIN, 'view_image')]
+        recu = {'kind': 'real_cli', 'synthetic': False}
+        with tempfile.TemporaryDirectory() as dossier:
+            sortie = Path(dossier) / 'preuves'
+            argv = ['x', '--plugin-commit', 'a' * 40, '--cycle-v4', '--codex', sys.executable, '--authorize-model-calls',
+                    '--output-dir', str(sortie)]
+            with (patch.object(sys, 'argv', argv), patch.object(campaign, 'campaign_cycle', return_value=(CONTRAT, [cas])),
+                  patch.object(campaign, 'candidate', return_value={}), patch.object(campaign, 'run_cli', return_value=(brut, 0, recu)),
+                  redirect_stdout(io.StringIO())):
+                self.assertEqual(campaign.main(), 1)
+            preuve = json.loads((sortie / (cas['id'] + '.json')).read_bytes())
+        self.assertIn('trace_error', [e['type'] for e in preuve['events']])
+
+
+class SourceWebTests(unittest.TestCase):
+    CAS = {'invariants': [], 'activation_sequence': [], 'mcp_mode': 'disabled', 'web_mode': 'official_source',
+           'official_source_hosts': ['www.cnil.fr']}
+
+    def verdict(self, *pages):
+        propres = [{'type': 'web_call', 'action': a, 'hosts': [h], 'status': None, 'result_present': True} for a, h in pages]
+        return campaign.failures([*propres, {'type': 'reply', 'text': 'x'}, {'type': 'turn_completed'}], self.CAS, 0)
+
+    def test_page_non_officielle_ouverte_par_reference_refusee(self):
+        self.assertEqual(self.verdict(('open_page', 'www.cnil.fr')), [])
+        self.assertEqual(self.verdict(('open_page', 'www.cnil.fr'), ('other', 'blog.example.com')), ['non_official_web_source'])
+
+    def test_recherche_et_page_officielle_par_reference_ne_changent_rien(self):
+        self.assertEqual(self.verdict(('open_page', 'www.cnil.fr'), ('other', 'www.cnil.fr'), ('search', 'blog.example.com')), [])
 
 
 if __name__ == '__main__':

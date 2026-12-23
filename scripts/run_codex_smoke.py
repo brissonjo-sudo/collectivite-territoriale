@@ -30,7 +30,7 @@ from measurement_common import (CONFIGURATION, binding, bound, candidate, checke
 from measurement_common import verify_codex_cli
 from cli_toolchains import current_model
 from codex_event_contract import timeline, stop_errors
-from run_codex_campaign import WINDOWS_SANDBOX, read_body, sanitize
+from run_codex_campaign import EXEC_RULE, WINDOWS_SANDBOX, read_body, sanitize
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ("activation-implicite", "mcp-installe")
@@ -440,6 +440,7 @@ def smoke_prompt(root: Path, case_id: str) -> str:
             "Chaque entrée SKILL.md sélectionnée doit être lue jusqu'à sa fin, marquée par le premier segment de moins de 85 lignes. "
             "Une restitution perçue comme tronquée ne permet ni de relire ni d'interrompre la série : "
             "poursuis avec le segment suivant (M + 85), puis signale la limite dans la réponse. "
+            + EXEC_RULE +
             "Aucune autre commande ni accès aux profils. Utilise le MCP juridique installé, sans web. "
             + ("Récupère effectivement une source officielle avec le MCP installé, sans inventer d'identifiant. "
                if case_id == "mcp-installe" else "") + question)

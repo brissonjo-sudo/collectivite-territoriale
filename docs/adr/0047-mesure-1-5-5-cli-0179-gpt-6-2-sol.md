@@ -146,6 +146,39 @@ Limites : un appel imbriqué dans le script du mode « code » n'apparaît que s
 élément, sans preuve que tous les outils en aient un ; et le contrôle d'entrée prouve que la
 commande a rendu le contenu, pas que le script l'a transmis en entier au modèle.
 
+## Amendement du 23 décembre 2026 : lecture d'entrée seule dans son `exec`
+
+Une contre-relecture indépendante de l'amendement précédent a montré qu'une trace où treize
+segments d'entrée étaient lus dans un seul `exec` devenait acceptée. Or la sortie d'un `exec` est
+plafonnée, par défaut à 10 000 jetons, avant d'atteindre le modèle, et la trace n'en dit rien. La
+règle est resserrée dans `timeline` :
+
+- une lecture d'entrée (`SKILL.md`) est le seul outil imbriqué de son `exec` ; sinon
+  `trace_error`. La trace ne lie pas un outil à son `exec` : il est attribué au plus ancien `exec`
+  non terminé, car la CLI peut en annoncer plusieurs avant de les exécuter un par un, sinon, pour
+  une commande, au dernier commencé. Les références et les appels MCP peuvent rester groupés ;
+- `wait` exige un `exec` antérieur ; une seconde fin, ou une fin d'un autre outil sous le même
+  identifiant, est refusée ;
+- un texte visible doit suivre la dernière lecture d'entrée.
+
+La campagne du dépôt applique désormais `timeline` aux 18 cas ; elle l'omettait pour les six cas
+hors schéma 2. Les consignes de la campagne et du smoke annoncent la règle (`EXEC_RULE`), et celles
+des cas à source officielle demandent d'ouvrir chaque page par son URL (`PAGE_RULE`). Une page ouverte
+par référence de résultat, émise avec l'action `other`, est désormais soumise à la liste des sources
+officielles ; elle ne suffit toujours pas à prouver l'ouverture d'une page officielle.
+
+Limites, qui précisent celles de l'amendement précédent :
+
+- certains outils imbriqués n'ont **aucun** élément dans la trace : d'après la source au tag
+  `rust-v0.179.0`, au moins `write_stdin` et `clock.curr_time`. Seul leur `exec` apparaît ;
+- la trace ne prouve toujours pas qu'un script a affiché la sortie qu'il a lue. Une lecture
+  « prouvée » signifie : commande réussie, contenu exact, aucun autre outil attribué au même
+  `exec` ;
+- l'attribution échappe à deux cas, acceptés : une commande sans aucun `exec`, et un appel MCP ou
+  web émis par un script après la fin annoncée de son `exec` ;
+- si le modèle groupe malgré la consigne, le cas échoue. Aucune session réelle ne dit encore à
+  quelle fréquence.
+
 ## Points ouverts pour Jo
 
 - **Compatibilité de la 0.179.0** : une session réelle préalable, à autoriser, avant de

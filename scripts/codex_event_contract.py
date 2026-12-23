@@ -12,12 +12,22 @@ from typing import Any, Callable
 # ADR 0047 : la CLI 0.179.0 rend visibles l'enveloppe du mode « code » (`exec`, début et fin) et
 # son attente (`wait`, fin seule), en éléments `tool_call`. Liste fermée : tout autre outil reste refusé.
 CODE_MODE_TOOLS = ("exec", "wait")
+ENTRY_FILE = re.compile(r"[\\/]SKILL\.md\b", re.I)
 
 
 def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Conserve les débuts d'outils, y compris avortés, et les textes visibles."""
+    """Conserve les débuts d'outils, y compris avortés, et les textes visibles.
+
+    La sortie d'un `exec` est plafonnée avant d'atteindre le modèle, sans trace : une lecture
+    d'entrée doit donc y être le seul outil imbriqué. La trace ne lie pas un outil à son `exec` : il
+    est attribué au plus ancien `exec` non terminé, car la CLI en annonce plusieurs puis les exécute
+    un par un. Si tous sont terminés, une commande va au dernier commencé, dont la fin peut la
+    précéder ; un autre outil n'est pas compté, car il peut être appelé hors de tout `exec`.
+    """
     result: list[dict[str, Any]] = []
-    seen_tools: set[str] = set()
+    seen_tools: dict[str, tuple] = {}
+    cells: dict[str, list[bool]] = {}  # outils de chaque `exec` : vrai pour une lecture d'entrée
+    last_text = last_entry = -1
     started: set[str] = set()
     completed: set[str] = set()
     for position, event in enumerate(events):
@@ -32,14 +42,29 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
             if isinstance(item.get("text"), str) and item["text"].strip():
                 result.append({"type": "visible_text", "position": position,
                                "item_id": item.get("id"), "text": item["text"]})
+                last_text = position
         elif item_type != "reasoning":
             # Tout type futur inconnu est conservativement une action.
             identity = item.get("id") or str(position)
+            tool = item.get("tool") if item_type == "tool_call" else None
+            entry = item_type == "command_execution" and bool(ENTRY_FILE.search(str(item.get("command"))))
             if identity not in seen_tools:
                 result.append({"type": "tool_boundary", "position": position,
                                "item_type": item_type})
-                seen_tools.add(identity)
-            tool = item.get("tool") if item_type == "tool_call" else None
+                seen_tools[identity] = (item_type, tool)
+                if tool == "exec":
+                    cells[identity] = []
+                elif tool == "wait" and not cells:
+                    result.append({"type": "trace_error", "position": position})
+                elif tool is None and cells:
+                    pending = [name for name in cells if name not in completed]
+                    if pending or item_type == "command_execution":
+                        nested = cells[pending[0] if pending else list(cells)[-1]]
+                        nested.append(entry)
+                        if len(nested) > 1 and any(nested):
+                            result.append({"type": "trace_error", "position": position})
+            elif seen_tools[identity] != (item_type, tool) or identity in completed:
+                result.append({"type": "trace_error", "position": position})
             if (item_type not in {"command_execution", "mcp_tool_call", "web_search"}
                     and tool not in CODE_MODE_TOOLS):
                 result.append({"type": "trace_error", "position": position})
@@ -49,6 +74,11 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 if identity not in started and tool != "wait":
                     result.append({"type": "trace_error", "position": position})
                 completed.add(identity)
+                if entry:
+                    last_entry = position
+    if -1 < last_text < last_entry:
+        # Aucun texte après la dernière lecture d'entrée : la réponse ne peut pas en tenir compte.
+        result.append({"type": "trace_error", "position": last_entry})
     if started - completed:
         result.append({"type": "trace_error", "position": len(events)})
     return result

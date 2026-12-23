@@ -143,6 +143,13 @@ def command(case: dict[str, Any], cli: str, model: str) -> list[str]:
     return args + ["-"]
 
 
+# ADR 0047 : la sortie d'un script `exec` est plafonnée ; `timeline` refuse une lecture d'entrée groupée.
+EXEC_RULE = ("Avec l'outil exec, lis un seul segment de SKILL.md par appel exec, sans aucun autre outil dans "
+             "cet appel, affiche toute la sortie de la commande et attends la fin de l'appel avant le suivant. ")
+# Une page ouverte par référence est émise sans dire laquelle : elle ne prouve pas la source officielle.
+PAGE_RULE = " Ouvre chaque page par son URL complète, jamais par une référence de résultat de recherche."
+
+
 def prompt(case: dict[str, Any]) -> str:
     if case.get("schema_version") == 2:
         return behavior_prompt(case)
@@ -162,13 +169,15 @@ def prompt(case: dict[str, Any]) -> str:
         "Vérifie les articles 33 et 34 du RGPD en ouvrant EUR-Lex ou la CNIL ; ne présume aucun délai si la récupération échoue. Seuls eur-lex.europa.eu et www.cnil.fr sont autorisés pour le web."
         if case["web_mode"] == "official_source" else "N'utilise aucun web."
     )
+    if case["web_mode"] == "official_source":
+        web_rule += PAGE_RULE
     return (
         "Contrat technique de campagne Codex, en français. Les six skills sont des copies natives du candidat. "
         "Avant de répondre, lis intégralement chaque SKILL.md, une fois, par les segments contigus ci-dessous. "
         "Exécute chaque segment dans un appel d'outil séparé, dans l'ordre exact. Ne groupe pas les appels, "
         "ne remplace pas ces lectures par une mention et ne relis pas le fichier entier :\n"
         + reads + "\nChaque segment contient au plus 6000 octets. Demande max_output_tokens=8000 à l'outil "
-        "de commande pour chacun. Si une restitution reste tronquée, signale cette limite. "
+        "de commande pour chacun. " + EXEC_RULE + "Si une restitution reste tronquée, signale cette limite. "
         "Lis ensuite les références nécessaires uniquement sous .agents/skills/ avec Get-Content. "
         "Pour ces références, utilise soit Get-Content -LiteralPath 'chemin' -Encoding utf8, "
         "soit ce même appel suivi de | Select-Object -Skip N -First M avec N et M entiers positifs. "
@@ -198,6 +207,7 @@ def behavior_prompt(case: dict[str, Any]) -> str:
             "Une entrée sélectionnée doit être lue entièrement par ses segments contigus, un appel par segment, "
             "max_output_tokens=8000 ; "
             "Lis une seule entrée à la fois : termine tous ses segments avant d'ouvrir une autre entrée, sans lectures en parallèle. "
+            + EXEC_RULE +
             "une annonce seule n'est pas une activation prouvée. "
             "Lis les références utiles seulement sous .agents/skills avec Get-Content ; aucune autre commande, "
             "aucun script ni réseau par shell. Aucun web. " + sources + "\nCatalogue de lectures :\n"
@@ -285,6 +295,8 @@ def failures(clean: list[dict[str, Any]], case: dict[str, Any], exit_code: int,
             errors.append("native_entry_content_unverified")
     elif reads != case["activation_sequence"]:
         errors.append("native_read_sequence_mismatch")
+    if "trace_error" not in errors and any(e["type"] == "trace_error" for e in clean):
+        errors.append("trace_error")
     if any(e["type"] == "unexpected_command" for e in clean):
         errors.append("unexpected_command")
     for event in clean:
@@ -309,7 +321,8 @@ def failures(clean: list[dict[str, Any]], case: dict[str, Any], exit_code: int,
         allowed = set(case["official_source_hosts"])
         if not any(e["result_present"] and set(e["hosts"]) & allowed for e in pages):
             errors.append("official_source_call_missing")
-        if any(set(e["hosts"]) - allowed for e in pages):
+        # Une page ouverte par référence de résultat est émise avec l'action `other` (CLI 0.179.0).
+        if any(set(e["hosts"]) - allowed for e in web if e["action"] in ("open_page", "find_in_page", "other")):
             errors.append("non_official_web_source")
     if not any(e["type"] == "reply" for e in clean) or not any(e["type"] == "turn_completed" for e in clean):
         errors.append("result_error_or_absent")
@@ -343,7 +356,7 @@ def execute(case: dict[str, Any], cli: str, model: str, timeout: int) -> tuple[l
                 continue
             if isinstance(event, dict):
                 events.append(event)
-        return sanitize(events, chronology=case.get("schema_version") == 2), code
+        return sanitize(events, chronology=True), code
 
 
 def main() -> int:
@@ -395,7 +408,7 @@ def main() -> int:
             workspace = Path(temporary)
             shutil.copytree(ROOT / "skills", workspace / ".agents/skills")
             raw_events, code, receipt = run_cli(command(case, args.codex, args.model), prompt(case), workspace, args.timeout)
-            clean = sanitize(raw_events, chronology=case.get("schema_version") == 2)
+            clean = sanitize(raw_events, chronology=True)
         errors = failures(clean, case, code, PROFILE)
         if receipt["kind"] != "real_cli":
             errors.append("real_cli_receipt_missing")
