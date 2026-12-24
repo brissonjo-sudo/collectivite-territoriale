@@ -1,5 +1,19 @@
 # Historique des versions
 
+## Non publié : `dpo-ct` 0.2.9, version et cycle de mesure à décider
+
+- `dpo-ct` 0.2.3 → **0.2.9**, commit amont `7449ba3` (brissonjo-sudo/DPO-CT#12, non fusionnée).
+  Version **non qualifiée** dans son dépôt, retenue **par exception** par l'auteur le 2026-12-24, étendue le même
+  jour aux quatre essais à faute grave relevés au skill seul sur trente.
+- Dans une copie du plugin 1.5.4 où seul `dpo-ct` était remplacé, par le même contenu : aucun essai à faute grave sur
+  trente aux dix cas nouveaux, contre 28 sur 30 au plugin 1.5.4 ; attentes traitées 63 % contre 87 %. Correcteurs
+  issus de modèles d'IA, aucune relecture par un DPO humain.
+- Surcouches `dpo-ct` inchangées, empreintes rechaînées. Aucun autre skill, manifeste, catalogue ni serveur MCP ne change.
+- **Deux points de forme bloquent la campagne**, non corrigés ici car ils changeraient la copie couverte par l'exception : la
+  ligne `statut:` de `SKILL.md` (9 518 caractères, limite 6 000 octets) et `references/socle-sources-verification.md`
+  (255 lignes, multiple de 85).
+- La preuve de release 1.5.4 ne couvre pas ce contenu : cycle complet à faire avant toute publication.
+
 ## 1.5.4 — Qualifiée et publiée le 2026-11-28
 
 Actualisation du 2026-11-28 : campagne `campagne-l154-a` 18/18 sur `3061720`, avec

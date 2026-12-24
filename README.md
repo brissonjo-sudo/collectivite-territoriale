@@ -54,7 +54,7 @@ du 22 octobre 2026) :
 | `dpm-fpt` | Police municipale : pouvoirs du maire, limites des agents (APJA), doctrine de terrain | 1.0.5 |
 | `drh-fpt` | Ressources humaines : carrière, paie, régime indemnitaire, instances | 0.7.0 |
 | `dirfi-fpt` | Finances locales : budget, exécution, régies, dette, fiscalité | 1.0.5 |
-| `dpo-ct` | Données personnelles : registre, AIPD, violations, droits des personnes | 0.2.2 |
+| `dpo-ct` | Données personnelles : registre, AIPD, violations, droits des personnes | 0.2.9 |
 | `dcp-fpt` | Commande publique : passation et exécution juridique des marchés | 0.1.4 |
 | `dsi-fpt` | Informatique : sécurité, continuité, cloud, contrats techniques | 0.2.1 |
 | `recherche-juridique` | Méthode commune : recherche, vigueur et citation du droit français | 3.6.0 |

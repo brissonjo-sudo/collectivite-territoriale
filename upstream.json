@@ -77,8 +77,8 @@
     },
     "dpo-ct": {
       "repository": "https://github.com/brissonjo-sudo/DPO-CT.git",
-      "commit": "5b338627cd2b503bec919e20f2b23424875d494c",
-      "version": "0.2.3",
+      "commit": "7449ba3b673634779d97699eb8ce29b8d3dbe71e",
+      "version": "0.2.9",
       "paths": [
         "SKILL.md",
         "references/",
@@ -98,7 +98,7 @@
         {
           "target": "SKILL.md",
           "source": "overlays/dpo-ct.md",
-          "base_sha256": "24b3994020379511c12a8fdcafba4a34d1072ed4632679baea17415362fd8448",
+          "base_sha256": "aac1fb5fdfd4f0a6ef94750122be1c72c72df3fa66cedd4c8dd1fca64731b09e",
           "source_sha256": "7b6cec5a61225a1678f027757e918aaf4995964f3a88b380b3475c9fa2829b24",
           "anchor": "## 1. Déclenchement"
         },
@@ -106,7 +106,7 @@
           "target": "SKILL.md",
           "source": "overlays/dpo-ct-description.md",
           "operation": "replace-description",
-          "base_sha256": "bc14919646f9b457b296d33cf64edbd1f43401e7b5f878c3deac125aeb726d48",
+          "base_sha256": "019a69a67c8111e6994f5d1cbf3722613541a5262b3907b11dd67be722028892",
           "source_sha256": "10cebe49f7d923007320cbc88f3b8ee4e824278e5e3df9f73012e9f734fafc2a",
           "anchor": "description: >-\n  Système expert d'aide à la décision pour un Délégué à la Protection des\n  Données (DPO) en collectivité territoriale française. Activer pour toute\n  question de protection des données personnelles : avis RGPD sur un projet ou\n  un traitement, AIPD (méthode CNIL), registre des traitements (art. 30),\n  violation de données et notification CNIL (72 h), droits des personnes\n  (accès, effacement, opposition...), sous-traitance (art. 28) et transferts\n  hors UE, sécurité (art. 32), doctrine CNIL et CEPD, traitements communaux\n  (état civil, élections, scolaire, action sociale, vidéoprotection,\n  téléservices, open data). Activer aussi dès qu'un projet implique des\n  données personnelles, même sans mention du RGPD. Toute règle reposant sur un\n  texte est vérifiée à la source officielle avant conclusion. Ne pas activer\n  pour le volet opérationnel de la police municipale (dpm-fpt), le RH\n  statutaire (drh-fpt), la mise en œuvre technique de la sécurité (dsi-fpt),\n  la passation des marchés (dcp-fpt), ni le droit hors UE.\n"
         }
