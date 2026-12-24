@@ -41,8 +41,9 @@ pas de nouvelles releases de ces dépôts. Le commit du plugin identifie la
 variante complète. Aucun dépôt amont n'est modifié.
 
 DSI 0.3.0 est figé à `739dc136053821fd54273ec80dc8626f0116b830` :
-même sélection runtime que la 0.2.2, sans cache de valeurs. DPO 0.2.4 est figé à
-`95fce20b307418e61d9000a8473fe61c95665ed7`. Les épingles courantes font foi
+même sélection runtime que la 0.2.2, sans cache de valeurs. DPO 0.2.9 est figé à
+`261d6ac811a1f0ddf49638cb22b888972744482c` : version non qualifiée dans son dépôt,
+retenue par exception (ADR 0044, décision l). Les épingles courantes font foi
 dans `upstream.json`.
 Les renvois DCP, les STOP et l'abstention sans source primaire sont conservés ;
 les transferts imposent l'activation effective et une attribution persistante.

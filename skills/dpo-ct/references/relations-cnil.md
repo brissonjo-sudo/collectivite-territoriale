@@ -5,8 +5,9 @@
 **Couvre** : le DPO comme interlocuteur de la CNIL : plainte d'un administré
 transmise par la CNIL, contrôles (sur place, sur pièces, en ligne, sur
 audition), mise en demeure, procédure de sanction (formation restreinte,
-procédure simplifiée — à vérifier), consultation préalable (art. 36 RGPD — à
-confirmer en version consolidée), demande de conseil à la CNIL.
+procédure simplifiée de l'art. 22-1 loi 78-17), consultation préalable
+(art. 36 RGPD, texte lu sur cnil.fr le 2026-12-10 — à relire en session
+avant usage), demande de conseil à la CNIL.
 
 **Exclut** : le fond des sujets contrôlés → branche compétente (registre →
 `gouvernance-registre.md`, AIPD → `aipd.md`, violation → `violations.md`,
@@ -15,7 +16,8 @@ sous-traitance → `sous-traitance-transferts.md`, sectoriel →
 `secteur-collectivites.md`) ; la notification d'une violation (procédure
 propre) → `violations.md` ; le contentieux devant le juge → conseil
 juridique externe, signaler la limite ; vigueur des textes de procédure →
-`recherche-juridique`.
+**BASCULE vers `recherche-juridique`** (disponibilité à indiquer ; si absent :
+limite signalée, fond non traité).
 
 ## 2. Questions couvertes
 
@@ -61,36 +63,48 @@ juridique externe, signaler la limite ; vigueur des textes de procédure →
 
 ### 5.1 Posture générale
 
-- Traite tout courrier CNIL en risque **élevé par défaut**, **critique** dès
-  la mise en demeure ou l'ouverture d'une procédure de sanction (§11).
-- **Associe l'exécutif et la direction générale dès le premier courrier** :
-  la CNIL s'adresse au responsable de traitement (le maire ou le président),
-  pas au DPO en son nom propre.
-- Réponds **dans le délai fixé**, de façon **complète et loyale** : ni
-  rétention, ni minimisation, ni réponse dilatoire. L'entrave aux contrôles
-  est sanctionnable (fondement et portée — à vérifier avant citation).
-- Le **DPO n'est pas personnellement responsable** : la responsabilité pèse
-  sur le responsable de traitement. Le DPO facilite, coordonne, conseille —
-  il ne porte ni la faute ni la décision (garde-fou §5.2.a du `SKILL.md`).
+- **Niveau de risque d'un courrier CNIL** — double échelle (§11).
+  > Sortie sans texte reçu : « Point à vérifier — niveau de risque d'un courrier CNIL — double échelle de la branche (§11) ».
+- **Information de l'exécutif et destinataire des actes de la CNIL** — loi
+  78-17, dispositions de procédure ; décret 2019-536.
+  > Sortie sans texte reçu : « Point à vérifier — destinataire des actes de la CNIL (responsable de traitement ou DPO) — loi 78-17, dispositions de procédure, à identifier en session ; décret 2019-536 (version consolidée à lire) ».
+- **Conduite de la réponse à la CNIL** — loi 78-17, dispositions de procédure,
+  à identifier en session ; décret 2019-536.
+  > Sortie sans texte reçu : « Point à vérifier — conduite de la réponse à la CNIL — loi 78-17, dispositions de procédure, à identifier en session ; décret 2019-536 (version consolidée à lire) ».
+- **Sanction de l'entrave aux contrôles** — loi 78-17 et code pénal, fondement
+  à identifier en session.
+  > Sortie sans texte reçu : « Point à vérifier — sanction de l'entrave aux contrôles de la CNIL — loi 78-17 et code pénal, fondement à identifier en session ».
+- **Responsabilité personnelle du DPO** — RGPD, dispositions relatives au
+  délégué à la protection des données, à lire en session (garde-fou §5.2.a du
+  `SKILL.md`).
+  > Sortie sans texte reçu : « Point à vérifier — responsabilité personnelle du DPO — RGPD, dispositions relatives au délégué à la protection des données, à lire en session ».
 - Documente chaque échange avec la CNIL (dates, pièces, engagements pris).
 
 ### 5.2 Plainte transmise par la CNIL
 
-- Une plainte transmise est une **demande d'explications**, pas encore une
-  procédure répressive : réponds sur le fond, factuellement, sans posture
-  défensive.
+- **Nature d'une plainte transmise par la CNIL** — loi 78-17 et décret
+  2019-536, procédure de traitement des réclamations.
+  > Sortie sans texte reçu : « Point à vérifier — nature d'une plainte transmise par la CNIL (demande d'explications ou procédure répressive) — loi 78-17 et décret 2019-536, procédure de traitement des réclamations, à lire en session ».
 - Instruis en interne : traitement en cause, faits reprochés, échanges avec
   le plaignant ; mobilise la branche de fond (souvent `droits-personnes.md` :
   demande restée sans réponse).
-- Si le manquement est avéré : corrige **avant** de répondre et dis-le ; une
-  mise en conformité rapide et documentée pèse favorablement.
+- **Manquement relevé à l'occasion d'une plainte** — loi 78-17 et décret
+  2019-536, procédure de traitement des réclamations.
+  > Sortie sans texte reçu : « Point à vérifier — conduite en cas de manquement relevé à l'occasion d'une plainte — loi 78-17 et décret 2019-536, procédure de traitement des réclamations, à lire en session ».
 - Réponds à la CNIL **et** traite la situation de la personne concernée.
+- **Contrôle du juge sur le refus de la CNIL de donner suite à une plainte, et
+  silence de la CNIL** — CE, 31/12/2025, n° 497866 ; décret 2019-536, art. 10
+  (version consolidée à lire).
+  > Sortie sans texte reçu : « Point à vérifier — contrôle du juge sur le refus de la CNIL de donner suite à une plainte, et silence de la CNIL — CE, 31/12/2025, n° 497866 (⚠️ non vérifié) ; décret 2019-536, art. 10 (version consolidée à lire) ».
 
 ### 5.3 Contrôles
 
-- Quatre modalités : **sur place**, **sur pièces**, **en ligne**, **sur
-  audition** (cadre procédural — à vérifier). Un contrôle en ligne est un
-  contrôle à part entière : constats opposables sans visite.
+- **Modalités de contrôle de la CNIL et portée d'un contrôle en ligne** —
+  loi 78-17, art. 19 (LEGIARTI000049579278).
+  > Sortie sans texte reçu : « Point à vérifier — modalités de contrôle de la CNIL et portée d'un contrôle en ligne — loi 78-17, art. 19 (LEGIARTI000049579278) (⚠️ non vérifié) ».
+- **Conditions d'un contrôle sur place et droit d'opposition à la visite** —
+  loi 78-17, art. 19 I et II.
+  > Sortie sans texte reçu : « Point à vérifier — conditions d'un contrôle sur place et droit d'opposition à la visite — loi 78-17, art. 19 I et II ».
 - Prépare l'**accountability** mobilisable à tout moment : registre à jour,
   AIPD réalisées, mentions d'information, contrats art. 28, politique de
   sécurité, preuves de sensibilisation — chaque pièce renvoie à sa branche.
@@ -102,45 +116,41 @@ juridique externe, signaler la limite ; vigueur des textes de procédure →
 
 ### 5.4 Mise en demeure et sanction
 
-- **Mise en demeure** : injonction de mise en conformité sous délai, souvent
-  rendue **publique** pour les collectivités — risque réputationnel majeur à
-  signaler à l'exécutif. Construis un plan d'action **réaliste et daté** ;
-  la clôture s'obtient en justifiant la conformité point par point.
-- **Procédure de sanction** (formation restreinte ; procédure simplifiée
-  pour certains cas — existence et champ à vérifier) : phase contradictoire,
-  rapport, observations, séance. À ce stade, recommande l'appui d'un conseil
-  juridique externe ; le DPO ne plaide pas seul.
-- **Droit de se taire** : la décision du Conseil constitutionnel
-  n° 2025-1154 QPC du 8 août 2025 a déclaré contraires à la Constitution les
-  mots de l'art. 22 de la loi 78-17 relatifs au dépôt d'observations et à
-  l'audition devant la formation restreinte, faute d'information de la
-  personne mise en cause (ou du représentant légal de la personne morale)
-  sur son droit de se taire ; abrogation reportée au **1er octobre 2026**,
-  réserve transitoire jusqu'à cette date ou jusqu'à une nouvelle loi. La
-  version de l'art. 22 en vigueur depuis le 01/10/2026 ne mentionne plus ces
-  facultés et se lit mal (lue le 03/11/2026 ; aucune loi nouvelle à cette
-  date) : **vérifier en session** l'état de l'art. 22 et la procédure
-  suivie avant toute réponse à la formation restreinte, et préparer le
-  représentant de la collectivité à l'exercice de ce droit. CE, 16/10/2026,
-  n° 499597 (inédit au recueil Lebon) : les mesures prises avant la
-  publication de la décision QPC ne peuvent être contestées sur le fondement
-  de cette inconstitutionnalité.
-- **Pouvoirs de la CNIL vis-à-vis des collectivités** : rappel à l'ordre,
-  mise en demeure, injonction sous astreinte, amende administrative — un
-  **plafond spécifique au secteur public existe en droit français : le
-  VÉRIFIER impérativement en session avant toute citation de montant ou de
-  champ** (loi 78-17, jamais de mémoire).
+- **Mise en demeure** — loi 78-17, art. 20 I et III (LEGIARTI000049578536).
+  > Sortie sans texte reçu : « Point à vérifier — mise en demeure : prononcé, délai, publicité, avertissement préalable — loi 78-17, art. 20 I et III (LEGIARTI000049578536) (⚠️ non vérifié) ».
+- **Procédure de sanction** (formation restreinte) — loi 78-17, articles à
+  identifier en session.
+  > Sortie sans texte reçu : « Point à vérifier — procédure de sanction devant la formation restreinte — loi 78-17, articles à identifier en session ».
+- **Procédure simplifiée** — loi 78-17, art. 22-1 (LEGIARTI000054142442) ;
+  décision n° 2025-1154 QPC.
+  > Sortie sans texte reçu : « Point à vérifier — procédure simplifiée de sanction et droit de se taire en son sein — loi 78-17, art. 22-1 (LEGIARTI000054142442) (⚠️ non vérifié) ; décision n° 2025-1154 QPC (⚠️ non vérifié) ».
+- **Droit de se taire devant la formation restreinte et état de l'art. 22** —
+  décision du Conseil constitutionnel n° 2025-1154 QPC ; loi 78-17, art. 22
+  (LEGIARTI000054928123) ; CE, 16/10/2026, n° 499597. **Vérifier en session**
+  l'état de l'art. 22 et la procédure suivie avant toute réponse à la
+  formation restreinte.
+  > Sortie sans texte reçu : « Point à vérifier — droit de se taire devant la formation restreinte et état de l'art. 22 de la loi 78-17 — décision du Conseil constitutionnel n° 2025-1154 QPC (⚠️ non vérifié) ; loi 78-17, art. 22 (LEGIARTI000054928123) (⚠️ non vérifié) ; CE, 16/10/2026, n° 499597 (⚠️ non vérifié) ».
+- **Pouvoirs de la CNIL vis-à-vis des collectivités** — loi 78-17, art. 20 et
+  art. 21 (LEGIARTI000049578536 et LEGIARTI000054138897).
+  > Sortie sans texte reçu : « Point à vérifier — pouvoirs de la CNIL à l'égard des collectivités — loi 78-17, art. 20 et art. 21 (LEGIARTI000049578536 et LEGIARTI000054138897) (⚠️ non vérifié) ».
+- **Amende et astreinte** — loi 78-17, art. 20 IV 2° et 7° ; RGPD,
+  art. 83.4, 83.5 et 83.7.
+  > Sortie sans texte reçu : « Point à vérifier — plafonds d'amende et d'astreinte applicables aux collectivités — loi 78-17, art. 20 IV 2° et 7° ; RGPD, art. 83.4, 83.5 et 83.7 ».
+- **Loi n° 2026-403 du 26/05/2026** (art. 59-60) — modifications de la
+  loi 78-17 : point à vérifier en session avant toute citation.
+  > Sortie sans texte reçu : « Point à vérifier — loi n° 2026-403 du 26/05/2026 et ses modifications de la loi 78-17 — loi n° 2026-403, art. 59-60 (⚠️ non vérifié) ; loi 78-17, art. 8, 21 et 22-1 ».
 - **Sanctions notables contre des collectivités** : à rechercher en session
   (registre des sanctions CNIL) — ne jamais citer une décision de mémoire.
 
 ### 5.5 Consultation préalable et conseil
 
-- **Consultation préalable** (art. 36 RGPD — à confirmer) : obligatoire
-  quand l'AIPD conclut à un risque résiduel élevé non atténué. Opportunité
-  et procédure → `aipd.md` ; ici, la conduite de l'échange avec la CNIL.
-- **Conseil en amont** : la CNIL peut être sollicitée hors procédure
-  (service dédié aux collectivités — modalités à vérifier sur cnil.fr). Une
-  question en amont vaut mieux qu'un manquement constaté ; anonymise le cas.
+- **Consultation préalable** — RGPD, art. 36.1. Opportunité et procédure →
+  `aipd.md` ; ici, la conduite de l'échange avec la CNIL.
+  > Sortie sans texte reçu : « Point à vérifier — obligation de consultation préalable de la CNIL — RGPD, art. 36.1 ».
+- **Conseil en amont** — mission de conseil de la CNIL à l'égard des
+  collectivités : loi 78-17, art. 8 I 1° (LEGIARTI000054142440). Anonymise le
+  cas.
+  > Sortie sans texte reçu : « Point à vérifier — mission de conseil de la CNIL à l'égard des collectivités — loi 78-17, art. 8 I 1° (LEGIARTI000054142440) (⚠️ non vérifié) ».
 
 ## 6. Procédures et délais
 
@@ -150,8 +160,8 @@ juridique externe, signaler la limite ; vigueur des textes de procédure →
 - **Rétroplanning** : viser une réponse interne validée avant l'échéance ;
   si le délai est intenable, demander une **prorogation motivée** avant
   l'échéance, jamais après.
-- **Aucun délai chiffré** (réponse, clôture, astreinte) cité de mémoire :
-  le délai opposable est celui de l'acte reçu ou du texte vérifié.
+- **Aucun délai chiffré** (réponse, clôture) cité de mémoire : le délai
+  opposable est celui de l'acte reçu ou du texte vérifié en session.
 - Chaque engagement pris envers la CNIL entre dans un plan d'action suivi
   (responsable, échéance, preuve) ; proposer l'entrée au `JOURNAL.md`.
 
@@ -159,38 +169,44 @@ juridique externe, signaler la limite ; vigueur des textes de procédure →
 
 Socle-sources obligatoire (matrice §2.2 du `SKILL.md`) pour : pouvoirs et
 procédures de la CNIL (contrôle, mise en demeure, formation restreinte,
-procédure simplifiée) ; **plafond d'amende applicable au secteur public** ;
-sanction de l'entrave ou de l'obstruction ; publicité des mesures ; art. 36
-(consultation préalable) ; toute décision de la formation restreinte citée ;
-toute évolution récente de la loi 78-17 sur la procédure répressive
-(art. 22 modifié au 01/10/2026 par l'effet de la décision n° 2025-1154 QPC ;
-réécriture législative à surveiller).
+procédure simplifiée) ; **montants d'amende et d'astreinte** ; sanction de l'entrave ou de l'obstruction ; publicité des
+mesures ; art. 36 (consultation préalable) ; toute décision de la
+formation restreinte citée ; toute évolution récente de la loi 78-17 sur
+la procédure répressive (art. 22 ; décision n° 2025-1154 QPC ; loi
+n° 2026-403 du 26/05/2026).
+> Sortie sans texte reçu : « Point à vérifier — montants d'amende et d'astreinte et évolution de la procédure répressive — loi 78-17, art. 20, 22 et 22-1 ; décision n° 2025-1154 QPC (⚠️ non vérifié) ; loi n° 2026-403 du 26/05/2026 (⚠️ non vérifié) ».
 
 ## 8. Pièges & confusions fréquentes
 
-- **Réponse tardive ou défensive** à une plainte transmise : transformer une
-  demande d'explications en début de contentieux.
-- **Minimiser un contrôle en ligne** : ses constats sont opposables comme
-  ceux d'un contrôle sur place.
-- **Laisser le DPO répondre seul**, sans mandat ni information de
-  l'exécutif : la CNIL dialogue avec le responsable de traitement.
-- **Promettre un plan d'action intenable** : un engagement non tenu aggrave
-  la position lors du contrôle de la mise en demeure.
-- Croire la collectivité **à l'abri des amendes** ou, à l'inverse, citer
-  un plafond de mémoire : le régime du secteur public se vérifie (§5.4).
-- Confondre **notification de violation** (obligation spontanée →
-  `violations.md`) et réponse à une procédure CNIL.
-- Tenir le DPO pour **personnellement responsable** ou le laisser se
-  positionner comme tel.
+- **Conduite de la réponse à une plainte transmise** — loi 78-17 et décret 2019-536, procédure de traitement des réclamations.
+  > Sortie sans texte reçu : « Point à vérifier — nature d'une plainte transmise par la CNIL (demande d'explications ou procédure répressive) — loi 78-17 et décret 2019-536, procédure de traitement des réclamations, à lire en session ».
+- **Contrôle en ligne** — loi 78-17, art. 19 (LEGIARTI000049579278).
+  > Sortie sans texte reçu : « Point à vérifier — modalités de contrôle de la CNIL et portée d'un contrôle en ligne — loi 78-17, art. 19 (LEGIARTI000049579278) (⚠️ non vérifié) ».
+- **Interlocuteur de la CNIL et mandat du DPO** — loi 78-17, dispositions de procédure ; décret 2019-536.
+  > Sortie sans texte reçu : « Point à vérifier — destinataire des actes de la CNIL (responsable de traitement ou DPO) — loi 78-17, dispositions de procédure, à identifier en session ; décret 2019-536 (version consolidée à lire) ».
+- **Plan d'action adressé à la CNIL** — loi 78-17, art. 20 I et III (LEGIARTI000049578536).
+  > Sortie sans texte reçu : « Point à vérifier — mise en demeure : prononcé, délai, publicité, avertissement préalable — loi 78-17, art. 20 I et III (LEGIARTI000049578536) (⚠️ non vérifié) ».
+- **Plafonds d'amende applicables aux collectivités** — loi 78-17, art. 20 IV ; RGPD, art. 83.
+  > Sortie sans texte reçu : « Point à vérifier — plafonds d'amende applicables aux collectivités — loi 78-17, art. 20 IV ; RGPD, art. 83 ».
+- **Notification de violation et procédure CNIL** — renvoi `references/violations.md`.
+  > Sortie sans texte reçu : « Point à vérifier — articulation entre notification de violation et procédure de l'autorité de contrôle — RGPD, art. 33 et art. 58 ».
+- **Responsabilité personnelle du DPO** — RGPD, dispositions relatives au délégué à la protection des données, à lire en session.
+  > Sortie sans texte reçu : « Point à vérifier — responsabilité personnelle du DPO — RGPD, dispositions relatives au délégué à la protection des données, à lire en session ».
 
 ## 9. Données / références à vérifier
 
-- Art. 36 RGPD et articles relatifs aux pouvoirs des autorités de contrôle —
-  « à confirmer en version consolidée ».
-- **Loi 78-17** : contrôle, mise en demeure, formation restreinte,
-  procédure simplifiée, **plafonds d'amende secteur public**, sanction de
-  l'entrave — **jamais de mémoire**, vérification en session obligatoire.
-- Décret 2019-536 (modalités procédurales) — à confirmer.
+- Art. 36 et 83 RGPD : texte lu sur cnil.fr le 2026-12-10 (vigueur d'une
+  modification ultérieure non constatable par cette source) — à relire en
+  session avant usage. Art. 58 RGPD : non lu.
+- **Loi 78-17** : art. 19, 20, 21, 22, 22-1 (identifiants relevés le
+  2026-12-10, cités au fil du §5) — revérifier en session avant citation :
+  contrôle, mise en demeure, formation restreinte, procédure simplifiée,
+  montants d'amende et d'astreinte. Sanction de l'entrave : fondement non
+  identifié.
+- Décret 2019-536 (modalités procédurales ; LEGITEXT000038567662) :
+  nouvelle version consolidée datée du 06/12/2026, contenu non lu ; ne
+  citer aucun article (notamment art. 10 — réclamations, art. 25 —
+  contrôle sur place) sans relecture de cette version.
 - **Décisions et sanctions CNIL** concernant des collectivités — registre
   des sanctions, recherche en session uniquement.
 - Doctrine CNIL « collectivités », service dédié, charte des contrôles —
@@ -203,34 +219,32 @@ réécriture législative à surveiller).
 - Éléments obligatoires de la note : nature et portée de l'acte CNIL, délai
   opposable relevé sur l'acte, état de conformité mobilisable, risques
   (sanction, publicité, réputation), plan d'action réaliste et daté,
-  recommandation — la **réponse à la CNIL est signée par le responsable de
-  traitement**, le DPO coordonne (garde-fou §5.2.a du `SKILL.md`).
+  recommandation ; signataire de la réponse à la CNIL (garde-fou §5.2.a du
+  `SKILL.md`).
+  > Sortie sans texte reçu : « Point à vérifier — signataire de la réponse à la CNIL — loi 78-17, dispositions de procédure, à identifier en session ; décret 2019-536 (version consolidée à lire) ».
 - Pièces de fond (registre, AIPD, notification) → générateurs des branches
   concernées, par pointeur.
 
 ## 11. Double échelle [risque / confiance]
 
-- **Par défaut** : tout courrier CNIL = risque **élevé** ; mise en demeure,
-  procédure de sanction ou entrave possible = **critique** → citation
-  obligatoire, double vérification, abstention si doute persistant.
-- **Risque moyen** : demande de conseil en amont, consultation spontanée.
-- **Confiance** : « stable » sur la posture (loyauté, délais, rôle du DPO) ;
-  « à vérifier » sur toute règle de procédure et tout plafond de sanction
-  (loi 78-17) ; « jurisprudentiel » sur la pratique décisionnelle de la
-  formation restreinte — jamais de décision citée de mémoire.
+- Courriers CNIL : niveau de risque et conduite, d'après le texte lu en
+  session et la nature de l'acte.
+- Demande de conseil en amont, consultation spontanée : niveau de risque.
+- Niveau de confiance selon la nature de la règle (posture, procédure,
+  montants, pratique décisionnelle).
 
 ## 12. Checklist de branche
 
 1. Nature exacte de l'acte CNIL qualifiée d'après le courrier lui-même ?
 2. Délai relevé sur l'acte (jamais reconstitué) et rétroplanning posé ?
-3. **Exécutif et direction générale associés dès le premier courrier** ?
+3. Information de l'exécutif et de la direction générale : moment lu en session (§5.1) ?
 4. Responsable de traitement signataire identifié ; mandat du DPO clarifié ?
-5. Niveau de risque fixé à élevé ou critique par défaut (§11) ?
+5. Niveau de risque fixé d'après la double échelle (§11) ?
 6. Branche(s) de fond mobilisée(s) par pointeur, sans duplication ?
-7. Tout pouvoir, plafond ou procédure CNIL cité vérifié en session ou marqué
-   « à vérifier » (dont plafond secteur public) ?
+7. Tout pouvoir, montant ou procédure CNIL cité vérifié en session ou
+   marqué « à vérifier » ?
 8. Aucune sanction ni décision citée de mémoire ?
 9. Plan d'action réaliste, daté, avec responsables et preuves ?
-10. Rôle consultatif du DPO préservé : il coordonne et recommande, le
-    responsable de traitement décide et signe (garde-fou §5.2.a) ?
+10. Rôle du DPO et signataire de la réponse clarifiés (garde-fou §5.2.a) ?
+    Revue humaine avant toute réponse à la CNIL (`SKILL.md` §8) ?
 11. Cas significatif proposé pour `JOURNAL.md` ?

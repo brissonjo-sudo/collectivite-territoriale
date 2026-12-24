@@ -3,7 +3,8 @@
 Date : 2026-12-07. Décisions de Jo du 2026-12-07 : « 1.5.5 (Recommandé) », « Garder v4
 (Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Compléments du 2026-12-21 : dpm-fpt 1.1.0
 (« Joindre à la 1.5.5 »), correctif de provenance et dcp-fpt 0.2.3. Complément du 2026-12-22 :
-maintien de dpo-ct 0.2.4 avec réserve. Préparation H1 ; aucun modèle, aucune campagne, aucun
+maintien de dpo-ct 0.2.4 avec réserve. Complément du 2026-12-24 : dpo-ct 0.2.9 par exception,
+à la place de la 0.2.4. Préparation H1 ; aucun modèle, aucune campagne, aucun
 smoke ni aucune preuve dans ce lot.
 
 ## Contexte
@@ -19,7 +20,7 @@ correction sur les dépôts sauvages) est ajouté le 2026-12-21, puis dcp-fpt 0.
 | Skill | Avant | Après | Commit amont |
 |---|---|---|---|
 | drh-fpt | 0.8.0 | 0.9.0 | `12661f0` |
-| dpo-ct | 0.2.3 | 0.2.4 | `95fce20` |
+| dpo-ct | 0.2.3 | 0.2.9 | `261d6ac` |
 | dsi-fpt | 0.2.2 | 0.3.0 | `739dc13` |
 | dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
 | recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
@@ -63,6 +64,14 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
   réserve décrite dans les conséquences, et la nature de l'avis sur DCP-026 est précisée
   ([ADR 0046](0046-dcp-026-reference-autonome.md)). Aucun fichier de skill ne change. Le
   quatrième H1 (`253168e`), jamais mesuré, est levé.
+
+## Complément de Jo (2026-12-24)
+
+- l. « oui, fais les deux retouches et mets la 0.2.9 dans la 1.5.5 » : dpo-ct passe de 0.2.4 à
+  0.2.9. Cette décision remplace la décision k pour dpo-ct. Le H1 `7e070ac`
+  ([ADR 0047](0047-mesure-1-5-5-cli-0179-gpt-6-2-sol.md)), jamais mesuré, est levé. Contrat v4, CLI,
+  modèle, règle de budget et version sont inchangés. Aucune campagne n'est autorisée par cette
+  décision.
 
 ## Décision
 
@@ -122,7 +131,17 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 - **Comportements de dpm-fpt 1.1.0 non couverts.** Le protoxyde d'azote et les dépôts
   sauvages ne figurent pas dans le contrat v4. Ils n'ont été mesurés qu'en amont, sur un
   partiel non comparable aux campagnes complètes.
-- **Réserve sur dpo-ct 0.2.4.** Cette version n'est pas qualifiée dans son propre dépôt :
+- **Réserve sur dpo-ct 0.2.9** (décision l). La version n'est pas qualifiée dans son dépôt : le
+  seuil de ses 45 essais exigés est manqué (une faute grave, un cas fautif deux fois) et l'auteur
+  l'a retenue par exception, étendue ensuite à quatre essais à faute grave sur trente au skill
+  seul. Placée dans une copie du plugin 1.5.4, sans le connecteur Légifrance, elle donne 0 essai à
+  faute grave sur 30 (1 en décompte brut), contre 28 pour la 1.5.4 ; attentes traitées 63 %
+  contre 87 %. L'écart entre 0 et 4 n'est pas démontré, et les lectures les plus strictes
+  porteraient le premier à 21. Correcteurs issus de modèles d'IA ; aucune relecture par un DPO
+  humain. Deux retouches de forme (ligne `statut:` et une ligne vide), faites après ces mesures
+  pour respecter les limites de lecture du harnais, ne sont pas mesurées. Le contrat v4 ne teste
+  pas ces cas : des témoins DPO ciblés, hors score, sont recommandés après la campagne.
+- **Réserve antérieure, sur dpo-ct 0.2.4** (remplacée par la précédente). Cette version n'est pas qualifiée dans son propre dépôt :
   4 cas réussis sur 12 en lecture stricte, 7 sur 12 en lecture souple
   (`docs/review-2026-12-10.md` de DPO-CT). La note amont de la 0.2.6 exige la relecture d'un
   DPO humain, corrections des versions 0.2.4 à 0.2.6 comprises, et sa réserve du 2026-12-12
@@ -185,7 +204,7 @@ installé.
 - **Harnais externe** : l'entrée DCP compte désormais 357 lignes (355 en 0.2.2) ; le
   réarmer avant le smoke.
 - **Relecture de dpo-ct par un DPO humain** : à organiser avant tout usage opérationnel de
-  la 0.2.4 (réserve ci-dessus).
+  la 0.2.9 (réserve ci-dessus).
 - **Six cas de la PR 52** : décider s'ils font l'objet d'un nouveau contrat de cycle, dans
   une ADR dédiée, pour un cycle ultérieur.
 - **Poussée, fusion et publication** restent des décisions de Jo.
