@@ -1,10 +1,12 @@
-# ADR 0047 : données publiques Insee par un serveur MCP séparé
+# ADR 0048 : données publiques Insee par un serveur MCP séparé
 
-Date : 2026-12-22. Statut : **proposée**. Suite de l'[ADR 0043](0043-open-data-decp.md),
+Date : 2026-12-22, complétée le 2026-12-26. Statut : **proposée**. Suite de l'[ADR 0043](0043-open-data-decp.md),
 qui retient un serveur MCP séparé, en lecture seule et sans authentification. Le lot est
 lancé par Jo le 2026-12-22. Aucune version, aucune mesure et aucune publication dans ce lot.
 
-Les numéros 0044, 0045 et 0046 sont pris par des branches ouvertes (1.5.5 et contrat v6).
+Les numéros 0044 à 0047 sont pris par des branches ouvertes (1.5.5 et contrat v6). Cette
+décision a d'abord circulé sous le numéro 0047 : les versions candidates des quatre skills
+et la branche des manifestes la citent encore ainsi, à aligner avant leur fusion.
 
 ## Contexte
 
@@ -23,11 +25,14 @@ Le serveur `donnees-publiques` existe et répond à
 
 Chaque réponse porte sa source, son millésime ou l'alerte qu'il manque, la date
 d'interrogation et l'indicateur `personne_physique`, dans une limite de 1 500 caractères.
+L'outil `entreprise` ajoute `diffusion_partielle` quand des informations sont masquées.
 
 ## Décision proposée
 
 1. **Une seconde entrée MCP**, `donnees-publiques`, sans `oauth`, dans `.mcp.json` (Claude
    Code, Codex) et `mcp_config.json` (Antigravity). L'entrée `droit-francais` ne change pas.
+   **Activation facultative recommandée** tant que le serveur n'est pas qualifié : voir
+   « Activation ».
 2. **Des données, pas des règles.** Un seuil, une obligation ou un délai se vérifie par
    `recherche-juridique`. Aucun skill ne conclut à la capacité d'une entreprise, ni à un
    seuil démographique, sur ce seul outil.
@@ -48,31 +53,67 @@ d'interrogation et l'indicateur `personne_physique`, dans une limite de 1 500 ca
    le dit dans trois skills ; `drh-fpt` n'a pas de STOP dans sa source, la règle y vient de la
    surcouche du plugin.
 
+## Activation
+
+Déclarer le serveur dans les manifestes l'ajoute d'office chez tous les utilisateurs. À
+trancher par Jo :
+
+| Option | Gain | Coût |
+|---|---|---|
+| A. Facultative : entrée documentée, que l'utilisateur ajoute lui-même (recommandée) | Le plugin et son accès au droit ne dépendent pas d'un serveur non qualifié ; `.mcp.json` ne change pas | Une manipulation par utilisateur, contraire au critère « sans manipulation » de la demande initiale |
+| B. D'office, dans les manifestes | Aucune manipulation | Un service de plus réveillé à chaque session ; cycle de mesure complet |
+
+Commencer par A n'empêche pas de passer à B une fois les conditions levées. La branche des
+manifestes correspond à l'option B.
+
 ## Données personnelles
 
-Un entrepreneur individuel est une personne physique. L'outil `entreprise` renvoie alors
-`personne_physique: true`, et la consigne impose le cadrage `dpo-ct` avant toute
-réutilisation. L'ADR 0043 demande un cadrage `dpo-ct` avant tout branchement : **il reste
-à faire pour ce serveur**, avec la relecture d'un délégué à la protection des données.
+Le cadrage intervient à deux moments.
+
+- **Avant l'appel.** N'envoyer que le nécessaire : un code ou un nom de commune, un SIREN, un
+  SIRET ou une dénomination, jamais un élément du dossier. Si l'entreprise peut être une
+  personne physique, cadrer d'abord avec `dpo-ct` : la dénomination d'un entrepreneur
+  individuel est déjà une donnée personnelle.
+- **Après la réponse.** Si `personne_physique` ou `diffusion_partielle` vaut `true`, cadrer
+  avec `dpo-ct` avant toute réutilisation, sans jamais reconstituer une information masquée.
+
+Une réponse partielle, tronquée, recalculée ou non authentifiée, comme un serveur en échec,
+ne permet de conclure ni à un seuil, ni à une dotation, ni à l'état d'une entreprise.
+
+L'ADR 0043 demande un cadrage `dpo-ct` avant tout branchement : **il reste à faire pour ce
+serveur**, avec la relecture d'un délégué à la protection des données. Il doit notamment
+confirmer la durée réelle de conservation en mémoire et les journaux de l'hébergeur.
 
 ## Conditions avant fusion des manifestes
 
 La branche des manifestes reste en brouillon tant que ces points ne sont pas levés :
 
 1. **La 1.5.5 est publiée.** Son H1 est gelé ; ce lot n'entre pas dans sa mesure.
-2. **Hébergement.** L'offre actuelle de Render est gratuite ; sa capacité doit être revue
-   avant une diffusion à tous les utilisateurs du plugin. Décision de Jo.
+2. **Hébergement et continuité du droit.** L'offre actuelle de Render est gratuite et sa
+   capacité est partagée avec le pont `droit-francais`. Le serveur de données ne doit jamais
+   pouvoir priver le plugin de son accès au droit : isoler les deux hébergements, ou garder
+   l'option A. Aucun maintien artificiel en éveil. Décision de Jo.
 3. **Réveil du service.** Endormi après 15 minutes sans trafic, le service a mis 28,7 s à
    répondre à la première connexion (une mesure, le 2026-12-22), puis 0,1 s. Codex attend 10 s
    par défaut (`startup_timeout_sec`) : le premier démarrage échouera probablement. Pour
    Claude Code, la documentation cite 30 ou 60 s selon le passage, avec jusqu'à trois essais :
    la marge est faible. Le comportement réel des trois clients reste à constater.
 4. **Cadrage `dpo-ct`** ci-dessus.
+5. **Serveur qualifié, à un commit fixé.** Un déploiement qui répond n'est pas une
+   qualification. Sur une cible isolée, et pour le commit réellement déployé, établir : la
+   provenance des chiffres, le contrat de réponse sous le plafond de 1 500 caractères avec ses
+   réserves entières, les refus, les limites et la tenue en mémoire. Cette barrière est
+   distincte du cycle de mesure du plugin.
+6. **Pannes éprouvées.** Serveur absent, lent, suspendu ou en erreur : constater dans les
+   trois clients que le plugin démarre, que `droit-francais` répond et que les STOP restent le
+   premier texte visible. Identités et fixtures fictives seulement.
 
 ## Mesure
 
-- `.mcp.json` fait partie de la configuration mesurée : **cycle complet obligatoire**, dans
-  une version suivante dont Jo fixe le numéro. La barrière de publication est rouge d'ici là.
+- Option B : `.mcp.json` fait partie de la configuration mesurée. **Cycle complet
+  obligatoire**, dans une version suivante dont Jo fixe le numéro. La barrière de publication
+  est rouge d'ici là.
+- Dans les deux options, réépingler les quatre skills change le plugin et demande sa mesure.
 - Le lanceur de campagne Codex ne déclare que `droit-francais`, et le smoke refuse tout
   appel à un autre serveur. Sans adaptation du harnais, le nouveau serveur ne serait pas
   mesuré, et un appel spontané ferait échouer le smoke. À trancher avant le H1.
