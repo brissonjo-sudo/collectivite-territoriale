@@ -183,6 +183,25 @@ class LectureGroupeeTests(unittest.TestCase):
         fragment = {'type': DEBUT, 'item': {'id': 'f', 'type': 'agent_message', 'text': 'Rép'}}
         self.assertTrue(erreurs([outil(DEBUT, 'exec'), debut, outil(FIN, 'exec'), fragment, fin, texte('Réponse.', 'f')]))
 
+    def test_source_terminee_apres_la_reponse_refusee(self):
+        """Contre-épreuve de la relecture de `af18b2f` : une source tardive n'étaye pas la réponse."""
+        lecture = cellule('x', commande('a', ENTREE))
+        web = paire({'id': 'b', 'type': 'web_search', 'action': {'type': 'open_page'}})
+        for debut, fin in (mcp('b'), web):
+            with self.subTest(source=debut['item']['type']):
+                self.assertEqual(erreurs([*lecture, debut, fin, texte('Réponse.')]), [])
+                self.assertEqual(erreurs([*lecture, texte('Réponse.'), debut, fin]), [6])
+                self.assertEqual(erreurs([*lecture, debut, texte('Réponse.'), fin]), [6])
+                self.assertEqual(erreurs([*lecture, texte('Annonce.'), debut, fin, texte('Réponse.', 'n')]), [])
+
+    def test_source_tardive_refusee_par_la_campagne(self):
+        for mode in ('mcp_mode', 'web_mode'):
+            cas = next(c for c in load_cycle_cases(ROOT, CONTRAT) if c[mode] in ('required', 'official_source'))
+            source = mcp('b') if mode == 'mcp_mode' else paire({'id': 'b', 'type': 'web_search'})
+            with self.subTest(mode=mode):
+                tardive = campaign.sanitize([texte('Réponse.'), *source, {'type': 'turn.completed'}], chronology=True)
+                self.assertIn('trace_error', campaign.failures(tardive, cas, 0, campaign.PROFILE))
+
     def test_dernier_message_declare_non_final_refuse(self):
         lecture = cellule('x', commande('a', ENTREE))
         for phase in ('commentary', 'partial_answer', 'inconnue'):

@@ -198,7 +198,8 @@ les skills du commit `9e0f318` :
 | Une connexion sortante (port 443) | bloquée |
 | Fichier témoin du profil de l'utilisateur, hors du dossier de travail | **lu** |
 
-À accepter avant tout appel modèle : le bac n'empêche pas la lecture des fichiers du profil. Une
+À empêcher avant tout appel modèle, sans se contenter de l'accepter : le bac laisse lire les fichiers
+du profil. Des témoins fictifs doivent être refusés depuis le bac avant toute sonde ou campagne. Une
 lecture hors de `.agents/skills` est refusée par les contrôles après coup, quand son contenu a déjà
 été transmis au modèle. Le blocage réseau des commandes n'y change rien.
 
@@ -217,6 +218,12 @@ le suit, si aucun message n'est terminé, ou si sa phase est déclarée et n'est
 0.179.0 n'émet un message qu'une fois terminé ; elle peut lui joindre une phase (`commentary`,
 `partial_answer`, `final_answer`), que les modèles ne donnent pas toujours. Une phase absente reste
 donc admise : elle est inconnue, pas prouvée finale.
+
+La même règle vaut pour les sources, après la contre-relecture de `af18b2f` : un appel MCP ou web
+terminé après le début de la réponse finale donne `trace_error`, même s'il a réussi. Il ne peut pas
+étayer un texte déjà rendu. La règle est dans `timeline`, donc commune à la campagne, au smoke et au
+harnais externe. La position d'un message dans la trace dit quand la CLI l'a émis, pas quand le modèle
+l'a rédigé.
 
 **Pages web.** Le contrôle des hôtes ne lisait que les résultats rendus. `sanitize` marque
 maintenant chaque page ouverte `attestee` ou `non_verifiee`, et relève l'hôte demandé :
