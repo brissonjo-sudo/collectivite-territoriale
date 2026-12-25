@@ -1,6 +1,7 @@
 # ADR 0048 : données publiques Insee par un serveur MCP séparé
 
-Date : 2026-12-22, complétée le 2026-12-26. Statut : **proposée**. Suite de l'[ADR 0043](0043-open-data-decp.md),
+Date : 2026-12-22, complétée le 2026-12-26. Statut : **proposée**, sauf
+l'activation, **décidée facultative par Jo le 2026-12-26**. Suite de l'[ADR 0043](0043-open-data-decp.md),
 qui retient un serveur MCP séparé, en lecture seule et sans authentification. Le lot est
 lancé par Jo le 2026-12-22. Aucune version, aucune mesure et aucune publication dans ce lot.
 
@@ -30,10 +31,9 @@ L'outil `entreprise` ajoute `diffusion_partielle` quand des informations sont ma
 
 ## Décision proposée
 
-1. **Une seconde entrée MCP**, `donnees-publiques`, sans `oauth`, dans `.mcp.json` (Claude
-   Code, Codex) et `mcp_config.json` (Antigravity). L'entrée `droit-francais` ne change pas.
-   **Activation facultative recommandée** tant que le serveur n'est pas qualifié : voir
-   « Activation ».
+1. **Un second serveur MCP facultatif**, `donnees-publiques`, sans `oauth`. L'utilisateur
+   l'ajoute lui-même d'après la documentation ; les manifestes du plugin (`.mcp.json`,
+   `mcp_config.json`) et l'entrée `droit-francais` ne changent pas : voir « Activation ».
 2. **Des données, pas des règles.** Un seuil, une obligation ou un délai se vérifie par
    `recherche-juridique`. Aucun skill ne conclut à la capacité d'une entreprise, ni à un
    seuil démographique, sur ce seul outil.
@@ -56,18 +56,18 @@ L'outil `entreprise` ajoute `diffusion_partielle` quand des informations sont ma
 
 ## Activation
 
-Déclarer le serveur dans les manifestes l'ajoute d'office chez tous les utilisateurs. À
-trancher par Jo :
+Déclarer le serveur dans les manifestes l'ajouterait d'office chez tous les utilisateurs.
+**Jo a retenu l'option A le 2026-12-26.**
 
 | Option | Gain | Coût |
 |---|---|---|
-| A. Facultative : entrée documentée, que l'utilisateur ajoute lui-même (recommandée) | Le démarrage du plugin ne dépend pas d'un serveur non qualifié ; `.mcp.json` ne change pas | Une manipulation par utilisateur, contraire au critère « sans manipulation » de la demande initiale |
+| A. Facultative : entrée documentée, que l'utilisateur ajoute lui-même (**retenue**) | Sans cet ajout, le démarrage du plugin ne dépend pas du serveur ; `.mcp.json` ne change pas | Une manipulation par utilisateur, contraire au critère « sans manipulation » de la demande initiale |
 | B. D'office, dans les manifestes | Aucune manipulation | Un service de plus réveillé à chaque session ; cycle de mesure complet |
 
 L'option A ne protège pas la capacité d'hébergement partagée avec l'accès au droit : tant que
 la condition 2 n'est pas levée, elle reste une expérimentation isolée, pas une diffusion.
-Commencer par A n'empêche pas de passer à B une fois les conditions levées. La branche des
-manifestes correspond à l'option B.
+Le passage à l'option B, celle de la branche des manifestes, demanderait une nouvelle
+décision.
 
 ## Données personnelles
 
@@ -89,8 +89,9 @@ confirmer la durée réelle de conservation en mémoire et les journaux de l'hé
 
 ## Conditions avant diffusion
 
-La condition 2 vaut pour les deux options. La branche des manifestes (option B) reste en
-brouillon tant que tous ces points ne sont pas levés :
+Ces conditions précèdent toute diffusion, y compris celle de l'option A : la documentation
+d'ajout n'est pas publiée tant qu'elles ne sont pas levées. La branche des manifestes
+(option B) reste en brouillon.
 
 1. **La 1.5.5 est publiée.** Son H1 est gelé ; ce lot n'entre pas dans sa mesure.
 2. **Hébergement et continuité du droit.** L'offre actuelle de Render est gratuite et sa
@@ -99,7 +100,7 @@ brouillon tant que tous ces points ne sont pas levés :
    réellement indépendantes, dans l'option A comme dans l'option B. Aucun maintien artificiel en éveil. Décision de Jo.
 3. **Réveil du service.** Endormi après 15 minutes sans trafic, le service a mis 28,7 s à
    répondre à la première connexion (une mesure, le 2026-12-22), puis 0,1 s. Codex attend 10 s
-   par défaut (`startup_timeout_sec`) : le premier démarrage échouera probablement. Pour
+   par défaut (`startup_timeout_sec`) : la première connexion échouera probablement. Pour
    Claude Code, la documentation cite 30 ou 60 s selon le passage, avec jusqu'à trois essais :
    la marge est faible. Le comportement réel des trois clients reste à constater.
 4. **Cadrage `dpo-ct`** ci-dessus.
