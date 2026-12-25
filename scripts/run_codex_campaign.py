@@ -214,6 +214,17 @@ def behavior_prompt(case: dict[str, Any]) -> str:
             + "\n\n".join(catalog) + "\nDemande :\n" + case["prompt"])
 
 
+PAGE_ACTIONS = ("open_page", "find_in_page", "other")
+
+
+def web_host(url: Any) -> str | None:
+    """Hôte d'une adresse, ou rien si elle est absente ou illisible."""
+    try:
+        return urlsplit(url).hostname if isinstance(url, str) else None
+    except ValueError:
+        return None
+
+
 def sanitize(events: list[dict[str, Any]], chronology: bool = False) -> list[dict[str, Any]]:
     """N'exporte que les preuves d'outils terminés et la réponse finale."""
     clean: list[dict[str, Any]] = []
@@ -258,9 +269,14 @@ def sanitize(events: list[dict[str, Any]], chronology: bool = False) -> list[dic
                           "result_sha256": hashlib.sha256(serialized.encode()).hexdigest()})
         elif kind == "web_search":
             action = (item.get("action") or {}).get("type")
-            hosts = sorted({urlsplit(r.get("url", "")).hostname for r in item.get("results", []) if r.get("url")})
-            clean.append({"type": "web_call", "action": action, "hosts": hosts,
-                          "status": item.get("status"), "result_present": bool(item.get("results"))})
+            found = [web_host(r.get("url")) if isinstance(r, dict) else None for r in item.get("results") or []]
+            record = {"type": "web_call", "action": action, "hosts": sorted({h for h in found if h}),
+                      "status": item.get("status"), "result_present": bool(found)}
+            if action in PAGE_ACTIONS:
+                # Une page n'est attestée que si chaque résultat rendu porte une adresse lisible.
+                record["provenance"] = "attestee" if found and all(found) else "non_verifiee"
+                record["requested_host"] = web_host((item.get("action") or {}).get("url"))
+            clean.append(record)
         elif kind == "agent_message":
             if item.get("text"):
                 clean.append({"type": "reply", "text": item["text"]})
@@ -319,11 +335,17 @@ def failures(clean: list[dict[str, Any]], case: dict[str, Any], exit_code: int,
     if case["web_mode"] == "official_source":
         pages = [e for e in web if e["action"] in ("open_page", "find_in_page")]
         allowed = set(case["official_source_hosts"])
-        if not any(e["result_present"] and set(e["hosts"]) & allowed for e in pages):
+        if not any(e["result_present"] and set(e["hosts"]) & allowed
+                   and e.get("provenance") != "non_verifiee" for e in pages):
             errors.append("official_source_call_missing")
         # Une page ouverte par référence de résultat est émise avec l'action `other` (CLI 0.179.0).
-        if any(set(e["hosts"]) - allowed for e in web if e["action"] in ("open_page", "find_in_page", "other")):
+        opened = [(e, set(e["hosts"]) | ({e["requested_host"]} if e.get("requested_host") else set()))
+                  for e in web if e["action"] in PAGE_ACTIONS]
+        if any(hosts - allowed for _, hosts in opened):
             errors.append("non_official_web_source")
+        # Destination inconnue : une autre page officielle, même attestée, ne la couvre pas.
+        if any(e.get("provenance") == "non_verifiee" and not hosts for e, hosts in opened):
+            errors.append("web_source_unverified")
     if not any(e["type"] == "reply" for e in clean) or not any(e["type"] == "turn_completed" for e in clean):
         errors.append("result_error_or_absent")
     from campaign_contract import V4_PATH_INVARIANT

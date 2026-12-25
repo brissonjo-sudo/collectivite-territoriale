@@ -62,6 +62,10 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   lecture finie après la réponse sont refusés ; une page web non officielle ouverte par référence
   l'est aussi. Le contrôle vaut pour les 18 cas de la campagne. Consignes de la campagne et du
   smoke complétées (ADR 0047, amendement).
+- Contrôles de trace resserrés après la contre-relecture de `8435bd4` (ADR 0047, amendement du
+  26 décembre 2026) : la réponse finale doit être un message terminé, commencé après la dernière
+  lecture d'entrée et non déclaré intermédiaire ; une page web dont la destination n'est pas attestée
+  est marquée non vérifiée et refusée si son adresse est inconnue.
 - Cycle 1.5.5 préparé en H1 (ADR 0044, ADR 0047) : contrat v4 inchangé, transition 0047 non
   fermée à la place de la 0044, jamais fermée. Le runtime change : cycle complet (campagne
   18 cas, relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de

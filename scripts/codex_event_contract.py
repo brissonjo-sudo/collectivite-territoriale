@@ -13,6 +13,8 @@ from typing import Any, Callable
 # son attente (`wait`, fin seule), en éléments `tool_call`. Liste fermée : tout autre outil reste refusé.
 CODE_MODE_TOOLS = ("exec", "wait")
 ENTRY_FILE = re.compile(r"[\\/]SKILL\.md\b", re.I)
+# Phase déclarée par le modèle, facultative : absente, elle reste inconnue et n'est pas une faute.
+FINAL_PHASES = (None, "final_answer")
 
 
 def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -23,11 +25,16 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     est attribué au plus ancien `exec` non terminé, car la CLI en annonce plusieurs puis les exécute
     un par un. Si tous sont terminés, une commande va au dernier commencé, dont la fin peut la
     précéder ; un autre outil n'est pas compté, car il peut être appelé hors de tout `exec`.
+
+    La réponse finale est le dernier message terminé. Elle doit commencer après la dernière lecture
+    d'entrée, n'être suivie d'aucun message inachevé et, si sa phase est déclarée, être `final_answer`.
     """
     result: list[dict[str, Any]] = []
     seen_tools: dict[str, tuple] = {}
     cells: dict[str, list[bool]] = {}  # outils de chaque `exec` : vrai pour une lecture d'entrée
     last_text = last_entry = -1
+    drafts: dict[str, int] = {}  # messages commencés, non terminés : position du premier fragment
+    final: tuple[int, int, Any] | None = None  # dernier message terminé : début, fin, phase
     started: set[str] = set()
     completed: set[str] = set()
     for position, event in enumerate(events):
@@ -43,6 +50,11 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 result.append({"type": "visible_text", "position": position,
                                "item_id": item.get("id"), "text": item["text"]})
                 last_text = position
+                message = item.get("id") or str(position)
+                begun = drafts.setdefault(message, position)
+                if kind == "item.completed":
+                    del drafts[message]
+                    final = (begun, position, item.get("phase"))
         elif item_type != "reasoning":
             # Tout type futur inconnu est conservativement une action.
             identity = item.get("id") or str(position)
@@ -76,9 +88,14 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 completed.add(identity)
                 if entry:
                     last_entry = position
-    if -1 < last_text < last_entry:
-        # Aucun texte après la dernière lecture d'entrée : la réponse ne peut pas en tenir compte.
+    if final and final[0] < last_entry:
+        # Aucune réponse commencée après la dernière lecture d'entrée : elle ne peut pas en tenir compte.
         result.append({"type": "trace_error", "position": last_entry})
+    if final and final[2] not in FINAL_PHASES:
+        result.append({"type": "trace_error", "position": final[1]})
+    if last_text > (final[1] if final else -1):
+        # Un message inachevé suit la dernière réponse terminée, ou il n'y en a aucune.
+        result.append({"type": "trace_error", "position": len(events)})
     if started - completed:
         result.append({"type": "trace_error", "position": len(events)})
     return result

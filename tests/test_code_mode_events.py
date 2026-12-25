@@ -45,6 +45,10 @@ def texte(valeur, identite='m'):
     return {'type': FIN, 'item': {'id': identite, 'type': 'agent_message', 'text': valeur}}
 
 
+def phase_de(phase):
+    return {'type': FIN, 'item': {'id': 'p', 'type': 'agent_message', 'text': 'Texte.', 'phase': phase}}
+
+
 def erreurs(evenements):
     return [e['position'] for e in timeline(evenements) if e['type'] == 'trace_error']
 
@@ -159,6 +163,37 @@ class LectureGroupeeTests(unittest.TestCase):
         debut, fin = commande('a', ENTREE)
         self.assertEqual(erreurs([outil(DEBUT, 'exec'), debut, outil(FIN, 'exec'), texte('Réponse.'), fin]), [4])
 
+    def test_fragment_sans_message_termine_apres_la_lecture_refuse(self):
+        """Contre-épreuve de la relecture de `8435bd4` : un message en cours n'est pas une réponse."""
+        lecture = cellule('x', commande('a', ENTREE))
+        for genre in (DEBUT, 'item.updated'):
+            fragment = {'type': genre, 'item': {'id': 'f', 'type': 'agent_message', 'text': 'Je comm'}}
+            with self.subTest(genre=genre):
+                self.assertTrue(erreurs([*lecture, fragment]))
+                self.assertTrue(erreurs([texte('Annonce.'), *lecture, fragment]))
+                self.assertTrue(erreurs([*lecture, texte('Étape.'), fragment]))
+                self.assertEqual(erreurs([*lecture, fragment, texte('Je commence, puis conclus.', 'f')]), [])
+
+    def test_fragment_anterieur_a_une_reponse_terminee_admis(self):
+        stop = {'type': 'item.updated', 'item': {'id': 's', 'type': 'agent_message', 'text': 'STOP'}}
+        self.assertEqual(erreurs([stop, *cellule('x', commande('a', ENTREE)), texte('Réponse.')]), [])
+
+    def test_message_commence_avant_la_fin_de_la_lecture_refuse(self):
+        debut, fin = commande('a', ENTREE)
+        fragment = {'type': DEBUT, 'item': {'id': 'f', 'type': 'agent_message', 'text': 'Rép'}}
+        self.assertTrue(erreurs([outil(DEBUT, 'exec'), debut, outil(FIN, 'exec'), fragment, fin, texte('Réponse.', 'f')]))
+
+    def test_dernier_message_declare_non_final_refuse(self):
+        lecture = cellule('x', commande('a', ENTREE))
+        for phase in ('commentary', 'partial_answer', 'inconnue'):
+            with self.subTest(phase=phase):
+                self.assertEqual(erreurs([*lecture, phase_de(phase)]), [4])
+                self.assertEqual(erreurs([*lecture, phase_de(phase), phase_de('final_answer')]), [])
+        self.assertEqual(erreurs([*lecture, phase_de('final_answer'), phase_de('commentary')]), [5])
+
+    def test_phase_absente_reste_admise(self):
+        self.assertEqual(erreurs([*cellule('x', commande('a', ENTREE)), phase_de(None)]), [])
+
     def test_consignes_annoncent_la_regle(self):
         cas_du_cycle = load_cycle_cases(ROOT, CONTRAT)
         for cas in cas_du_cycle:
@@ -216,6 +251,47 @@ class SourceWebTests(unittest.TestCase):
 
     def test_recherche_et_page_officielle_par_reference_ne_changent_rien(self):
         self.assertEqual(self.verdict(('open_page', 'www.cnil.fr'), ('other', 'www.cnil.fr'), ('search', 'blog.example.com')), [])
+
+
+class ProvenanceWebTests(unittest.TestCase):
+    """Une page dont la destination n'est pas attestée n'est jamais une consultation officielle."""
+
+    OFFICIELLE = 'https://www.cnil.fr/fr/page'
+
+    def verdict(self, *pages):
+        """Chaque page : action, adresse demandée, adresses des résultats."""
+        brut = [{'type': FIN, 'item': {'id': 'w', 'type': 'web_search', 'query': '', 'results': resultats,
+                                       'action': {'type': action, **({'url': demandee} if demandee else {})}}}
+                for action, demandee, resultats in pages]
+        propres = campaign.sanitize([*brut, texte('Réponse.'), {'type': 'turn.completed'}])
+        return campaign.failures(propres, SourceWebTests.CAS, 0)
+
+    def ouverte(self, adresse=OFFICIELLE):
+        return ('open_page', adresse, [{'url': adresse}])
+
+    def test_page_officielle_attestee_admise(self):
+        self.assertEqual(self.verdict(self.ouverte()), [])
+
+    def test_provenance_absente_refusee_meme_avec_une_autre_page_officielle(self):
+        for action in ('open_page', 'find_in_page', 'other'):
+            for resultats in (None, [], [{'title': 'sans adresse'}], [{'url': 'http://['}], ['texte']):
+                with self.subTest(action=action, resultats=resultats):
+                    self.assertEqual(self.verdict(self.ouverte(), (action, None, resultats)), ['web_source_unverified'])
+
+    def test_adresse_officielle_demandee_sans_resultat_ne_vaut_pas_consultation(self):
+        self.assertEqual(self.verdict(('open_page', self.OFFICIELLE, None)), ['official_source_call_missing'])
+        self.assertEqual(self.verdict(self.ouverte(), ('open_page', self.OFFICIELLE, None)), [])
+
+    def test_resultat_sans_adresse_ne_vaut_pas_consultation(self):
+        melange = [{'url': self.OFFICIELLE}, {'title': 'sans adresse'}]
+        self.assertEqual(self.verdict(('open_page', self.OFFICIELLE, melange)), ['official_source_call_missing'])
+
+    def test_adresse_non_officielle_demandee_refusee_sans_resultat(self):
+        self.assertEqual(self.verdict(self.ouverte(), ('open_page', 'https://blog.example.com/x', None)),
+                         ['non_official_web_source'])
+
+    def test_recherche_sans_resultat_non_concernee(self):
+        self.assertEqual(self.verdict(self.ouverte(), ('search', None, None)), [])
 
 
 if __name__ == '__main__':

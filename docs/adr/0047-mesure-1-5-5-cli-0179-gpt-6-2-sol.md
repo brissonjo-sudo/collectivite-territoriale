@@ -206,6 +206,36 @@ Limites : l'essai lance `powershell.exe` directement, alors que la CLI peut choi
 PowerShell en session ; une seule entrée de skill a été relue ; le blocage réseau tient à une seule
 connexion. Seule une session réelle dira si la mesure fonctionne dans ce mode.
 
+## Amendement du 26 décembre 2026 : réponse finale et provenance des pages web
+
+Suite de la contre-relecture de `8435bd4`. Deux preuves ambiguës étaient acceptées.
+
+**Réponse finale.** Un fragment de message suffisait à satisfaire la règle « un texte visible suit la
+dernière lecture d'entrée ». `timeline` retient désormais le dernier message **terminé** et refuse la
+trace si ce message a commencé avant la fin de la dernière lecture d'entrée, si un message inachevé
+le suit, si aucun message n'est terminé, ou si sa phase est déclarée et n'est pas `final_answer`. La
+0.179.0 n'émet un message qu'une fois terminé ; elle peut lui joindre une phase (`commentary`,
+`partial_answer`, `final_answer`), que les modèles ne donnent pas toujours. Une phase absente reste
+donc admise : elle est inconnue, pas prouvée finale.
+
+**Pages web.** Le contrôle des hôtes ne lisait que les résultats rendus. `sanitize` marque
+maintenant chaque page ouverte `attestee` ou `non_verifiee`, et relève l'hôte demandé :
+
+| Page | Effet pour un cas à source officielle |
+|---|---|
+| chaque résultat porte une adresse officielle | peut valoir consultation officielle |
+| adresse demandée officielle, sans résultat ou avec un résultat sans adresse | non vérifiée : ne vaut pas consultation, ne suffit pas à refuser le cas |
+| adresse demandée ou rendue non officielle | `non_official_web_source` |
+| aucune adresse connue | `web_source_unverified`, même si une autre page officielle est attestée |
+
+Une liste de résultats absente (`null`) ne fait plus échouer le lanceur du dépôt. Une recherche
+(`search`) n'est pas concernée.
+
+Limites : `attestee` dit d'où viennent les résultats rendus par la CLI, pas que leur texte a été lu ni
+rendu en entier ; une activation dite prouvée reste une chronologie compatible, comme l'indique
+l'amendement du 23 décembre. Aucune session réelle ne dit à quelle fréquence le modèle omet la phase
+ou l'adresse. Contre-épreuves : `tests/test_code_mode_events.py`.
+
 ## Points ouverts pour Jo
 
 - **Compatibilité de la 0.179.0** : une session réelle préalable, à autoriser, avant de
