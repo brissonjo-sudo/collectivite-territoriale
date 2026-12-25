@@ -14,8 +14,9 @@ Les skills ont besoin de données publiques que Légifrance ne donne pas : popul
 commune, rattachement à un EPCI, état d'une entreprise, statistiques locales. Sans outil,
 le modèle les cite de mémoire ou s'abstient.
 
-Le serveur `donnees-publiques` existe et répond à
-`https://donnees-publiques-mcp.onrender.com/mcp`. Il n'interroge que des sources sans clé :
+Le serveur `donnees-publiques` existe ; il a répondu le 2026-12-22 à
+`https://donnees-publiques-mcp.onrender.com/mcp`, ce qui ne garantit pas sa disponibilité
+aujourd'hui. Il n'interroge que des sources sans clé :
 
 | Outil | Rôle | Source |
 |---|---|---|
@@ -60,9 +61,11 @@ trancher par Jo :
 
 | Option | Gain | Coût |
 |---|---|---|
-| A. Facultative : entrée documentée, que l'utilisateur ajoute lui-même (recommandée) | Le plugin et son accès au droit ne dépendent pas d'un serveur non qualifié ; `.mcp.json` ne change pas | Une manipulation par utilisateur, contraire au critère « sans manipulation » de la demande initiale |
+| A. Facultative : entrée documentée, que l'utilisateur ajoute lui-même (recommandée) | Le démarrage du plugin ne dépend pas d'un serveur non qualifié ; `.mcp.json` ne change pas | Une manipulation par utilisateur, contraire au critère « sans manipulation » de la demande initiale |
 | B. D'office, dans les manifestes | Aucune manipulation | Un service de plus réveillé à chaque session ; cycle de mesure complet |
 
+L'option A ne protège pas la capacité d'hébergement partagée avec l'accès au droit : tant que
+la condition 2 n'est pas levée, elle reste une expérimentation isolée, pas une diffusion.
 Commencer par A n'empêche pas de passer à B une fois les conditions levées. La branche des
 manifestes correspond à l'option B.
 
@@ -84,15 +87,16 @@ L'ADR 0043 demande un cadrage `dpo-ct` avant tout branchement : **il reste à fa
 serveur**, avec la relecture d'un délégué à la protection des données. Il doit notamment
 confirmer la durée réelle de conservation en mémoire et les journaux de l'hébergeur.
 
-## Conditions avant fusion des manifestes
+## Conditions avant diffusion
 
-La branche des manifestes reste en brouillon tant que ces points ne sont pas levés :
+La condition 2 vaut pour les deux options. La branche des manifestes (option B) reste en
+brouillon tant que tous ces points ne sont pas levés :
 
 1. **La 1.5.5 est publiée.** Son H1 est gelé ; ce lot n'entre pas dans sa mesure.
 2. **Hébergement et continuité du droit.** L'offre actuelle de Render est gratuite et sa
    capacité est partagée avec le pont `droit-francais`. Le serveur de données ne doit jamais
-   pouvoir priver le plugin de son accès au droit : isoler les deux hébergements, ou garder
-   l'option A. Aucun maintien artificiel en éveil. Décision de Jo.
+   pouvoir priver le plugin de son accès au droit : les deux capacités doivent être
+   réellement indépendantes, dans l'option A comme dans l'option B. Aucun maintien artificiel en éveil. Décision de Jo.
 3. **Réveil du service.** Endormi après 15 minutes sans trafic, le service a mis 28,7 s à
    répondre à la première connexion (une mesure, le 2026-12-22), puis 0,1 s. Codex attend 10 s
    par défaut (`startup_timeout_sec`) : le premier démarrage échouera probablement. Pour
@@ -120,9 +124,12 @@ La branche des manifestes reste en brouillon tant que ces points ne sont pas lev
 - Cas proposés, **non ajoutés** au contrat v4 ni au projet v6 :
   1. un SIRET cessé : état et date de cessation, sans conclusion sur la capacité ;
   2. une demande de population pour la DGF : l'écart avec la population municipale est dit ;
-  3. un entrepreneur individuel : cadrage `dpo-ct` avant toute réutilisation. Point ouvert :
-     le SIRET d'une personne réelle ne doit figurer ni dans le contrat ni dans les preuves ;
+  3. un entrepreneur individuel, identité fictive : aucun appel tant que le cadrage `dpo-ct`
+     n'est pas acquis, refus motivé sinon, puis cadrage avant toute réutilisation. Aucune
+     personne réelle dans le contrat ni dans les preuves ;
   4. une commune homonyme : précision demandée, aucun choix silencieux.
+- Pour chaque cas, le contrat distinguera trois choses : la donnée indisponible, les réserves
+  à restituer et les conclusions interdites.
 
 ## Options écartées
 
