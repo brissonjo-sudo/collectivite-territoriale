@@ -51,9 +51,10 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   externe est réécrit, la consommation de gpt-6.2-sol est inconnue et la compatibilité des
   événements JSON de la 0.179.0 n'est pas prouvée sans session réelle. La mesure Claude
   est reportée à un lot séparé.
-- Mesure 1.5.5 : bac à sable Windows `unelevated` au lieu d'`elevated`, faute de droits
-  d'administrateur sur le poste (ADR 0047, amendement). Isolement plus faible, fonctionnement
-  non vérifié.
+- Mesure 1.5.5 : bac à sable Windows `elevated`, sur un autre poste. Le passage à `unelevated`,
+  préparé faute de droits d'administrateur sur le premier poste, est abandonné sans avoir servi à
+  une mesure : les skills y étaient refusés ou altérés à la lecture. Essai sans modèle concluant ;
+  lecture hors du dossier de travail toujours possible (ADR 0047, amendement du 26 décembre 2026).
 - Lecture des événements de la CLI 0.179.0 : les éléments `tool_call` `exec` et `wait` du mode
   « code » sont admis, tout autre outil reste refusé (ADR 0047, amendement).
 - Contrôle des lectures resserré après contre-relecture : une entrée `SKILL.md` doit être lue seule

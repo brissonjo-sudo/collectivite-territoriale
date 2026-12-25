@@ -179,6 +179,33 @@ Limites, qui précisent celles de l'amendement précédent :
 - si le modèle groupe malgré la consigne, le cas échoue. Aucune session réelle ne dit encore à
   quelle fréquence.
 
+## Amendement du 26 décembre 2026 : retour au bac à sable `elevated`
+
+Remplace l'amendement « bac à sable sans élévation » du 22 décembre, gardé ci-dessus comme
+historique. Il n'a servi à aucune mesure : en `unelevated`, le premier poste refusait la lecture des
+skills dans le dossier temporaire de la campagne et en altérait les caractères ailleurs. La mesure
+change de poste et `WINDOWS_SANDBOX` revient à `windows.sandbox="elevated"`. La politique reste
+`--sandbox read-only`.
+
+Essai du 26 décembre 2026 sur le nouveau poste, par `codex sandbox` de la 0.179.0, sans modèle, sur
+les skills du commit `9e0f318` :
+
+| Point | Résultat |
+|---|---|
+| Entrée de `dpo-ct` lue par segments | 13 sur 13 exacts, y compris dans le dossier temporaire de la campagne |
+| Écriture dans et hors du dossier de travail | refusée |
+| Compte des commandes | compte local distinct (`CodexSandboxOffline`), déjà installé ; aucune demande d'administrateur |
+| Une connexion sortante (port 443) | bloquée |
+| Fichier témoin du profil de l'utilisateur, hors du dossier de travail | **lu** |
+
+À accepter avant tout appel modèle : le bac n'empêche pas la lecture des fichiers du profil. Une
+lecture hors de `.agents/skills` est refusée par les contrôles après coup, quand son contenu a déjà
+été transmis au modèle. Le blocage réseau des commandes n'y change rien.
+
+Limites : l'essai lance `powershell.exe` directement, alors que la CLI peut choisir un autre
+PowerShell en session ; une seule entrée de skill a été relue ; le blocage réseau tient à une seule
+connexion. Seule une session réelle dira si la mesure fonctionne dans ce mode.
+
 ## Points ouverts pour Jo
 
 - **Compatibilité de la 0.179.0** : une session réelle préalable, à autoriser, avant de

@@ -119,8 +119,8 @@ def read_command_paths(command_text: str) -> list[str]:
     return paths
 
 
-# ADR 0047, amendement : bac à sable sans élévation, le poste de mesure n'a pas de droits d'administrateur.
-WINDOWS_SANDBOX = 'windows.sandbox="unelevated"'
+# ADR 0047, amendement du 26 décembre 2026 : bac à sable `elevated`, essayé sans modèle sur le poste de mesure.
+WINDOWS_SANDBOX = 'windows.sandbox="elevated"'
 
 
 def command(case: dict[str, Any], cli: str, model: str) -> list[str]:
