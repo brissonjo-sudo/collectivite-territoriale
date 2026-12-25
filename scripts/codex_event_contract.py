@@ -12,6 +12,8 @@ from typing import Any, Callable
 # ADR 0047 : la CLI 0.179.0 rend visibles l'enveloppe du mode « code » (`exec`, début et fin) et
 # son attente (`wait`, fin seule), en éléments `tool_call`. Liste fermée : tout autre outil reste refusé.
 CODE_MODE_TOOLS = ("exec", "wait")
+# Une source consultée après la réponse ne l'étaye pas, même si l'appel a réussi.
+SOURCE_ITEMS = ("mcp_tool_call", "web_search")
 ENTRY_FILE = re.compile(r"[\\/]SKILL\.md\b", re.I)
 # Phase déclarée par le modèle, facultative : absente, elle reste inconnue et n'est pas une faute.
 FINAL_PHASES = (None, "final_answer")
@@ -27,12 +29,12 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     précéder ; un autre outil n'est pas compté, car il peut être appelé hors de tout `exec`.
 
     La réponse finale est le dernier message terminé. Elle doit commencer après la dernière lecture
-    d'entrée, n'être suivie d'aucun message inachevé et, si sa phase est déclarée, être `final_answer`.
+    d'entrée et la dernière source consultée (MCP ou web), n'être suivie d'aucun message inachevé et, si sa phase est déclarée, être `final_answer`.
     """
     result: list[dict[str, Any]] = []
     seen_tools: dict[str, tuple] = {}
     cells: dict[str, list[bool]] = {}  # outils de chaque `exec` : vrai pour une lecture d'entrée
-    last_text = last_entry = -1
+    last_text = last_basis = -1  # `last_basis` : fin de la dernière lecture d'entrée ou source
     drafts: dict[str, int] = {}  # messages commencés, non terminés : position du premier fragment
     final: tuple[int, int, Any] | None = None  # dernier message terminé : début, fin, phase
     started: set[str] = set()
@@ -86,11 +88,11 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 if identity not in started and tool != "wait":
                     result.append({"type": "trace_error", "position": position})
                 completed.add(identity)
-                if entry:
-                    last_entry = position
-    if final and final[0] < last_entry:
-        # Aucune réponse commencée après la dernière lecture d'entrée : elle ne peut pas en tenir compte.
-        result.append({"type": "trace_error", "position": last_entry})
+                if entry or item_type in SOURCE_ITEMS:
+                    last_basis = position
+    if final and final[0] < last_basis:
+        # Lecture ou source terminée après le début de la réponse : elle ne peut pas l'étayer.
+        result.append({"type": "trace_error", "position": last_basis})
     if final and final[2] not in FINAL_PHASES:
         result.append({"type": "trace_error", "position": final[1]})
     if last_text > (final[1] if final else -1):

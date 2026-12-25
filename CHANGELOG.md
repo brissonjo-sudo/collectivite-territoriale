@@ -64,7 +64,7 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   smoke complétées (ADR 0047, amendement).
 - Contrôles de trace resserrés après la contre-relecture de `8435bd4` (ADR 0047, amendement du
   26 décembre 2026) : la réponse finale doit être un message terminé, commencé après la dernière
-  lecture d'entrée et non déclaré intermédiaire ; une page web dont la destination n'est pas attestée
+  lecture d'entrée et la dernière source consultée (MCP ou web), et non déclaré intermédiaire ; une page web dont la destination n'est pas attestée
   est marquée non vérifiée et refusée si son adresse est inconnue.
 - Cycle 1.5.5 préparé en H1 (ADR 0044, ADR 0047) : contrat v4 inchangé, transition 0047 non
   fermée à la place de la 0044, jamais fermée. Le runtime change : cycle complet (campagne
