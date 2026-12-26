@@ -28,6 +28,11 @@ def trace_codes(clean: list[dict[str, Any]]) -> list[str]:
                                      ("trace_undecidable", UNDECIDABLE in causes)) if found]
 
 
+def _grouped(tools: list[bool]) -> bool:
+    """Lecture d'entrée accompagnée d'un autre outil dans le même `exec`."""
+    return len(tools) > 1 and any(tools)
+
+
 def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Conserve les débuts d'outils, y compris avortés, et les textes visibles.
 
@@ -38,7 +43,8 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     précéder ; un autre outil n'est pas compté, car il peut être appelé hors de tout `exec`.
 
     La CLI n'annonce la fin d'un `exec` qu'une fois la réponse du modèle reçue : quand plusieurs
-    sont ouverts, l'attribution est incertaine et la faute porte `cause`. Une fin d'`exec` peut donc
+    sont ouverts, l'attribution est incertaine et le reste après la fin des autres `exec` ; la faute
+    porte `cause` si elle repose sur une telle attribution. Une fin d'`exec` peut donc
     être tardive, jamais anticipée : si elle précède la fin d'une lecture d'entrée, l'`exec` a rendu
     la main sans elle, et seul un `wait` rendu ensuite, avant la réponse, a pu la remettre.
 
@@ -47,7 +53,7 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
     result: list[dict[str, Any]] = []
     seen_tools: dict[str, tuple] = {}
-    cells: dict[str, list[bool]] = {}  # outils de chaque `exec` : vrai pour une lecture d'entrée
+    cells: dict[str, list[tuple[bool, bool]]] = {}  # outils de chaque `exec` : lecture d'entrée, attribution incertaine
     last_text = last_basis = -1  # `last_basis` : fin de la dernière lecture d'entrée ou source
     drafts: dict[str, int] = {}  # messages commencés, non terminés : position du premier fragment
     final: tuple[int, int, Any] | None = None  # dernier message terminé : début, fin, phase
@@ -91,13 +97,15 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     pending = [name for name in cells if name not in completed]
                     if pending or item_type == "command_execution":
                         owner = pending[0] if pending else list(cells)[-1]
+                        uncertain = len(pending) > 1
                         if entry:
-                            owners[identity] = (owner, len(pending) > 1)
+                            owners[identity] = (owner, uncertain)
                         nested = cells[owner]
-                        nested.append(entry)
-                        if len(nested) > 1 and any(nested):
+                        nested.append((entry, uncertain))
+                        if _grouped([read for read, _ in nested]):
+                            proven = _grouped([read for read, unsure in nested if not unsure])
                             result.append({"type": "trace_error", "position": position,
-                                           **({"cause": UNDECIDABLE} if len(pending) > 1 else {})})
+                                           **({} if proven else {"cause": UNDECIDABLE})})
             elif seen_tools[identity] != (item_type, tool) or identity in completed:
                 result.append({"type": "trace_error", "position": position})
             if (item_type not in {"command_execution", "mcp_tool_call", "web_search"}

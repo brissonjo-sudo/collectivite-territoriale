@@ -78,7 +78,7 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 
 - m. « Prendre la 0.2.11, par exception » : dpo-ct passe de 0.2.9 à 0.2.11. Cette décision remplace la
   décision l pour dpo-ct et a été prise au vu de l'échec du second essai amont. Le H1 `597e282`, jamais
-  mesuré, est levé ; le nouveau H1 est le commit de fusion de ce lot dans la branche candidate. Contrat
+  mesuré, est levé ; le H1 qui le remplace est la tête de la PR 52, notée dans la fiche de lancement du harnais. Contrat
   v4, CLI, modèle, règle de budget et version sont inchangés. Ni campagne, ni smoke, ni publication, ni
   installation ne sont autorisés par cette décision.
 
