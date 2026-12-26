@@ -128,7 +128,7 @@ class LectureGroupeeTests(unittest.TestCase):
                                   texte('Réponse.')]), [])
 
     def test_commande_commencee_apres_la_fin_de_son_exec_comptee(self):
-        self.assertEqual(erreurs([*cellule('x', commande('a', ENTREE)), *commande('b', ENTREE), texte('Réponse.')]), [4])
+        self.assertEqual(erreurs([*cellule('x', commande('a', ENTREE)), *commande('b', ENTREE), texte('Réponse.')]), [4, 5])
 
     def test_exec_annonces_ensemble_puis_executes_un_par_un_admis(self):
         x, y = cellule('x'), cellule('y')
@@ -220,6 +220,67 @@ class LectureGroupeeTests(unittest.TestCase):
         self.assertEqual({c.get('schema_version') == 2 for c in cas_du_cycle}, {True, False})
         for cas in cas_du_cycle:
             self.assertEqual(campaign.prompt(cas).count(campaign.EXEC_RULE), 1)
+
+
+class ExecChevauchantsTests(unittest.TestCase):
+    """La CLI n'annonce la fin d'un `exec` qu'une fois la réponse du modèle entièrement reçue."""
+
+    def causes(self, evenements):
+        return [e.get('cause') for e in timeline(evenements) if e['type'] == 'trace_error']
+
+    def test_lecture_non_attribuable_refusee_sans_etre_imputee(self):
+        x, y = cellule('x'), cellule('y')
+        trace = [x[0], *commande('a', ENTREE), y[0], *commande('b', ENTREE), x[1], y[1], texte('Réponse.')]
+        self.assertEqual(self.causes(trace), ['attribution_indecidable'])
+        for cas in load_cycle_cases(ROOT, CONTRAT):
+            with self.subTest(cas=cas['id']):
+                verdict = campaign.failures(campaign.sanitize(trace, chronology=True), cas, 0, campaign.PROFILE)
+                self.assertIn('trace_undecidable', verdict)
+                self.assertNotIn('trace_error', verdict)
+
+    def test_groupe_certain_reste_impute(self):
+        trace = [*cellule('x', commande('a', ENTREE), commande('b', ENTREE)), texte('Réponse.')]
+        self.assertEqual(self.causes(trace), [None])
+
+    def test_une_faute_certaine_n_est_pas_masquee_par_un_indecidable(self):
+        x, y = cellule('x'), cellule('y')
+        trace = [x[0], *commande('a', ENTREE), y[0], *commande('b', ENTREE), x[1], y[1], texte('Réponse.'),
+                 outil(FIN, 'view_image', 'v')]
+        cas = load_cycle_cases(ROOT, CONTRAT)[0]
+        verdict = campaign.failures(campaign.sanitize(trace, chronology=True), cas, 0, campaign.PROFILE)
+        self.assertIn('trace_error', verdict)
+
+
+class LectureInacheveeTests(unittest.TestCase):
+    """Un `exec` terminé avant sa lecture n'en a rien rendu au modèle sans un `wait` ultérieur."""
+
+    def trace(self, *suite, contenu=ENTREE):
+        debut, fin = commande('a', contenu)
+        return [outil(DEBUT, 'exec'), debut, outil(FIN, 'exec'), fin, *suite, texte('Réponse.')]
+
+    def test_sans_wait_refusee(self):
+        self.assertEqual(erreurs(self.trace()), [3])
+
+    def test_wait_apres_la_lecture_admis(self):
+        self.assertEqual(erreurs(self.trace(outil(FIN, 'wait', 'w'))), [])
+
+    def test_wait_rendu_avant_la_fin_de_la_lecture_ne_suffit_pas(self):
+        debut, fin = commande('a', ENTREE)
+        trace = [outil(DEBUT, 'exec'), debut, outil(FIN, 'exec'), outil(FIN, 'wait', 'w'), fin, texte('Réponse.')]
+        self.assertEqual(erreurs(trace), [4])
+
+    def test_wait_apres_le_debut_de_la_reponse_ne_suffit_pas(self):
+        self.assertEqual(erreurs([*self.trace(), outil(FIN, 'wait', 'w')]), [3])
+
+    def test_lecture_inachevee_entre_exec_ouverts_non_imputee(self):
+        x, y = cellule('x'), cellule('y')
+        debut, fin = commande('a', ENTREE)
+        causes = [e.get('cause') for e in timeline([x[0], y[0], debut, x[1], fin, y[1], texte('Réponse.')])
+                  if e['type'] == 'trace_error']
+        self.assertEqual(causes, ['attribution_indecidable'])
+
+    def test_reference_non_concernee(self):
+        self.assertEqual(erreurs(self.trace(contenu=REFERENCE)), [])
 
 
 class LanceurTests(unittest.TestCase):

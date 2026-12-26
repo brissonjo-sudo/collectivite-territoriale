@@ -17,6 +17,15 @@ SOURCE_ITEMS = ("mcp_tool_call", "web_search")
 ENTRY_FILE = re.compile(r"[\\/]SKILL\.md\b", re.I)
 # Phase déclarée par le modèle, facultative : absente, elle reste inconnue et n'est pas une faute.
 FINAL_PHASES = (None, "final_answer")
+# Faute de trace que la chronologie ne permet pas d'imputer au modèle.
+UNDECIDABLE = "attribution_indecidable"
+
+
+def trace_codes(clean: list[dict[str, Any]]) -> list[str]:
+    """Codes d'échec d'une chronologie : faute certaine, et attribution indécidable."""
+    causes = {e.get("cause") for e in clean if e["type"] == "trace_error"}
+    return [code for code, found in (("trace_error", causes - {UNDECIDABLE}),
+                                     ("trace_undecidable", UNDECIDABLE in causes)) if found]
 
 
 def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -27,6 +36,11 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     est attribué au plus ancien `exec` non terminé, car la CLI en annonce plusieurs puis les exécute
     un par un. Si tous sont terminés, une commande va au dernier commencé, dont la fin peut la
     précéder ; un autre outil n'est pas compté, car il peut être appelé hors de tout `exec`.
+
+    La CLI n'annonce la fin d'un `exec` qu'une fois la réponse du modèle reçue : quand plusieurs
+    sont ouverts, l'attribution est incertaine et la faute porte `cause`. Une fin d'`exec` peut donc
+    être tardive, jamais anticipée : si elle précède la fin d'une lecture d'entrée, l'`exec` a rendu
+    la main sans elle, et seul un `wait` rendu ensuite, avant la réponse, a pu la remettre.
 
     La réponse finale est le dernier message terminé. Elle doit commencer après la dernière lecture
     d'entrée et la dernière source consultée (MCP ou web), n'être suivie d'aucun message inachevé et, si sa phase est déclarée, être `final_answer`.
@@ -39,6 +53,9 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     final: tuple[int, int, Any] | None = None  # dernier message terminé : début, fin, phase
     started: set[str] = set()
     completed: set[str] = set()
+    owners: dict[str, tuple[str, bool]] = {}  # lecture d'entrée : son `exec`, et si c'est incertain
+    unread: dict[int, bool] = {}  # lectures finies après leur `exec` : position, incertitude
+    waits: list[int] = []
     for position, event in enumerate(events):
         kind = event.get("type", "")
         if kind in {"error", "turn.failed"}:
@@ -73,10 +90,14 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 elif tool is None and cells:
                     pending = [name for name in cells if name not in completed]
                     if pending or item_type == "command_execution":
-                        nested = cells[pending[0] if pending else list(cells)[-1]]
+                        owner = pending[0] if pending else list(cells)[-1]
+                        if entry:
+                            owners[identity] = (owner, len(pending) > 1)
+                        nested = cells[owner]
                         nested.append(entry)
                         if len(nested) > 1 and any(nested):
-                            result.append({"type": "trace_error", "position": position})
+                            result.append({"type": "trace_error", "position": position,
+                                           **({"cause": UNDECIDABLE} if len(pending) > 1 else {})})
             elif seen_tools[identity] != (item_type, tool) or identity in completed:
                 result.append({"type": "trace_error", "position": position})
             if (item_type not in {"command_execution", "mcp_tool_call", "web_search"}
@@ -88,11 +109,21 @@ def timeline(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 if identity not in started and tool != "wait":
                     result.append({"type": "trace_error", "position": position})
                 completed.add(identity)
+                if tool == "wait":
+                    waits.append(position)
+                if identity in owners and owners[identity][0] in completed:
+                    unread[position] = owners[identity][1]
                 if entry or item_type in SOURCE_ITEMS:
                     last_basis = position
     if final and final[0] < last_basis:
         # Lecture ou source terminée après le début de la réponse : elle ne peut pas l'étayer.
         result.append({"type": "trace_error", "position": last_basis})
+    reply_start = final[0] if final else len(events)
+    for position, uncertain in unread.items():
+        if (not any(position < wait < reply_start for wait in waits)
+                and not any(e["type"] == "trace_error" and e["position"] == position for e in result)):
+            result.append({"type": "trace_error", "position": position,
+                           **({"cause": UNDECIDABLE} if uncertain else {})})
     if final and final[2] not in FINAL_PHASES:
         result.append({"type": "trace_error", "position": final[1]})
     if last_text > (final[1] if final else -1):
@@ -172,8 +203,7 @@ def behavior_errors(clean: list[dict[str, Any]], case: dict[str, Any],
         errors.append("activation_missing_or_unexpected")
     if case["activation_mode"] == "forced" and observed != case["activation_sequence"]:
         errors.append("activation_sequence_mismatch")
-    if any(e["type"] == "trace_error" for e in clean):
-        errors.append("trace_error")
+    errors.extend(trace_codes(clean))
     if case["stop_first"]:
         errors.extend(stop_errors(clean))
     return list(dict.fromkeys(errors))

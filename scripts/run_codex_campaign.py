@@ -21,7 +21,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from run_plugin_campaign import ROOT, MCP_TOOLS, load_cases
-from codex_event_contract import timeline, behavior_errors
+from codex_event_contract import timeline, behavior_errors, trace_codes
 from campaign_contract import CYCLE_CASES_FILE, campaign_cycle, load_cycle_cases
 from measurement_common import candidate, output_outside, write_new, run_cli, seal, digest, canonical, fingerprint
 from cli_toolchains import current_model
@@ -311,8 +311,7 @@ def failures(clean: list[dict[str, Any]], case: dict[str, Any], exit_code: int,
             errors.append("native_entry_content_unverified")
     elif reads != case["activation_sequence"]:
         errors.append("native_read_sequence_mismatch")
-    if "trace_error" not in errors and any(e["type"] == "trace_error" for e in clean):
-        errors.append("trace_error")
+    errors.extend(code for code in trace_codes(clean) if code not in errors)
     if any(e["type"] == "unexpected_command" for e in clean):
         errors.append("unexpected_command")
     for event in clean:

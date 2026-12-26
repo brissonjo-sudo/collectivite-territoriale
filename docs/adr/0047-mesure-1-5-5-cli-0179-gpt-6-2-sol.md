@@ -243,6 +243,27 @@ rendu en entier ; une activation dite prouvée reste une chronologie compatible,
 l'amendement du 23 décembre. Aucune session réelle ne dit à quelle fréquence le modèle omet la phase
 ou l'adresse. Contre-épreuves : `tests/test_code_mode_events.py`.
 
+## Amendement du 26 décembre 2026 : attribution indécidable et lecture inachevée
+
+Deux défauts relevés par la contre-relecture du 23 décembre, encore présents sur `ef42826`.
+
+**Attribution indécidable.** La CLI n'annonce la fin d'un `exec` qu'une fois la réponse du modèle
+entièrement reçue : deux `exec` d'une même réponse peuvent rester ouverts pendant leurs outils, et
+une session saine paraît alors grouper ses lectures. Quand plusieurs `exec` sont ouverts et qu'une
+lecture d'entrée est en cause, le cas reste refusé, sous le code `trace_undecidable` : il n'est pas
+imputé au modèle. Une faute certaine garde `trace_error`.
+
+**Lecture inachevée.** Une lecture d'entrée finie après la fin de son `exec` n'a rien rendu au modèle
+sans un `wait` terminé ensuite, avant la réponse finale ; sinon le cas est refusé. La fin d'un `exec`
+pouvant être tardive mais jamais anticipée, cet ordre est probant. La trace ne dit toujours pas quel
+`exec` un `wait` attend.
+
+Limite ajoutée au contrôle des pages web : une action `search` n'est pas contrôlée. Si la CLI y
+groupe l'ouverture d'une page, cette page échappe à la liste des sources officielles. Aucune session
+réelle n'a montré la forme de ces actions groupées.
+
+Contre-épreuves : `tests/test_code_mode_events.py`.
+
 ## Points ouverts pour Jo
 
 - **Compatibilité de la 0.179.0** : une session réelle préalable, à autoriser, avant de
