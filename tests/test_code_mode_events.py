@@ -238,6 +238,18 @@ class ExecChevauchantsTests(unittest.TestCase):
                 self.assertIn('trace_undecidable', verdict)
                 self.assertNotIn('trace_error', verdict)
 
+    def test_attribution_incertaine_le_reste_apres_la_fin_de_l_autre_exec(self):
+        x, y = cellule('x'), cellule('y')
+        for premier, second in ((ENTREE, ENTREE), (ENTREE, REFERENCE), (REFERENCE, ENTREE)):
+            with self.subTest(premier=premier, second=second):
+                trace = [x[0], y[0], *commande('a', premier), y[1], *commande('b', second), x[1], texte('Réponse.')]
+                self.assertEqual(self.causes(trace), ['attribution_indecidable'])
+
+    def test_groupe_certain_malgre_une_attribution_incertaine(self):
+        x, y = cellule('x'), cellule('y')
+        trace = [x[0], y[0], *commande('a', REFERENCE), y[1], *commande('b', ENTREE), *commande('c', ENTREE), x[1], texte('Réponse.')]
+        self.assertEqual(self.causes(trace), ['attribution_indecidable', None])
+
     def test_groupe_certain_reste_impute(self):
         trace = [*cellule('x', commande('a', ENTREE), commande('b', ENTREE)), texte('Réponse.')]
         self.assertEqual(self.causes(trace), [None])

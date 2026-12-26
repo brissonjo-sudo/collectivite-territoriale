@@ -251,7 +251,9 @@ Deux défauts relevés par la contre-relecture du 23 décembre, encore présents
 entièrement reçue : deux `exec` d'une même réponse peuvent rester ouverts pendant leurs outils, et
 une session saine paraît alors grouper ses lectures. Quand plusieurs `exec` sont ouverts et qu'une
 lecture d'entrée est en cause, le cas reste refusé, sous le code `trace_undecidable` : il n'est pas
-imputé au modèle. Une faute certaine garde `trace_error`.
+imputé au modèle. Une faute certaine garde `trace_error`. L'incertitude suit chaque attribution : la
+fin de l'autre `exec`, avant l'outil suivant, ne rend pas la première certaine (contre-relecture de
+`597e282`). Une faute n'est donc dite certaine que si les seules attributions certaines l'établissent.
 
 **Lecture inachevée.** Une lecture d'entrée finie après la fin de son `exec` n'a rien rendu au modèle
 sans un `wait` terminé ensuite, avant la réponse finale ; sinon le cas est refusé. La fin d'un `exec`
