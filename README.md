@@ -54,7 +54,7 @@ du 22 octobre 2026) :
 | `dpm-fpt` | Police municipale : pouvoirs du maire, limites des agents (APJA), doctrine de terrain | 1.1.0 |
 | `drh-fpt` | Ressources humaines : carrière, paie, régime indemnitaire, instances | 0.9.0 |
 | `dirfi-fpt` | Finances locales : budget, exécution, régies, dette, fiscalité | 1.1.0 |
-| `dpo-ct` | Données personnelles : registre, AIPD, violations, droits des personnes | 0.2.9 (candidat, non publié) |
+| `dpo-ct` | Données personnelles : registre, AIPD, violations, droits des personnes | 0.2.11 (candidat, non publié) |
 | `dcp-fpt` | Commande publique : passation et exécution juridique des marchés | 0.2.3 |
 | `dsi-fpt` | Informatique : sécurité, continuité, cloud, contrats techniques | 0.3.0 |
 | `recherche-juridique` | Méthode commune : recherche, vigueur et citation du droit français | 3.7.1 |
@@ -181,7 +181,7 @@ reste recommandée : voir la [note praticien](docs/deploiement-collectivite.md).
 | Qualification | Campagne 18/18, smoke d'installation 2/2 | Relecture humaine avec deux réserves sur des cas DCP : contrôle de légalité placé après la notification ; lien local vers le skill DCP, réserve déjà portée en 1.4.0 ([ADR 0029](docs/adr/0029-retrait-surcharge-dcp-et-reserve-0-1-5.md)) |
 
 **Candidat 1.5.5 en préparation, non mesuré, non qualifié** : réépinglage de drh-fpt 0.9.0,
-dpo-ct 0.2.9 (non qualifié en amont, retenu par exception), dsi-fpt 0.3.0, dirfi-fpt 1.1.0, dpm-fpt 1.1.0, dcp-fpt 0.2.3 et recherche-juridique 3.7.1
+dpo-ct 0.2.11 (non qualifié en amont, retenu par exception), dsi-fpt 0.3.0, dirfi-fpt 1.1.0, dpm-fpt 1.1.0, dcp-fpt 0.2.3 et recherche-juridique 3.7.1
 ([ADR 0044](docs/adr/0044-mesure-1-5-5-reepinglage-retex.md)). Sa mesure est prévue avec
 la CLI Codex 0.179.0 et le modèle gpt-6.2-sol : elle ne sera pas comparable aux cycles 1.4.0
 à 1.5.4 ([ADR 0047](docs/adr/0047-mesure-1-5-5-cli-0179-gpt-6-2-sol.md)). Les marketplaces

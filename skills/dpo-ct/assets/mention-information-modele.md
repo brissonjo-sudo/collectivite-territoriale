@@ -17,6 +17,11 @@
 > contenu. Avant de remplir le modèle, récupérer ces articles si un outil de
 > lecture est disponible et finir par « Dispositions récupérées : en entier :
 > … ; en résumé (à relire) : … / non récupérées : … » (`SKILL.md` §5.3).
+>
+> **Relire une mention existante** : une seule phrase énonce l'obligation
+> d'informer et son exception (art. 13.4 en collecte directe, art. 14.5 en
+> collecte indirecte, chaque cas avec ses conditions et ses garanties), puis la liste nomme ce qui manque à la mention, sans
+> répéter l'obligation. Exception non reçue : point à vérifier.
 
 ## 1. Objet et cas d'usage
 
@@ -46,7 +51,7 @@ vidéoprotection, inscription scolaire/périscolaire, action sociale.
    le gabarit RGPD tel quel.
 4. **Qui est le responsable de traitement ?** — *Pourquoi* : première mention
    obligatoire (attention CCAS ≠ commune ; maire au nom de l'État pour état
-   civil/élections). — *Si inconnu* : qualification proposée « à valider ».
+   civil/élections). — *Si inconnu* : « à désigner », sans désignation probable.
 5. **Quelle(s) finalité(s) ?** — *Pourquoi* : mention obligatoire. — *Si
    inconnu* : reprendre la fiche de registre ; sinon `[À COMPLÉTER]`.
 6. **Quelle base légale ?** (et, si c'est le consentement : comment peut-il

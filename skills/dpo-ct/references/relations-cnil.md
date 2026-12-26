@@ -51,7 +51,8 @@ limite signalée, fond non traité).
 - **Délai fixé** par la CNIL dans l'acte : le noter tel quel, ne jamais le
   reconstituer de mémoire.
 - **Périmètre** : traitement(s) visé(s), période, entité concernée (commune,
-  CCAS, EPCI — responsable de traitement à confirmer).
+  CCAS, EPCI — responsable de traitement désigné d'après les faits, sinon
+  « à désigner »).
 - **État de conformité mobilisable** : registre à jour ? AIPD ? mentions
   d'information ? contrats art. 28 ? preuves de sensibilisation ?
 - **Gouvernance** : exécutif et direction générale informés ? Mandat du DPO

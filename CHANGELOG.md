@@ -10,7 +10,7 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
 | Skill | Avant | Après | Commit amont |
 |---|---|---|---|
 | drh-fpt | 0.8.0 | 0.9.0 | `12661f0` |
-| dpo-ct | 0.2.3 | 0.2.9 | `261d6ac` |
+| dpo-ct | 0.2.3 | 0.2.11 | `aee628c` |
 | dsi-fpt | 0.2.2 | 0.3.0 | `739dc13` |
 | dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
 | recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
@@ -34,13 +34,13 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   renvoyé à dirfi-fpt ; DCP ne le détaille ni ne le traite » et une frontière se cite
   « dcp-fpt, §5.5 », sans lien ni chemin. Nouvelle référence autonome DCP-026 (28/28 à
   `a7e09d9`, avis de Jo avec trois réserves) ; aucune mesure plugin transférée.
-- `dpo-ct` 0.2.9 remplace la 0.2.4 (décision de Jo du 24 décembre 2026, ADR 0044, décision l) :
-  version **non qualifiée** dans son dépôt amont, retenue **par exception**. Mesures amont, dans
-  une copie du plugin 1.5.4 sans le connecteur Légifrance : 0 essai à faute grave sur 30 (1 en
-  décompte brut, jusqu'à 21 sous les lectures les plus strictes), contre 28 sur 30 à la 1.5.4 ; 4 sur
-  30 au skill seul ; attentes traitées 63 % contre 87 %. Deux retouches de forme faites ensuite ne
-  sont pas mesurées. Relecture par un DPO humain à faire avant usage opérationnel. Le H1 `7e070ac`
-  est levé sans avoir été mesuré.
+- `dpo-ct` 0.2.11 remplace la 0.2.9, qui avait remplacé la 0.2.4 (décisions de Jo des 24 et 26 décembre
+  2026, ADR 0044, décisions l et m) : version **non qualifiée** dans son dépôt amont, retenue **par
+  exception**. Porte d'entrée non passée au skill seul : 7 essais sur 29 à faute grave, sans progrès
+  d'ensemble démontré sur la 0.2.10. Elle corrige trois défauts : exception à l'obligation d'informer,
+  responsable de traitement désigné d'après les faits, cas d'exception donné avec sa condition. **Jamais
+  essayée dans le plugin** ; les mesures de la 0.2.9 ne valent pas pour elle. Relecture par un DPO humain
+  exigée avant installation. Les H1 `7e070ac` puis `597e282` sont levés sans avoir été mesurés.
 - Les H1 précédents (`f141879`, `5fa9e03`, `a12c1ec` puis `253168e`) sont levés sans avoir été
   mesurés.
 - Protocole de mesure changé le 22 décembre 2026 (ADR 0047, qui remplace sur ces points

@@ -92,8 +92,17 @@ le 2026-12-10 : à relire en session avant usage.
 **Moment et modalités de l'information des personnes** — RGPD, art. 12 à 14.
 > Sortie sans texte reçu : « Point à vérifier — moment et modalités de l'information des personnes (collecte directe et indirecte) — RGPD, art. 12 à 14 (art. 13 et art. 14.3) ».
 
-**Contenu obligatoire des mentions d'information** — RGPD, art. 13.1, 13.2, 14.1 et 14.2 ; art. 6.1 al. 2.
-> Sortie sans texte reçu : « Point à vérifier — contenu obligatoire des mentions d'information — RGPD, art. 13.1, 13.2, 14.1 et 14.2 ; art. 6.1 al. 2 ».
+**Contenu obligatoire des mentions d'information, et exceptions** — RGPD, art. 13.1, 13.2, 13.4, 14.1, 14.2 et 14.5 ; art. 6.1 al. 2.
+> Sortie sans texte reçu : « Point à vérifier — contenu obligatoire des mentions d'information, et exceptions — RGPD, art. 13.1, 13.2, 13.4, 14.1, 14.2 et 14.5 ; art. 6.1 al. 2 ».
+
+**Texte reçu** : toute phrase qui énonce une obligation des art. 13.1, 13.2 ou
+13.3 porte elle-même l'exception de l'art. 13.4 ; pour l'art. 14, celle de
+l'art. 14.5. L'art. 14.5 énumère des cas distincts : pour chaque cas invoqué,
+la phrase garde ses propres conditions et les garanties que le texte reçu y
+attache, sans les fondre en une exception générale. Plusieurs contenus à citer (destinataires, durée) : une seule
+phrase donne l'obligation et son exception, puis la liste nomme les contenus,
+sans répéter « doit ». Paragraphe d'exception non reçu : lecture ciblée ; à
+défaut, l'obligation reste un point à vérifier.
 
 **Information sur chaque droit** — RGPD, art. 13.2 b), art. 20.3 et art. 21.1.
 > Sortie sans texte reçu : « Point à vérifier — obligation d'informer sur chaque droit, et exclusions de portabilité et d'opposition — RGPD, art. 13.2 b), art. 20.3 et art. 21.1 ».

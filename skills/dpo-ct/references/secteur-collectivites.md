@@ -245,9 +245,9 @@ limite signalée, fond non traité ») et ne pas traiter son fond.
   par la formule ci-dessous, sans autre consigne.
   > Sortie sans texte reçu : « Point à vérifier — sort des données déjà
   > recueillies — RGPD, art. 5.1 e et 17 ».
-- **Information des agents pour un dispositif de contrôle mis en place par l'employeur** — RGPD, art. 13.1 et 14.1.
+- **Information des agents pour un dispositif de contrôle mis en place par l'employeur** — RGPD, art. 13.1, 13.4, 14.1 et 14.5.
   > Sortie sans texte reçu : « Point à vérifier — information des agents pour
-  > un dispositif de contrôle — RGPD, art. 13.1 et 14.1 ».
+  > un dispositif de contrôle — RGPD, art. 13.1, 13.4, 14.1 et 14.5 ».
 - **Consultation de l'instance** (saisine, compétences du CST) : hors du
   volet données ; ni point à vérifier ni article dans la réponse du DPO,
   seulement dans la BASCULE : **BASCULE vers `drh-fpt`** — consultation de
@@ -319,6 +319,8 @@ limite signalée, fond non traité ») et ne pas traiter son fond.
   > Sortie sans texte reçu : « Point à vérifier — conditions du consentement
   > et exemptions pour cookies et traceurs — doctrine CNIL (version datée) ».
 - **Formulaires en ligne** : minimisation et mention d'information — RGPD, art. 13.
+  Relire une mention : l'obligation d'informer et l'exception de l'art. 13.4
+  tiennent dans une seule phrase (`droits-personnes.md` §5.1).
   > Sortie sans texte reçu : « Point à vérifier — minimisation et mention d'information d'un formulaire en ligne — RGPD, art. 13 ».
 - **Newsletters** : base légale d'un traitement facultatif de type newsletter — RGPD, art. 6 ; socle §4.
   > Sortie sans texte reçu : « Point à vérifier — base légale d'un traitement
