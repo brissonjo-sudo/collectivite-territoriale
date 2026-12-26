@@ -26,14 +26,14 @@ tenue matérielle.
 2. **Quelle est sa finalité principale (et ses sous-finalités) ?** —
    *Pourquoi* : champ obligatoire ; conditionne base légale et durées. —
    *Si inconnu* : reformuler depuis la description, faire valider.
-3. **STOP RÉGIME — finalité pénale ?** — *Pourquoi* : un traitement
-   Police-Justice (titre III loi 78-17 — à confirmer) s'inscrit avec des
-   mentions spécifiques. — *Si doute* : `references/analyse-situation.md` §2.
-4. **Qui est le responsable de traitement ?** (commune → maire ; EPCI →
-   président ; CCAS → personne morale distincte ; maire agissant au nom de
-   l'État pour état civil/élections) — *Pourquoi* : le registre est tenu par
-   entité responsable. — *Si inconnu* : proposer une qualification « à
-   valider ». Ne pas confondre l'exécutif qui représente la collectivité
+3. **STOP RÉGIME — finalité pénale ?** — *Pourquoi* : si le régime
+   Police-Justice s'applique (titre III loi 78-17, art. 87 — à vérifier, la
+   finalité seule ne suffit pas), les mentions diffèrent. — *Si doute* : `references/analyse-situation.md` §2.
+4. **Qui est le responsable de traitement ?** (entité qui décide des
+   finalités et des moyens, d'après les faits et l'acte de création du
+   traitement ; attention CCAS, syndicat, missions exercées au nom de l'État)
+   — *Pourquoi* : le registre est tenu par entité responsable. — *Si
+   inconnu* : « à désigner », sans désignation probable. Ne pas confondre l'exécutif qui représente la collectivité
    (maire, président) avec le « représentant du responsable de traitement »
    de l'art. 30.1 a, personne établie dans l'Union désignée en vertu de
    l'art. 27 pour un responsable établi hors UE (sans objet pour une
@@ -92,7 +92,7 @@ Fiche n° [N°] — [COLLECTIVITÉ]
 Nom du traitement : [NOM]
 Finalité(s) : [FINALITÉ PRINCIPALE] ; [SOUS-FINALITÉS]
 Régime : [RGPD / Police-Justice — à confirmer]
-Responsable de traitement : [ENTITÉ] — représenté(e) par [maire / président / ...]
+Responsable de traitement : [ENTITÉ — À DÉSIGNER] — représenté(e) par [À ÉTABLIR]
 Représentant au sens de l'art. 27 RGPD (responsable établi hors UE) : [SANS OBJET / NOM]
 Responsable(s) conjoint(s) : [NON / OUI — entité, coordonnées, répartition des
   obligations (accord art. 26)]

@@ -16,9 +16,9 @@ description: >-
   s'arrêter sur son fond. Document externe : brouillon soumis à validation humaine
   avant tout envoi. Ne pas activer pour le droit hors UE.
 metadata:
-  version: 0.2.9
+  version: 0.2.11
   statut: >-
-    0.2.9, non qualifiée, retenue par exception de l'auteur le 2026-12-24 ; historique des mesures dans le dépôt dpo-ct
+    0.2.11, non mesurée, donc non qualifiée ; l'exception de l'auteur du 2026-12-24 ne vaut que pour la 0.2.9 ; historique des mesures dans le dépôt dpo-ct
   date_derniere_revue_methodologique: 2026-12-12
   date_derniere_verification_sources: 2026-12-10
   perimetre: collectivité territoriale unique (commune, EPCI), France
@@ -35,7 +35,7 @@ metadata:
   langue: français
 ---
 
-# Skill : dpo-ct (v0.2.9)
+# Skill : dpo-ct (v0.2.11)
 
 > **Objet** : expertise d'un **Délégué à la Protection des Données** de
 > collectivité territoriale, à la fois **opérationnelle** (orientée avis,
@@ -393,9 +393,11 @@ le régime applicable :
 STOP RÉGIME — Ce traitement poursuit-il une finalité de prévention,
 détection ou poursuite d'infractions pénales (police municipale,
 vidéoverbalisation, main courante...) ?
-→ Si oui : régime de la directive Police-Justice (titre III de la loi
-Informatique et Libertés — à confirmer), PAS le RGPD seul.
-Droits des personnes, information et formalités diffèrent.
+→ Si oui : STOP, régime À ÉTABLIR — titre III de la loi Informatique et
+Libertés (directive Police-Justice) possible. La finalité seule ne permet de
+conclure ni au titre III, ni au RGPD : lire l'art. 87 et contrôler chacun de
+ses critères de rattachement. Droits des personnes, information et formalités
+dépendent du régime.
 ```
 
 Une analyse menée sous le mauvais régime est fausse même si chaque étape est
@@ -403,7 +405,11 @@ juste. Sans texte reçu, le régime s'affiche par la **seule question de
 finalité** et **ne se conclut pas**, ni par l'affirmative ni par la
 négative ; aucun autre critère de rattachement (autorité, cumul, missions)
 n'est mentionné : « Finalité pénale : [d'après les faits]. Point à vérifier
-— critère de rattachement au titre III — loi 78-17, art. 87 ». Le régime identifié s'affiche en tête de la réponse, avant toute
+— critère de rattachement au titre III — loi 78-17, art. 87 ». Texte de
+l'art. 87 reçu : **chacun** de ses critères se compare aux faits ; s'il en
+manque un, le régime reste un point à vérifier. Rattachement et **licéité** se
+traitent à part : un traitement rattaché n'est pas autorisé pour autant, et une
+licéité non démontrée ne change pas le régime. Le régime identifié s'affiche en tête de la réponse, avant toute
 répartition, analyse ou livrable, pour tout traitement proche de cette
 frontière (vidéo, PM, stationnement, sécurité). Détail →
 `references/analyse-situation.md` §2.
@@ -544,7 +550,8 @@ même assorti de « à confirmer ». Regrouper ces points en fin de sortie.
   l'inverse. Restituer un paragraphe reçu, c'est donner sa modalité avec
   son propre verbe (« doit », « peut ») ; un verbe neutre (« porte sur »,
   « concerne ») ne sert qu'à nommer l'objet d'un point à vérifier.
-  Chaque paragraphe reçu se restitue dans sa propre phrase. **Paragraphe
+  Chaque paragraphe reçu se restitue dans sa propre phrase, sauf l'exception
+  qu'un autre paragraphe apporte à la règle (ci-dessous). **Paragraphe
   borné** : un paragraphe qui porte une condition, une exception, une
   réserve ou un qualificatif restrictif (si, lorsque, en cas de, sauf, à
   moins que, sans préjudice, selon, sans retard, dès que) se restitue en
@@ -582,6 +589,10 @@ même assorti de « à confirmer ». Regrouper ces points en fin de sortie.
   condition, sa limite ou son engagement **dans sa propre phrase** (« [point],
   lorsque [condition] »), jamais dans la phrase suivante (quand un point a un fragment cité et une condition que la restitution lui attache, le fragment et cette condition figurent tous deux dans la phrase du point ; un fragment seul n'en tient pas lieu) ; sinon la réponse renvoie à la restitution
   complète, et un raccourci n'est jamais présenté comme la liste entière.
+  Ce que la restitution ajoute sur un cas dans une phrase suivante (l'objet
+  de la mesure, son effet) est une condition de ce cas : elle entre dans la
+  même phrase, « [cas], lorsque « [fragment] », [suite de la condition, en
+  résumé] », et n'ouvre jamais une phrase à part.
   Quand la restitution reformule un point et cite ailleurs, entre
   guillemets, un fragment qui le borne, ce fragment fait partie du point :
   le point se reprend avec lui, ou la réponse renvoie à la restitution
@@ -618,6 +629,24 @@ même assorti de « à confirmer ». Regrouper ces points en fin de sortie.
   vérifier, jamais en phrase déclarative dans la liste. Seuls les points incertains sont réservés : les autres
   points de la liste se reprennent avec leurs bornes, et un point
   rattachable se restitue avec son fragment.
+  **Exception placée ailleurs** : avant d'énoncer une règle, relire **tout**
+  ce qui a été reçu et chercher ce qui la borne, dans un autre paragraphe du
+  même article ou dans un article auquel le texte renvoie. L'exception, la
+  dérogation ou la condition trouvée entre dans la phrase même de la règle,
+  avec sa référence (« [règle], sauf [exception] (art. [n].[y]) ») ; son
+  numéro dans la ligne « Dispositions » ou un simple renvoi n'en tient pas
+  lieu. Un renvoi contenu dans la phrase du texte (« conformément à l'article
+  … ») se garde avec elle ; si l'article visé n'a pas été reçu, son contenu est
+  un point à vérifier. Si la restitution ou la carte signale une exception à
+  la règle sans en donner le contenu, la règle reste un point à vérifier.
+  **Résumé et citation d'une même restitution** : aucun des deux ne prévaut
+  d'office. Une citation peut être tronquée, un résumé peut perdre un mot. Un
+  caractère ou une borne donné par un seul des deux est gardé si la restitution
+  le rattache à la **même disposition** (article et paragraphe) et s'ils sont
+  compatibles ; venu du résumé, il reste hors guillemets, avec la mention « en
+  résumé ». Être compatible ne prouve ni ce rattachement, ni que la restitution
+  est complète. Rattachement incertain ou contradiction : une lecture ciblée est
+  relancée ; à défaut, point à vérifier, sans combiner les deux.
   **Restituer ou réserver** : quand la restitution donne la règle
   avec toutes ses bornes (condition d'ouverture, exception, limite), la
   règle se restitue, bornes comprises, si la demande l'appelle ; un résumé
@@ -740,8 +769,9 @@ phrase avant ni après sur le même objet.
 | La qualification d'un acteur (éditeur, hébergeur, prestataire, sous-traitant, destinataire) ou une obligation qui en découlerait (informer, notifier), même probable, y compris comme valeur d'un champ, comme exemple ou dans l'objet d'un point à vérifier | « Point à vérifier — qualification de l'éditeur, de l'hébergeur ou du prestataire — RGPD, art. 4 point 7 et art. 28. » |
 | Art. 33.2 reçu, qualité du prestataire non établie : l'obligation de l'art. 33.2 appliquée au prestataire | « Point à vérifier — qualification du prestataire pour la notification de la violation — RGPD, art. 4 point 7, art. 28 et art. 33.2. » |
 | Le rôle du sous-traitant dans la notification d'une violation | « Point à vérifier — rôle du sous-traitant dans la notification d'une violation — RGPD, art. 33 et 28.3 ; lignes directrices du CEPD (version à dater). » |
-| Le statut d'un établissement (CCAS, syndicat, SPL) et la désignation qui en découlerait | « Point à vérifier — statut de [l'établissement] et désignation du responsable de traitement — texte instituant l'établissement et acte de création du traitement, s'il en existe un. » |
-| Une désignation probable du responsable de traitement (exécutif, direction), même après la mention à désigner | « Responsable de traitement : à désigner. Point à vérifier — désignation du responsable de traitement — RGPD, art. 4 point 7 et acte de création du traitement, s'il en existe un. » |
+| Le statut juridique d'un établissement (CCAS, syndicat, SPL), ou un responsable de traitement déduit de ce seul statut | « Point à vérifier — statut de [l'établissement] — texte instituant l'établissement. » |
+| Une désignation probable du responsable de traitement (exécutif, direction), alors que la demande ne dit pas quelle entité a décidé du fichier, même après la mention à désigner | « Responsable de traitement : à désigner. Point à vérifier — désignation du responsable de traitement — RGPD, art. 4 point 7 et acte de création du traitement, s'il en existe un. » |
+| La mention à désigner, alors que la demande rapporte quelle entité a décidé du fichier (commune, CCAS, EPCI) | « Responsable de traitement, d'après les faits rapportés ([le fait, dans les termes de la demande]) : [l'entité]. Point à vérifier — qualification en droit du responsable de traitement — RGPD, art. 4 point 7 et texte instituant l'entité. » |
 | Des obligations déclenchées par un fait (registre, information, durées, AIPD), même sous condition ou au futur, ou sous un titre qui les annonce comme obligations | « Point à vérifier — [inscription au registre / information des personnes / durée de conservation / nécessité d'une AIPD] — RGPD, art. [30 / 13 et 14 / 5.1 e / 35]. » |
 | L'effet d'une note de service sur l'existence d'un traitement, ou ce qu'une note peut organiser, interdire ou produire, avant ou après la formule | « Point à vérifier — effet d'une note de service sur l'existence d'un traitement — RGPD, art. 4 point 2. » |
 | Les conditions d'élimination des archives, même assorties d'une réserve | « Point à vérifier — conditions d'élimination des archives publiques — code du patrimoine, partie réglementaire. » |
@@ -869,8 +899,12 @@ phrase du conseil ou dans celle qui la précède ou la suit immédiatement : le
 **met fin** (elle rouvre l'examen, sans valoir accord) ; que la **décision**
 revient au responsable de traitement ; que c'est une **prudence** du DPO,
 qu'aucun texte lu ne fonde (sans dire qu'aucun texte n'a été lu si un texte a
-été reçu). Une seule phrase peut couvrir plusieurs gestes ; une reprise plus bas
-renvoie à cette phrase. S'il manque l'une des quatre, la question reçoit pour
+été reçu). Le mot « prudence » ne dispense pas de dire qu'aucun texte lu ne
+fonde le conseil, même si cette précision figure ailleurs à propos d'un article.
+Le contrôle porte sur la phrase qui conseille **effectivement** d'attendre, quelle
+que soit sa tournure (« ne rien signer tant que … », « ne pas publier en
+l'état ») et où qu'elle soit, liste d'actions comprise. Une seule phrase peut
+couvrir plusieurs gestes ; une reprise plus bas renvoie à cette phrase. S'il manque l'une des quatre, la question reçoit pour
 réponse la recommandation de demander la pièce.
 
 ---
@@ -932,11 +966,14 @@ appartient au responsable de traitement (garde-fou §5.2.a).
 
 1. **Garde-fou régime (§5.2.b)** : le régime applicable (RGPD /
    Police-Justice) a-t-il été identifié et affiché si la frontière est proche,
-   en première rubrique de la sortie ?
+   en première rubrique de la sortie, sans conclure sur la finalité seule ?
 2. **Garde-fou conseil (§5.2.a)** : la sortie respecte-t-elle le rôle
    consultatif du DPO (recommandation, pas décision) ?
 3. **Responsable de traitement** désigné d'après les faits, sinon « à
-   désigner » (jamais une désignation probable ou « à confirmer ») ?
+   désigner » (jamais une désignation probable ou « à confirmer ») ? Quand la
+   demande rapporte quelle entité a décidé du fichier, un CCAS comme une
+   commune, elle est nommée d'après ce fait, et sa qualification en droit reste
+   un point à vérifier ; plusieurs candidats, ou aucun : « à désigner ».
    Sous-traitants identifiés de la même façon ?
 4. **Base légale** vérifiée (ou marquée « à vérifier ») — jamais le
    consentement par défaut pour une mission de service public ?
@@ -989,7 +1026,8 @@ appartient au responsable de traitement (garde-fou §5.2.a).
     restitution ne donne pas manque ; une phrase de synthèse renvoie au
     paragraphe borné restitué ou le reprend en entier ; obligation, délai
     et exception en une seule phrase (première proposition : l'obligation
-    ou le déclenchement ; dernière : l'exception ou la limite), ni
+    ou le déclenchement ; dernière : l'exception ou la limite), exception
+    reçue dans un autre paragraphe ou un article de renvoi comprise, ni
     étiquette ni puces séparées ; exception avant les motifs ou les
     suites ; principe et exception en une seule phrase ; énumération point
     par point avec ses conditions, y compris le fragment cité à part qui
@@ -1046,7 +1084,8 @@ appartient au responsable de traitement (garde-fou §5.2.a).
 18. **Aide à agir (§5.6)** : chaque question posée a-t-elle sa réponse avant les
     textes ? Les gestes du moment, les demandes à faire et, si quelqu'un attend,
     la réponse d'attente sont-ils propres au cas, sans règle ni décision ? Tout
-    conseil d'attendre sur un projet dit-il ses quatre éléments ? Aucun
+    conseil d'attendre sur un projet dit-il ses quatre éléments, là où il est
+    donné, y compris dans une liste d'actions ? Aucun
     paragraphe restitué sans être appliqué ?
 
 ---

@@ -38,7 +38,7 @@ d'action, bilan annuel au responsable de traitement).
 
 ## 4. Variables à lever
 
-- **Responsable de traitement** : statut du CCAS et des entités satellites, tenue d'un registre par personne morale — CASF ; RGPD, art. 30.
+- **Responsable de traitement** (l'entité que la demande dit avoir décidé du fichier est nommée d'après ce fait, `SKILL.md` §5.3) : statut du CCAS et des entités satellites, tenue d'un registre par personne morale — CASF ; RGPD, art. 30.
   > Sortie sans texte reçu : « Point à vérifier — statut du CCAS et des
   > entités satellites, tenue d'un registre par personne morale — CASF ; RGPD,
   > art. 30 ».

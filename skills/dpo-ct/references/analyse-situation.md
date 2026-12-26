@@ -44,8 +44,11 @@ Dérouler dans cet ordre, sans sauter d'étape :
    La finalité est un **fait à établir**, pas un critère à énoncer : sans texte
    reçu, aucune phrase ni étape ne dit ce qui détermine le régime. L'étape
    s'écrit : « Établir la finalité du système : `[À ÉTABLIR]`. Le régime reste
-   un point à vérifier. »
+   un point à vérifier. » Texte de l'art. 87 reçu : comparer **chacun** de ses
+   critères aux faits ; la finalité seule ne suffit pas à conclure. La licéité du
+   traitement s'examine ensuite, à part : elle ne décide pas du régime.
 4. **Qui est responsable de traitement ?** Statut du responsable de traitement, responsabilité conjointe et qualification du sous-traitant — CASF ; RGPD, art. 26 et art. 28.
+   La demande rapporte quelle entité a décidé du fichier : la nommer d'après ce fait (`SKILL.md` §5.3, contre-exemples) ; le statut reste un point à vérifier.
    Captation par un agent (enregistrement, objet connecté) : distinguer l'exception domestique et qui décide des finalités et moyens, opération par opération → `secteur-collectivites.md` §5.7.
    > Sortie sans texte reçu : « Point à vérifier — statut du CCAS, rôle de
    > l'État, responsabilité conjointe, qualification du sous-traitant,

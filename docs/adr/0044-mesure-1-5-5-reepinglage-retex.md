@@ -4,7 +4,8 @@ Date : 2026-12-07. Décisions de Jo du 2026-12-07 : « 1.5.5 (Recommandé) », �
 (Recommandé) » et « Oui, CLI 1.5.0 (Recommandé) ». Compléments du 2026-12-21 : dpm-fpt 1.1.0
 (« Joindre à la 1.5.5 »), correctif de provenance et dcp-fpt 0.2.3. Complément du 2026-12-22 :
 maintien de dpo-ct 0.2.4 avec réserve. Complément du 2026-12-24 : dpo-ct 0.2.9 par exception,
-à la place de la 0.2.4. Préparation H1 ; aucun modèle, aucune campagne, aucun
+à la place de la 0.2.4. Complément du 2026-12-26 : dpo-ct 0.2.11 par exception, à la place
+de la 0.2.9. Préparation H1 ; aucun modèle, aucune campagne, aucun
 smoke ni aucune preuve dans ce lot.
 
 ## Contexte
@@ -20,7 +21,7 @@ correction sur les dépôts sauvages) est ajouté le 2026-12-21, puis dcp-fpt 0.
 | Skill | Avant | Après | Commit amont |
 |---|---|---|---|
 | drh-fpt | 0.8.0 | 0.9.0 | `12661f0` |
-| dpo-ct | 0.2.3 | 0.2.9 | `261d6ac` |
+| dpo-ct | 0.2.3 | 0.2.11 | `aee628c` |
 | dsi-fpt | 0.2.2 | 0.3.0 | `739dc13` |
 | dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
 | recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
@@ -72,6 +73,14 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
   ([ADR 0047](0047-mesure-1-5-5-cli-0179-gpt-6-2-sol.md)), jamais mesuré, est levé. Contrat v4, CLI,
   modèle, règle de budget et version sont inchangés. Aucune campagne n'est autorisée par cette
   décision.
+
+## Complément de Jo (2026-12-26)
+
+- m. « Prendre la 0.2.11, par exception » : dpo-ct passe de 0.2.9 à 0.2.11. Cette décision remplace la
+  décision l pour dpo-ct et a été prise au vu de l'échec du second essai amont. Le H1 `597e282`, jamais
+  mesuré, est levé ; le nouveau H1 est le commit de fusion de ce lot dans la branche candidate. Contrat
+  v4, CLI, modèle, règle de budget et version sont inchangés. Ni campagne, ni smoke, ni publication, ni
+  installation ne sont autorisés par cette décision.
 
 ## Décision
 
@@ -131,7 +140,17 @@ runtime (`test_preuve_courante_correspond_au_runtime`) et la barrière de releas
 - **Comportements de dpm-fpt 1.1.0 non couverts.** Le protoxyde d'azote et les dépôts
   sauvages ne figurent pas dans le contrat v4. Ils n'ont été mesurés qu'en amont, sur un
   partiel non comparable aux campagnes complètes.
-- **Réserve sur dpo-ct 0.2.9** (décision l). La version n'est pas qualifiée dans son dépôt : le
+- **Réserve sur dpo-ct 0.2.11** (décision m). La version n'est pas qualifiée dans son dépôt. Son lot
+  d'entrée, joué au skill seul, échoue : 7 essais sur 29 à faute grave, dont 6 relevés par les deux
+  correcteurs ; les lots suivants n'ont pas été joués (`tests/comportement/resultats-aee628c-lot1.md`
+  de DPO-CT). Les trois corrections s'appliquent sur les cas qui les ont inspirées ; aucun progrès
+  d'ensemble n'est démontré, et le total ne se compare pas à celui de la 0.2.9, noté sur d'autres cas.
+  La 0.2.11 n'a **jamais été essayée dans le plugin** : les 0 et 28 essais sur 30 ci-dessous valent pour
+  la 0.2.9 et la 1.5.4. Correcteurs issus de modèles d'IA. La contre-relecture de Codex est défavorable
+  à l'installation et à une exception ; Jo a retenu l'exception après en avoir été informé. Une
+  relecture par un DPO humain est exigée avant installation. La ligne `statut:` de l'entrée, laissée
+  telle que mesurée, dit encore « non mesurée » et ne cite que l'exception du 24 décembre.
+- **Réserve antérieure, sur dpo-ct 0.2.9** (décision l, remplacée par la précédente). La version n'est pas qualifiée dans son dépôt : le
   seuil de ses 45 essais exigés est manqué (une faute grave, un cas fautif deux fois) et l'auteur
   l'a retenue par exception, étendue ensuite à quatre essais à faute grave sur trente au skill
   seul. Placée dans une copie du plugin 1.5.4, sans le connecteur Légifrance, elle donne 0 essai à
@@ -203,8 +222,8 @@ installé.
   `smoke-l154-a` avait échoué sur un HTTP 429).
 - **Harnais externe** : l'entrée DCP compte désormais 357 lignes (355 en 0.2.2) ; le
   réarmer avant le smoke.
-- **Relecture de dpo-ct par un DPO humain** : à organiser avant tout usage opérationnel de
-  la 0.2.9 (réserve ci-dessus).
+- **Relecture de dpo-ct par un DPO humain** : à organiser avant toute installation de
+  la 0.2.11 (réserve ci-dessus).
 - **Six cas de la PR 52** : décider s'ils font l'objet d'un nouveau contrat de cycle, dans
   une ADR dédiée, pour un cycle ultérieur.
 - **Poussée, fusion et publication** restent des décisions de Jo.

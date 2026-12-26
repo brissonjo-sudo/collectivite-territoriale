@@ -72,7 +72,7 @@ Demandeur : [SERVICE / PERSONNE] — Échéance : [DATE OU « SANS OBJET »]
 Le DPO informe, conseille et contrôle (art. 39 RGPD — à lire en session ; sans
 texte reçu, ne pas citer l'article). Le présent avis est consultatif : il ne vaut ni autorisation ni
 refus. La décision appartient au responsable de traitement : [RESPONSABLE DE
-TRAITEMENT — maire / président / autre].
+TRAITEMENT — À DÉSIGNER].
 
 2. DESCRIPTION DU TRAITEMENT ANALYSÉ
 [DESCRIPTION : finalité, personnes, données, acteurs, outils]
