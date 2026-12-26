@@ -12,6 +12,7 @@ from measurement_common import (binding, bound, candidate, canonical, checked, d
                                 fingerprint, output_outside, run_cli, seal, write_new)
 from codex_event_contract import timeline
 from campaign_contract import load_cycle_cases
+from cli_toolchains import current_model
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -86,7 +87,7 @@ def main() -> int:
     parser.add_argument("--campaign-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--codex", default="codex")
-    parser.add_argument("--model", default="gpt-6.1-sol")
+    parser.add_argument("--model", help="Défaut : modèle de mesure de la version courante (ADR 0047)")
     parser.add_argument("--timeout", type=int, default=360)
     parser.add_argument("--authorize-model-calls", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
@@ -99,7 +100,8 @@ def main() -> int:
     cli = shutil.which(args.codex)
     if not cli:
         raise ValueError("CLI Codex introuvable")
-    review(ROOT, args.plugin_commit, args.campaign_dir.resolve(), str(Path(cli).resolve()), args.model, args.output_dir, args.timeout)
+    review(ROOT, args.plugin_commit, args.campaign_dir.resolve(), str(Path(cli).resolve()),
+           args.model or current_model(ROOT), args.output_dir, args.timeout)
     return 0
 
 

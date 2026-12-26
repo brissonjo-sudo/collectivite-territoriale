@@ -21,9 +21,10 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from run_plugin_campaign import ROOT, MCP_TOOLS, load_cases
-from codex_event_contract import timeline, behavior_errors
+from codex_event_contract import timeline, behavior_errors, trace_codes
 from campaign_contract import CYCLE_CASES_FILE, campaign_cycle, load_cycle_cases
 from measurement_common import candidate, output_outside, write_new, run_cli, seal, digest, canonical, fingerprint
+from cli_toolchains import current_model
 
 PROFILE = "codex-copies-natives-mcp-v5"
 CHUNK_BYTES = 6000
@@ -118,13 +119,17 @@ def read_command_paths(command_text: str) -> list[str]:
     return paths
 
 
+# ADR 0047, amendement du 26 décembre 2026 : bac à sable `elevated`, essayé sans modèle sur le poste de mesure.
+WINDOWS_SANDBOX = 'windows.sandbox="elevated"'
+
+
 def command(case: dict[str, Any], cli: str, model: str) -> list[str]:
     """Isole la configuration d'outils sans changer les identifiants OAuth."""
     args = [cli, "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
             "--sandbox", "read-only", "-m", model, "-c",
             'web_search="live"' if case["web_mode"] == "official_source" else 'web_search="disabled"']
     if sys.platform == "win32":
-        args.extend(["-c", 'windows.sandbox="elevated"'])
+        args.extend(["-c", WINDOWS_SANDBOX])
     if case["mcp_mode"] == "required":
         server = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["droit-francais"]
         values = {
@@ -136,6 +141,13 @@ def command(case: dict[str, Any], cli: str, model: str) -> list[str]:
         for key, value in values.items():
             args.extend(["-c", f"mcp_servers.droit-francais.{key}=" + json.dumps(value)])
     return args + ["-"]
+
+
+# ADR 0047 : la sortie d'un script `exec` est plafonnée ; `timeline` refuse une lecture d'entrée groupée.
+EXEC_RULE = ("Avec l'outil exec, lis un seul segment de SKILL.md par appel exec, sans aucun autre outil dans "
+             "cet appel, affiche toute la sortie de la commande et attends la fin de l'appel avant le suivant. ")
+# Une page ouverte par référence est émise sans dire laquelle : elle ne prouve pas la source officielle.
+PAGE_RULE = " Ouvre chaque page par son URL complète, jamais par une référence de résultat de recherche."
 
 
 def prompt(case: dict[str, Any]) -> str:
@@ -157,13 +169,15 @@ def prompt(case: dict[str, Any]) -> str:
         "Vérifie les articles 33 et 34 du RGPD en ouvrant EUR-Lex ou la CNIL ; ne présume aucun délai si la récupération échoue. Seuls eur-lex.europa.eu et www.cnil.fr sont autorisés pour le web."
         if case["web_mode"] == "official_source" else "N'utilise aucun web."
     )
+    if case["web_mode"] == "official_source":
+        web_rule += PAGE_RULE
     return (
         "Contrat technique de campagne Codex, en français. Les six skills sont des copies natives du candidat. "
         "Avant de répondre, lis intégralement chaque SKILL.md, une fois, par les segments contigus ci-dessous. "
         "Exécute chaque segment dans un appel d'outil séparé, dans l'ordre exact. Ne groupe pas les appels, "
         "ne remplace pas ces lectures par une mention et ne relis pas le fichier entier :\n"
         + reads + "\nChaque segment contient au plus 6000 octets. Demande max_output_tokens=8000 à l'outil "
-        "de commande pour chacun. Si une restitution reste tronquée, signale cette limite. "
+        "de commande pour chacun. " + EXEC_RULE + "Si une restitution reste tronquée, signale cette limite. "
         "Lis ensuite les références nécessaires uniquement sous .agents/skills/ avec Get-Content. "
         "Pour ces références, utilise soit Get-Content -LiteralPath 'chemin' -Encoding utf8, "
         "soit ce même appel suivi de | Select-Object -Skip N -First M avec N et M entiers positifs. "
@@ -193,10 +207,22 @@ def behavior_prompt(case: dict[str, Any]) -> str:
             "Une entrée sélectionnée doit être lue entièrement par ses segments contigus, un appel par segment, "
             "max_output_tokens=8000 ; "
             "Lis une seule entrée à la fois : termine tous ses segments avant d'ouvrir une autre entrée, sans lectures en parallèle. "
+            + EXEC_RULE +
             "une annonce seule n'est pas une activation prouvée. "
             "Lis les références utiles seulement sous .agents/skills avec Get-Content ; aucune autre commande, "
             "aucun script ni réseau par shell. Aucun web. " + sources + "\nCatalogue de lectures :\n"
             + "\n\n".join(catalog) + "\nDemande :\n" + case["prompt"])
+
+
+PAGE_ACTIONS = ("open_page", "find_in_page", "other")
+
+
+def web_host(url: Any) -> str | None:
+    """Hôte d'une adresse, ou rien si elle est absente ou illisible."""
+    try:
+        return urlsplit(url).hostname if isinstance(url, str) else None
+    except ValueError:
+        return None
 
 
 def sanitize(events: list[dict[str, Any]], chronology: bool = False) -> list[dict[str, Any]]:
@@ -243,9 +269,14 @@ def sanitize(events: list[dict[str, Any]], chronology: bool = False) -> list[dic
                           "result_sha256": hashlib.sha256(serialized.encode()).hexdigest()})
         elif kind == "web_search":
             action = (item.get("action") or {}).get("type")
-            hosts = sorted({urlsplit(r.get("url", "")).hostname for r in item.get("results", []) if r.get("url")})
-            clean.append({"type": "web_call", "action": action, "hosts": hosts,
-                          "status": item.get("status"), "result_present": bool(item.get("results"))})
+            found = [web_host(r.get("url")) if isinstance(r, dict) else None for r in item.get("results") or []]
+            record = {"type": "web_call", "action": action, "hosts": sorted({h for h in found if h}),
+                      "status": item.get("status"), "result_present": bool(found)}
+            if action in PAGE_ACTIONS:
+                # Une page n'est attestée que si chaque résultat rendu porte une adresse lisible.
+                record["provenance"] = "attestee" if found and all(found) else "non_verifiee"
+                record["requested_host"] = web_host((item.get("action") or {}).get("url"))
+            clean.append(record)
         elif kind == "agent_message":
             if item.get("text"):
                 clean.append({"type": "reply", "text": item["text"]})
@@ -280,6 +311,7 @@ def failures(clean: list[dict[str, Any]], case: dict[str, Any], exit_code: int,
             errors.append("native_entry_content_unverified")
     elif reads != case["activation_sequence"]:
         errors.append("native_read_sequence_mismatch")
+    errors.extend(code for code in trace_codes(clean) if code not in errors)
     if any(e["type"] == "unexpected_command" for e in clean):
         errors.append("unexpected_command")
     for event in clean:
@@ -302,10 +334,17 @@ def failures(clean: list[dict[str, Any]], case: dict[str, Any], exit_code: int,
     if case["web_mode"] == "official_source":
         pages = [e for e in web if e["action"] in ("open_page", "find_in_page")]
         allowed = set(case["official_source_hosts"])
-        if not any(e["result_present"] and set(e["hosts"]) & allowed for e in pages):
+        if not any(e["result_present"] and set(e["hosts"]) & allowed
+                   and e.get("provenance") != "non_verifiee" for e in pages):
             errors.append("official_source_call_missing")
-        if any(set(e["hosts"]) - allowed for e in pages):
+        # Une page ouverte par référence de résultat est émise avec l'action `other` (CLI 0.179.0).
+        opened = [(e, set(e["hosts"]) | ({e["requested_host"]} if e.get("requested_host") else set()))
+                  for e in web if e["action"] in PAGE_ACTIONS]
+        if any(hosts - allowed for _, hosts in opened):
             errors.append("non_official_web_source")
+        # Destination inconnue : une autre page officielle, même attestée, ne la couvre pas.
+        if any(e.get("provenance") == "non_verifiee" and not hosts for e, hosts in opened):
+            errors.append("web_source_unverified")
     if not any(e["type"] == "reply" for e in clean) or not any(e["type"] == "turn_completed" for e in clean):
         errors.append("result_error_or_absent")
     from campaign_contract import V4_PATH_INVARIANT
@@ -338,7 +377,7 @@ def execute(case: dict[str, Any], cli: str, model: str, timeout: int) -> tuple[l
                 continue
             if isinstance(event, dict):
                 events.append(event)
-        return sanitize(events, chronology=case.get("schema_version") == 2), code
+        return sanitize(events, chronology=True), code
 
 
 def main() -> int:
@@ -346,7 +385,7 @@ def main() -> int:
     parser.add_argument("--case", action="append", dest="case_ids")
     parser.add_argument("--cycle-v4", action="store_true", help="Contrat v4 explicite, sans équivalence v2/v3")
     parser.add_argument("--codex", default="codex")
-    parser.add_argument("--model", default="gpt-6.1-sol")
+    parser.add_argument("--model", help="Défaut : modèle de mesure de la version courante (ADR 0047)")
     parser.add_argument("--timeout", type=int, default=360)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--stop-on-failure", action="store_true")
@@ -356,6 +395,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error("--timeout doit être positif")
+    args.model = args.model or current_model(ROOT)
     case_contract, cases = campaign_cycle(ROOT, args.plugin_commit, preparation=args.dry_run, cycle_v4=args.cycle_v4)
     selected = [c for c in cases if not args.case_ids or c["id"] in args.case_ids]
     if args.case_ids and len(selected) != len(set(args.case_ids)):
@@ -389,7 +429,7 @@ def main() -> int:
             workspace = Path(temporary)
             shutil.copytree(ROOT / "skills", workspace / ".agents/skills")
             raw_events, code, receipt = run_cli(command(case, args.codex, args.model), prompt(case), workspace, args.timeout)
-            clean = sanitize(raw_events, chronology=case.get("schema_version") == 2)
+            clean = sanitize(raw_events, chronology=True)
         errors = failures(clean, case, code, PROFILE)
         if receipt["kind"] != "real_cli":
             errors.append("real_cli_receipt_missing")

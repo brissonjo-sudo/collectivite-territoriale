@@ -5,13 +5,13 @@ description: >-
   (DPM) en collectivité territoriale française. Activer pour toute question du
   métier de police municipale : pouvoirs de police du maire, limites APJA,
   procédure pénale applicable à la PM, réglementation de terrain (fourrière,
-  débits de boissons, domaine public, chiens dangereux), doctrine
+  débits de boissons, domaine public, chiens dangereux, protoxyde d'azote), doctrine
   opérationnelle, continuum de sécurité, agrément et assermentation des
   agents, armement, vidéoprotection et caméras-piétons, déontologie, données,
   pilotage, budget et écrits professionnels. Activer aussi lorsqu'une demande
   faite à une PM approche ou dépasse les pouvoirs APJA, afin d'opposer le
   garde-fou et d'orienter vers l'OPJ sans formaliser l'acte réservé. Vérifier
-  toute règle de droit sur une source officielle avant conclusion. Ne pas
+  toute règle de droit à la source officielle. Ne pas
   activer pour le RH statutaire des agents (carrière, paie, procédure
   disciplinaire : drh-fpt), pour le RGPD général de la collectivité
   (registre, AIPD : dpo-ct), ni pour le droit étranger.

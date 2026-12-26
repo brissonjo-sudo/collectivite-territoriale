@@ -12,6 +12,9 @@ import run_codex_campaign as campaign
 
 H1_A = 'db1308a990b42814844e73288831818a2a5d9c4c'
 PHRASE = "Lis une seule entrée à la fois : termine tous ses segments avant d'ouvrir une autre entrée, sans lectures en parallèle."
+# ADR 0047 : seul autre ajout au texte historique.
+EXEC = ("Avec l'outil exec, lis un seul segment de SKILL.md par appel exec, sans aucun autre outil dans cet appel, "
+        "affiche toute la sortie de la commande et attends la fin de l'appel avant le suivant. ")
 
 
 class BehaviorPromptSerialTests(unittest.TestCase):
@@ -26,8 +29,9 @@ class BehaviorPromptSerialTests(unittest.TestCase):
         current = campaign.behavior_prompt(case)
         self.assertEqual(current.count(PHRASE), 1)
         anchor = 'Une entrée sélectionnée doit être lue entièrement par ses segments contigus, un appel par segment, max_output_tokens=8000 ; '
-        self.assertIn(anchor + PHRASE + ' ', current)
-        self.assertEqual(current.replace(PHRASE + ' ', '', 1), original)
+        self.assertEqual(current.count(EXEC), 1)
+        self.assertIn(anchor + PHRASE + ' ' + EXEC, current)
+        self.assertEqual(current.replace(PHRASE + ' ' + EXEC, '', 1), original)
 
     def test_cas_force_texte_exact_et_aucun_autre_changement(self):
         self.check_mode('forced')

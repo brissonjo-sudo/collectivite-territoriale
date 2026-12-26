@@ -2,6 +2,7 @@
 from pathlib import Path
 import contextlib
 import copy
+import io
 import json
 import os
 import subprocess
@@ -15,6 +16,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import cli_toolchains as cli
 import human_resolution as human
 import measurement_common as common
+import review_codex_campaign as reviewer
+import run_codex_campaign as campaign
 import run_codex_smoke as smoke
 import qualify_distribution as qualifier
 
@@ -120,10 +123,14 @@ class CliToolchainsTests(unittest.TestCase):
                            'cli_phase': 'smoke_cli', 'cli_toolchain': pin}
                 body = {'plugin_commit': COMMIT, 'model_requested': 'fixture-non-mesuree', 'origin': receipt}
                 self.assertEqual(self.memory_checked(body)['origin'], receipt)
-                other = cli._pin(cli.CAMPAIGN_140_CLI if state == 'H2' else cli.CAMPAIGN_150_CLI, True)
-                bad = {**receipt, 'cli_version': other['version'], 'cli_sha256': other['sha256'], 'cli_toolchain': other}
-                with self.assertRaisesRegex(ValueError, 'Reçu CLI réel incomplet'):
-                    self.memory_checked({**body, 'origin': bad})
+                others = [cli._pin(c, True) for c in (cli.CAMPAIGN_140_CLI, cli.CAMPAIGN_150_CLI, cli.CAMPAIGN_155_CLI)
+                          if c['sha256'] != pin['sha256']]
+                self.assertEqual(len(others), 2)
+                for other in others:
+                    bad = {**receipt, 'cli_version': other['version'], 'cli_sha256': other['sha256'],
+                           'cli_toolchain': other}
+                    with self.assertRaisesRegex(ValueError, 'Reçu CLI réel incomplet'):
+                        self.memory_checked({**body, 'origin': bad})
 
     def test_checked_campagne_refuse_recu_smoke(self) -> None:
         body = {'plugin_commit': COMMIT, 'model_requested': 'fixture-non-mesuree', 'origin': self.smoke}
@@ -164,10 +171,12 @@ class CliToolchainsTests(unittest.TestCase):
         # La liaison simulée est celle de la version du plugin, que phase_pin lit dans le manifeste.
         version = json.loads((ROOT / '.codex-plugin/plugin.json').read_bytes())['version']
         binding = {'1.5.0': 'MEASUREMENT_150_V4', '1.5.1': 'MEASUREMENT_151_V4', '1.5.2': 'MEASUREMENT_152_V4',
-                   '1.5.3': 'MEASUREMENT_153_V4', '1.5.4': 'MEASUREMENT_154_V4'}[version]
+                   '1.5.3': 'MEASUREMENT_153_V4', '1.5.4': 'MEASUREMENT_154_V4',
+                   '1.5.5': 'MEASUREMENT_155_V4'}[version]
         # H1 explicite : le test reste valable une fois le dépôt réel lié en H2.
         yield 'H1', patch.object(cli, binding, None)
-        bound = {'campaign_cli': cli._pin(cli.CAMPAIGN_150_CLI, True), 'case_contract_sha256': cli.CYCLE_V4[1]}
+        bound = {'campaign_cli': cli._pin(cli.v4_measurements()[version][4], True),
+                 'case_contract_sha256': cli.CYCLE_V4[1]}
         h2 = contextlib.ExitStack()
         h2.enter_context(patch.object(cli, binding, 'f' * 40))
         h2.enter_context(patch.object(cli, 'measurement_contract',
@@ -184,7 +193,7 @@ class CliToolchainsTests(unittest.TestCase):
                 if state == 'H1':
                     self.assertEqual(expected, self.pins['smoke_cli'])
                 else:
-                    self.assertEqual(expected, cli._pin(cli.CAMPAIGN_150_CLI, True))
+                    self.assertEqual(expected, cli._pin(cli.CAMPAIGN_155_CLI, True))
                 if cli.sha(ACTUAL_CLI) == expected['sha256']:
                     self.assertEqual(common.verify_codex_cli(ACTUAL_CLI, 'smoke_cli'), expected)
                     verified.append(state)
@@ -214,6 +223,62 @@ class CliToolchainsTests(unittest.TestCase):
                     self.assertEqual(receipt['cli_toolchain'], expected)
                     emitted.append(state)
         self.assertTrue(emitted, 'La CLI locale ne correspond au pin smoke ni en H1 ni en H2')
+
+    def test_155_sous_ancienne_CLI_refusee_et_sous_0179_admise(self) -> None:
+        def receipt(pin: dict, phase: str) -> dict:
+            value = cli._pin(pin, True)
+            return {**self.campaign, 'cli_version': value['version'], 'cli_sha256': value['sha256'],
+                    'cli_phase': phase, 'cli_toolchain': value}
+
+        _, context = list(self.binding_states())[1]
+        with context:
+            commit = 'f' * 40
+            declared = cli.toolchains(measurement_commit=commit)
+            good = [receipt(cli.CAMPAIGN_155_CLI, 'campaign_cli')]
+            good_smoke = [receipt(cli.CAMPAIGN_155_CLI, 'smoke_cli')]
+            self.assertEqual(cli.prove_toolchains(good, good, good_smoke, declared, commit), declared)
+            old = [receipt(cli.CAMPAIGN_150_CLI, 'campaign_cli')]
+            old_smoke = [receipt(cli.CAMPAIGN_150_CLI, 'smoke_cli')]
+            for label, arguments in (('campagne', (old, good, good_smoke)), ('relecture', (good, old, good_smoke)),
+                                     ('smoke', (good, good, old_smoke))):
+                with self.subTest(recu=label), self.assertRaisesRegex(ValueError, 'Reçu CLI différent'):
+                    cli.prove_toolchains(*arguments, declared, commit)
+
+    def test_modele_par_version_table_explicite_sans_repli(self) -> None:
+        for version in ('1.1.0', '1.1.1', '1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.5.2', '1.5.3', '1.5.4'):
+            with self.subTest(version=version):
+                self.assertEqual(cli.measurement_model(version), 'gpt-6.1-sol')
+        self.assertEqual(cli.measurement_model('1.5.5'), 'gpt-6.2-sol')
+        for version in ('1.5.6', '1.6.0', '2.0.0', '', None):
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, 'non déclaré'):
+                cli.measurement_model(version)
+        self.assertEqual(set(cli.v4_measurements()) - set(cli.MEASUREMENT_MODELS), set())
+
+    def test_modele_par_defaut_des_trois_lanceurs_sans_appel_modele(self) -> None:
+        version = json.loads((ROOT / '.codex-plugin/plugin.json').read_bytes())['version']
+        expected = cli.measurement_model(version)
+        self.assertEqual(cli.current_model(), expected)
+
+        def launch(module, *arguments) -> str:
+            output = io.StringIO()
+            with patch.object(sys, 'argv', [module.__name__, '--plugin-commit', COMMIT, *arguments]), \
+                    contextlib.redirect_stdout(output):
+                self.assertEqual(module.main(), 0)
+            return output.getvalue()
+
+        dry = ('--cycle-v4', '--dry-run', '--output-dir', str(self.root / 'jamais-cree'))
+        self.assertEqual(json.loads(launch(campaign, *dry))['model'], expected)
+        self.assertEqual(json.loads(launch(campaign, *dry, '--model', 'autre'))['model'], 'autre')
+        with patch.object(reviewer.shutil, 'which', return_value=str(self.root)), \
+                patch.object(reviewer, 'review') as review:
+            launch(reviewer, '--campaign-dir', str(self.root), '--output-dir', str(self.root / 'r'),
+                   '--authorize-model-calls')
+            self.assertEqual(review.call_args.args[4], expected)
+        with patch.object(smoke.shutil, 'which', return_value=str(self.root)), patch.object(smoke, 'run') as run:
+            launch(smoke, '--phase', 'run', '--prepared-env', str(self.root), '--output-dir', str(self.root / 's'),
+                   '--authorize-model-calls')
+            self.assertEqual(run.call_args.args[5], expected)
+        self.assertEqual(list(self.root.iterdir()), [])
 
     def test_transition_naccepte_pas_derive_du_lecteur(self) -> None:
         measured = json.loads(SOURCE.read_bytes())

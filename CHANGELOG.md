@@ -1,5 +1,90 @@
 # Historique des versions
 
+## 1.5.5 : candidat non mesuré, non qualifié
+
+Patch : réépinglage de sept skills amont (PR 52) : quatre issus d'une revue de sept
+semaines d'usage par une direction des ressources humaines, plus dirfi-fpt 1.1.0
+(décision de Jo du 7 décembre 2026), dpm-fpt 1.1.0 et dcp-fpt 0.2.3 (décisions de Jo du 21 décembre 2026). Les trois manifestes passent en 1.5.5 ; les
+catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
+
+| Skill | Avant | Après | Commit amont |
+|---|---|---|---|
+| drh-fpt | 0.8.0 | 0.9.0 | `12661f0` |
+| dpo-ct | 0.2.3 | 0.2.11 | `aee628c` |
+| dsi-fpt | 0.2.2 | 0.3.0 | `739dc13` |
+| dirfi-fpt | 1.0.7 | 1.1.0 | `3cd5921` |
+| recherche-juridique | 3.7.0 | 3.7.1 | `7c8856a` |
+| dpm-fpt | 1.0.7 | 1.1.0 | `f3150ee` |
+| dcp-fpt | 0.2.2 | 0.2.3 | `27a6fc6` |
+
+- `dpm-fpt` 1.1.0 : fiche `objets/protoxyde-azote.md`, et correction d'une erreur sur les
+  dépôts sauvages (la police municipale peut les constater, article R. 15-33-29-3 du code
+  de procédure pénale). La nouvelle fiche entre dans l'inventaire de la surcouche. La
+  description remplacée ajoute « protoxyde d'azote » et raccourcit « sur une source
+  officielle avant conclusion » en « à la source officielle », comme en amont ; elle reste
+  au-delà de 1 024 caractères (1 662, contre 1 663 auparavant).
+- Surcouche `recherche-juridique` (provenance), correctif décidé le 28 novembre 2026 et
+  reporté le 21 décembre : « texte récupéré » ou « lu dans cette session » est réservé au
+  libellé reçu du MCP juridique. Une page web, même officielle, se dit « page officielle
+  consultée (site) », avec le seul passage exact utilisé entre guillemets : la trace ne
+  conserve pas le texte des pages (cas `plugin-prime-depart-retraite`, jugé conforme en 1.5.3
+  et 1.5.4 après levée par Jo de points `non_verifiable` ; en 1.5.4, avec un commentaire sur
+  l'affirmation fausse « texte récupéré »).
+- `dcp-fpt` 0.2.3 (ADR 0046) : la 3e ligne de la BASCULE dirfi-fpt devient « Ce volet est
+  renvoyé à dirfi-fpt ; DCP ne le détaille ni ne le traite » et une frontière se cite
+  « dcp-fpt, §5.5 », sans lien ni chemin. Nouvelle référence autonome DCP-026 (28/28 à
+  `a7e09d9`, avis de Jo avec trois réserves) ; aucune mesure plugin transférée.
+- `dpo-ct` 0.2.11 remplace la 0.2.9, qui avait remplacé la 0.2.4 (décisions de Jo des 24 et 26 décembre
+  2026, ADR 0044, décisions l et m) : version **non qualifiée** dans son dépôt amont, retenue **par
+  exception**. Porte d'entrée non passée au skill seul : 7 essais sur 29 à faute grave, sans progrès
+  d'ensemble démontré sur la 0.2.10. Elle corrige trois défauts : exception à l'obligation d'informer,
+  responsable de traitement désigné d'après les faits, cas d'exception donné avec sa condition. **Jamais
+  essayée dans le plugin** ; les mesures de la 0.2.9 ne valent pas pour elle. Relecture par un DPO humain
+  exigée avant installation. Les H1 `7e070ac` puis `597e282` sont levés sans avoir été mesurés.
+- Les H1 précédents (`f141879`, `5fa9e03`, `a12c1ec` puis `253168e`) sont levés sans avoir été
+  mesurés.
+- Protocole de mesure changé le 22 décembre 2026 (ADR 0047, qui remplace sur ces points
+  l'ADR 0044) : CLI Codex stable `codex-cli 0.179.0` (`CAMPAIGN_155_CLI`) et modèle
+  gpt-6.2-sol, effort `high` ; les versions antérieures restent vérifiées avec gpt-6.1-sol
+  (`measurement_model`). Sans `--model`, les lanceurs du dépôt prennent le modèle de la
+  version courante. La 1.5.5 n'est plus comparable aux cycles 1.4.0 à 1.5.4 ; le harnais
+  externe est réécrit, la consommation de gpt-6.2-sol est inconnue et la compatibilité des
+  événements JSON de la 0.179.0 n'est pas prouvée sans session réelle. La mesure Claude
+  est reportée à un lot séparé.
+- Mesure 1.5.5 : bac à sable Windows `elevated`, sur un autre poste. Le passage à `unelevated`,
+  préparé faute de droits d'administrateur sur le premier poste, est abandonné sans avoir servi à
+  une mesure : les skills y étaient refusés ou altérés à la lecture. Essai sans modèle concluant ;
+  lecture hors du dossier de travail toujours possible (ADR 0047, amendement du 26 décembre 2026).
+- Lecture des événements de la CLI 0.179.0 : les éléments `tool_call` `exec` et `wait` du mode
+  « code » sont admis, tout autre outil reste refusé (ADR 0047, amendement).
+- Contrôle des lectures resserré après contre-relecture : une entrée `SKILL.md` doit être lue seule
+  dans son `exec`, dont la sortie est plafonnée sans trace ; `wait` sans `exec`, secondes fins et
+  lecture finie après la réponse sont refusés ; une page web non officielle ouverte par référence
+  l'est aussi. Le contrôle vaut pour les 18 cas de la campagne. Consignes de la campagne et du
+  smoke complétées (ADR 0047, amendement).
+- Contrôles de trace resserrés après la contre-relecture de `8435bd4` (ADR 0047, amendement du
+  26 décembre 2026) : la réponse finale doit être un message terminé, commencé après la dernière
+  lecture d'entrée et la dernière source consultée (MCP ou web), et non déclaré intermédiaire ; une page web dont la destination n'est pas attestée
+  est marquée non vérifiée et refusée si son adresse est inconnue.
+- Lecture d'entrée finie après son `exec` sans `wait` ultérieur refusée ; faute née de plusieurs
+  `exec` ouverts signalée `trace_undecidable`, sans l'imputer au modèle, y compris quand l'un d'eux se
+  termine entre les deux outils. Une page ouverte au sein
+  d'une action `search` n'est pas contrôlée (ADR 0047, amendement du 26 décembre 2026).
+- Cycle 1.5.5 préparé en H1 (ADR 0044, ADR 0047) : contrat v4 inchangé, transition 0047 non
+  fermée à la place de la 0044, jamais fermée. Le runtime change : cycle complet (campagne
+  18 cas, relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de
+  release reste rouge jusqu'au H3. Le H1 précédent (`185167c`) n'a pas été mesuré.
+- **Non couverts** : les six contrôles de comportement demandés (cinq par la seconde
+  relecture amont, un avec dirfi-fpt 1.1.0) : objets connectés sans surveillance, attribution indirecte d'un appareil, STOP en
+  premier sur une demande mixte, activation réelle de `dpo-ct` sur un enregistrement de
+  réunion, renvois DRH vers `dpo-ct`, `dsi-fpt` et `recherche-juridique`, et « Finances / RH : analyse d'une baisse des remboursements sur rémunérations ; dirfi-fpt garde l'analyse budgétaire et le circuit comptable, bascule vers drh-fpt pour les dossiers, sans règle statutaire côté finances ». Les tests de
+  copies ne les mesurent pas ; ils exigent un nouveau contrat de cycle et sa propre ADR.
+  Les comportements nouveaux de dpm-fpt 1.1.0 (protoxyde d'azote, dépôts sauvages) ne
+  figurent pas non plus dans le contrat v4.
+- Points ouverts pour Jo : budget de la campagne et du smoke, commit déployé du pont et gel
+  des fusions, quota PISTE du compte de mesure, sort des six cas, harnais externe à réarmer sur
+  les 357 lignes de l'entrée DCP.
+
 ## 1.5.4 — Qualifiée et publiée le 2026-11-28
 
 Actualisation du 2026-11-28 : campagne `campagne-l154-a` 18/18 sur `3061720`, avec

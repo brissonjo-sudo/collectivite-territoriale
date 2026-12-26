@@ -11,13 +11,13 @@ description: Méthodologie rigoureuse de recherche en droit français (sources
   un écrit ou oral de concours avec références juridiques. Ne pas activer pour
   le droit étranger non européen ni les questions doctrinales sans citation.
 metadata:
-  version: 3.7.0
+  version: 3.7.1
   date_derniere_revue_methodologique: 2026-10-21
   date_derniere_verification_sources: 2026-10-21
   langue: français
 ---
 
-# Skill : recherche-juridique (v3.7.0)
+# Skill : recherche-juridique (v3.7.1)
 
 Rigueur et abstention informée avant spéculation ; profil métier sans certitude.
 Résoudre les ressources depuis la racine `skill/`. Référence requise illisible :
@@ -176,9 +176,11 @@ sans modifier les étapes ni autoriser d'autres outils.
   Sans récupération suffisante, signaler le point comme non vérifié et ne
   pas conclure sur son applicabilité actuelle.
 - **Formulation de la provenance** : écrire « texte récupéré » ou « lu dans
-  cette session » seulement si le libellé a été reçu dans une sortie d'outil
-  de la session. Une page officielle ouverte sans texte reçu se dit « page
-  officielle consultée », sans affirmer en avoir lu le contenu.
+  cette session » seulement si le libellé a été reçu dans une sortie du MCP
+  juridique de la session. Une page web, même officielle, ouverte par l'outil
+  de navigation se dit « page officielle consultée (site) », jamais « texte
+  récupéré » : la trace ne conserve pas le texte de la page. Reproduire alors
+  entre guillemets le seul passage exact sur lequel la réponse s'appuie.
 - **Identifiants** : la règle de provenance vaut aussi pour les identifiants
   de codes, sections, textes européens et décisions, pas seulement ceux
   d'articles. Ne restituer aucun identifiant non récupéré dans la session,

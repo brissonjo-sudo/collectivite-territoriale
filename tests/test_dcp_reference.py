@@ -275,22 +275,44 @@ class Dcp020ReferenceTests(Dcp014ReferenceTests):
         self.assertFalse(proof["human_review"]["practitioner"])
 
 
+DCP025_PROOF = ROOT / "tests/evidence/2026-11-26-dcp-025/dcp-autonome.json"
+
+
 class Dcp025ReferenceTests(Dcp014ReferenceTests):
-    """DCP-025 (ADR 0040) : la même batterie de mutations s'applique à la référence courante exacte."""
-    PROOF = ROOT / "tests/evidence/2026-11-26-dcp-025/dcp-autonome.json"
-    CONTRACT = ROOT / "scripts/dcp-protocol.json"
-    FROZEN = None
+    """DCP-025 historique (ADR 0040) : même batterie, runtime 0.2.2 restauré au dernier commit actif."""
+    PROOF = DCP025_PROOF
+    CONTRACT = ROOT / "scripts/dcp-protocol-0025.json"
+    FROZEN = "474636e8ef8796a29a3ebc5c9db9dc69a859a10c"
 
     def test_candidat_surcharge_refuse_ancienne_reference(self) -> None:
-        for proof in (PROOF, DCP014_PROOF, DCP017_PROOF, DCP019_PROOF, DCP020_PROOF):
+        for proof in (PROOF, DCP014_PROOF, DCP017_PROOF, DCP019_PROOF, DCP020_PROOF, self.PROOF):
             with self.subTest(proof=proof.parent.name), self.assertRaisesRegex(ValueError, "Pin DCP différent"):
                 assembly.dcp_input(ROOT, proof)
-        proof = assembly.dcp_input(ROOT, self.PROOF)
+        proof = assembly.dcp_input(self.root, self.PROOF)
         self.assertEqual(proof["upstream_runtime_commit"], "86d9896a9e72f0e5e9a5700e813ea60034f2191f")
         self.assertEqual(proof["source_measured_commit"], "d9da5db8165ee858b57c10f543a504861926011e")
         self.assertEqual(proof["summary"]["totals"], {"DEMI-RÉUSSITE": 1, "RÉUSSITE": 27, "ÉCHEC": 0})
         self.assertEqual(proof["human_review"]["conformes"], 25)
         self.assertEqual(set(proof["human_review"]["reserves"]), {"cas-07", "cas-12", "cas-15"})
+        self.assertFalse(proof["human_review"]["practitioner"])
+
+
+class Dcp026ReferenceTests(Dcp014ReferenceTests):
+    """DCP-026 (ADR 0046) : la même batterie de mutations s'applique à la référence courante exacte."""
+    PROOF = ROOT / "tests/evidence/2026-12-01-dcp-026/dcp-autonome.json"
+    CONTRACT = ROOT / "scripts/dcp-protocol.json"
+    FROZEN = None
+
+    def test_candidat_surcharge_refuse_ancienne_reference(self) -> None:
+        for proof in (PROOF, DCP014_PROOF, DCP017_PROOF, DCP019_PROOF, DCP020_PROOF, DCP025_PROOF):
+            with self.subTest(proof=proof.parent.name), self.assertRaisesRegex(ValueError, "Pin DCP différent"):
+                assembly.dcp_input(ROOT, proof)
+        proof = assembly.dcp_input(ROOT, self.PROOF)
+        self.assertEqual(proof["upstream_runtime_commit"], "27a6fc61f92cbd9e0ff621a215be28804bbd4800")
+        self.assertEqual(proof["source_measured_commit"], "a7e09d97b0005f4add558853331a35221d09584a")
+        self.assertEqual(proof["summary"]["totals"], {"DEMI-RÉUSSITE": 0, "RÉUSSITE": 28, "ÉCHEC": 0})
+        self.assertEqual(proof["human_review"]["conformes"], 25)
+        self.assertEqual(set(proof["human_review"]["reserves"]), {"cas-07", "cas-15", "cas-17"})
         self.assertFalse(proof["human_review"]["practitioner"])
 
 

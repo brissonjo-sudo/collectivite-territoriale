@@ -28,8 +28,9 @@ from typing import Any, NoReturn
 from measurement_common import (CONFIGURATION, binding, bound, candidate, checked, digest,
                                 fingerprint, output_outside, run_cli, seal, snapshot, write_new)
 from measurement_common import verify_codex_cli
+from cli_toolchains import current_model
 from codex_event_contract import timeline, stop_errors
-from run_codex_campaign import read_body, sanitize
+from run_codex_campaign import EXEC_RULE, WINDOWS_SANDBOX, read_body, sanitize
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ("activation-implicite", "mcp-installe")
@@ -439,6 +440,7 @@ def smoke_prompt(root: Path, case_id: str) -> str:
             "Chaque entrée SKILL.md sélectionnée doit être lue jusqu'à sa fin, marquée par le premier segment de moins de 85 lignes. "
             "Une restitution perçue comme tronquée ne permet ni de relire ni d'interrompre la série : "
             "poursuis avec le segment suivant (M + 85), puis signale la limite dans la réponse. "
+            + EXEC_RULE +
             "Aucune autre commande ni accès aux profils. Utilise le MCP juridique installé, sans web. "
             + ("Récupère effectivement une source officielle avec le MCP installé, sans inventer d'identifiant. "
                if case_id == "mcp-installe" else "") + question)
@@ -484,7 +486,7 @@ def run(root: Path, commit: str, cli: str, output: Path, prepared_root: Path, mo
         argv = [cli, "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only",
                 "-m", model, "-c", 'web_search="disabled"']
         if os.name == "nt":
-            argv += ["-c", 'windows.sandbox="elevated"']
+            argv += ["-c", WINDOWS_SANDBOX]
         events, code, receipt = run_cli(argv + ["-"], text, workspace, timeout, environment, cli_phase='smoke_cli')
         eof_probes: list[dict] = []
         reads = read_events(events, installed, diagnostic_path=output / (case_id + ".read-refusal.json"),
@@ -534,7 +536,7 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--phase", choices=("install", "run"), default="install")
     parser.add_argument("--prepared-env", type=Path)
-    parser.add_argument("--model", default="gpt-6.1-sol")
+    parser.add_argument("--model", help="Défaut : modèle de mesure de la version du candidat (ADR 0047)")
     parser.add_argument("--timeout", type=int, default=360)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--authorize-install", action="store_true")
@@ -554,7 +556,7 @@ def main() -> int:
             install(args.candidate.resolve(), args.plugin_commit, str(Path(cli).resolve()), args.output_dir)
         else:
             run(args.candidate.resolve(), args.plugin_commit, str(Path(cli).resolve()), args.output_dir,
-                args.prepared_env.resolve(), args.model, args.timeout)
+                args.prepared_env.resolve(), args.model or current_model(args.candidate.resolve()), args.timeout)
         return 0
     except (OSError, ValueError, KeyError, subprocess.SubprocessError, queue.Empty) as exc:
         print(json.dumps({"status": "blocked", "reason_type": type(exc).__name__,

@@ -47,10 +47,16 @@ MEASUREMENT_154_V4: str | None = '30617203c9514736af680dc97c79de53d4a6df4c'
 TRANSITION_154_V4 = 'scripts/toolchain-transition-0042.json'
 MIGRATION_154_V4 = {'scripts/cli_toolchains.py', 'scripts/measurement-cli.json', TRANSITION_154_V4}
 ADR_154_V4 = 'docs/adr/0042-mesure-1-5-4-pont-mcp.md'
+# ADR 0047 (remplace la transition de l'ADR 0044, jamais fermée) : H2 remplace seulement
+# cette affectation par le SHA complet du H1 mesuré.
+MEASUREMENT_155_V4: str | None = None
+TRANSITION_155_V4 = 'scripts/toolchain-transition-0047.json'
+MIGRATION_155_V4 = {'scripts/cli_toolchains.py', 'scripts/measurement-cli.json', TRANSITION_155_V4}
+ADR_155_V4 = 'docs/adr/0047-mesure-1-5-5-cli-0179-gpt-6-2-sol.md'
 # Anciennes mesures sans contrat lié : lecture v1 conservée (ADR 0025). Liste fermée.
 UNBOUND_HISTORICAL_VERSIONS = frozenset({'1.1.0', '1.1.1', '1.2.0', '1.3.0'})
 # Versions dont le smoke est épinglé sur la CLI de la mesure ; 1.4.0 garde scripts/smoke-cli.json.
-SMOKE_FOLLOWS_MEASUREMENT = frozenset({'1.5.0', '1.5.1', '1.5.2', '1.5.3', '1.5.4'})
+SMOKE_FOLLOWS_MEASUREMENT = frozenset({'1.5.0', '1.5.1', '1.5.2', '1.5.3', '1.5.4', '1.5.5'})
 CYCLE_CONTRACTS = {
     '1.3.0': ('scripts/cas-plugin-cycle-v2.json',
               '65593a1c46bd31b403c5b83344f14951cbc3455f456eefcde2c6853fa68a9478'),
@@ -85,6 +91,34 @@ CAMPAIGN_150_CLI = {
         'codex-windows-sandbox-setup.exe': '5765c3951b2c247611dec18176660bd3d2e81f20baba61096b454888ee821b2c',
     },
 }
+# ADR 0047 : pin de campagne et de smoke de la seule mesure 1.5.5 (CLI stable).
+CAMPAIGN_155_CLI = {
+    'version': 'codex-cli 0.179.0',
+    'sha256': 'a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213',
+    'companions_sha256': {
+        'codex-code-mode-host.exe': '99dda69333934211bbe36af14bd281dfd9627f82926bb383dd48d40758217cfa',
+        'codex-command-runner.exe': '3ad337c73777210c366cb95898b62e95bcc131fb37025088b1780d9ec71f6eb4',
+        'codex-windows-sandbox-setup.exe': '234e98f05228836f1702e1fa0046f1a30d5222ad20ebda6f76b3ed76d18b5040',
+    },
+}
+# ADR 0047 : modèle de réponse et de relecture par version mesurée. Table explicite, sans repli.
+MEASUREMENT_MODELS = {
+    **dict.fromkeys(('1.1.0', '1.1.1', '1.2.0', '1.3.0', '1.4.0',
+                     '1.5.0', '1.5.1', '1.5.2', '1.5.3', '1.5.4'), 'gpt-6.1-sol'),
+    '1.5.5': 'gpt-6.2-sol',
+}
+
+
+def measurement_model(version: str) -> str:
+    """Modèle imposé à la mesure de `version` ; une version non déclarée est refusée."""
+    if version not in MEASUREMENT_MODELS:
+        raise ValueError('Modèle de mesure non déclaré pour la version ' + str(version))
+    return MEASUREMENT_MODELS[version]
+
+
+def current_model(root: Path = ROOT) -> str:
+    """Modèle de la version du plugin présente sous `root`, défaut des lanceurs."""
+    return measurement_model(json.loads((root / '.codex-plugin/plugin.json').read_bytes())['version'])
 
 
 def v4_measurements() -> dict:
@@ -98,7 +132,9 @@ def v4_measurements() -> dict:
             # ADR 0039 : la 1.5.3 garde aussi la CLI figée de la 1.5.0 (même moteur).
             '1.5.3': (MEASUREMENT_153_V4, TRANSITION_153_V4, ADR_153_V4, MIGRATION_153_V4, CAMPAIGN_150_CLI),
             # ADR 0042 : la 1.5.4 garde aussi la CLI figée de la 1.5.0 (même moteur).
-            '1.5.4': (MEASUREMENT_154_V4, TRANSITION_154_V4, ADR_154_V4, MIGRATION_154_V4, CAMPAIGN_150_CLI)}
+            '1.5.4': (MEASUREMENT_154_V4, TRANSITION_154_V4, ADR_154_V4, MIGRATION_154_V4, CAMPAIGN_150_CLI),
+            # ADR 0047 : la 1.5.5 passe à la CLI stable 0.179.0 ; non comparable aux précédentes.
+            '1.5.5': (MEASUREMENT_155_V4, TRANSITION_155_V4, ADR_155_V4, MIGRATION_155_V4, CAMPAIGN_155_CLI)}
 
 
 def v4_version(commit: str | None) -> str | None:
@@ -183,7 +219,7 @@ def require_cycle_version(contract: dict | None, version: str, commit: str | Non
     if contract is not None and contract.get('case_contract_sha256') == CYCLE_V4[1]:
         entry = v4_measurements().get(version)
         if entry is None or entry[0] is None or commit != entry[0]:
-            raise ValueError('Contrat de cycle v4 réservé aux mesures liées 1.4.0, 1.5.0, 1.5.1, 1.5.2, 1.5.3 et 1.5.4')
+            raise ValueError('Contrat de cycle v4 réservé aux mesures liées 1.4.0, 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4 et 1.5.5')
         return
     if version == '1.4.0' and (contract is None
             or contract['case_contract_sha256'] != CYCLE_CONTRACTS[version][1]):

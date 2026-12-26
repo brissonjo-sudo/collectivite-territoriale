@@ -43,8 +43,8 @@ sont pas levées.
 ## 5. Règles métier — modules à charger selon le dossier
 
 - Statut, carrière, instances et discipline : `references/carriere-paie/statut-discipline.md`.
-- Traitement, régime indemnitaire, cotisations et affiliation retraite : `references/carriere-paie/remuneration-paie.md`.
-- Temps de travail, retraite progressive, départ à la retraite, rupture conventionnelle, chômage, insuffisance professionnelle, abandon de poste, emplois fonctionnels et grève : `references/carriere-paie/temps-fin-fonctions.md`.
+- Traitement, régime indemnitaire, heures supplémentaires, cotisations, affiliation retraite, indus, sécurisation de la paie et erreur de paie collective : `references/carriere-paie/remuneration-paie.md`.
+- Temps de travail, retraite progressive, départ à la retraite, rupture conventionnelle, chômage, insuffisance professionnelle, abandon de poste, emplois fonctionnels, grève, absence constatée et service non fait : `references/carriere-paie/temps-fin-fonctions.md`.
 - Détachement, intégration directe, classement à équivalence de grade, fin de détachement, mutation et mise à disposition : `references/carriere-paie/mobilite.md`.
 
 Lire plusieurs modules si le dossier les croise. Le fichier présent conserve les calculs, déclencheurs de vérification, pièges, livrables et contrôles communs.
@@ -99,9 +99,11 @@ Appliquer le noyau de vérification (matrice §2.2 du SKILL.md) dès que :
 10. Basculer à tort un agent à **temps partiel** vers l'IRCANTEC (il reste
    CNRACL).
 11. Confondre **détachement** et **mise à disposition** (→ `references/carriere-paie/mobilite.md`).
-12. Appliquer la règle du **trentième indivisible** (propre à l'**État**) à
-     une retenue pour grève dans la **FPT** — la retenue FPT est
-     **proportionnelle à la durée réelle** de l'absence de service fait.
+12. Appliquer la règle du **trentième indivisible** (CGFP L711-3 : agents
+     de l'**État** grévistes) à une retenue dans la **FPT** — la retenue
+     FPT est **proportionnelle à la durée réelle** de l'absence de service
+     fait ; hors grève, lire `references/carriere-paie/temps-fin-fonctions.md`
+     (absence constatée) avant de retenir.
 13. **Décharger un emploi fonctionnel dans les 6 mois** suivant le plus
      tardif de la nomination de l'agent dans l'emploi ou de la désignation de
      l'autorité territoriale (protection d'ordre public, cause d'illégalité
@@ -109,6 +111,13 @@ Appliquer le noyau de vérification (matrice §2.2 du SKILL.md) dès que :
 14. **Oublier le coût chômage** (auto-assurance) d'un non-renouvellement de
      contrat ou d'un licenciement — le décider sans avoir chiffré l'impact
      budgétaire de l'ARE à la charge de la collectivité.
+15. **Sanction maximale voulue d'emblée** par l'autorité : exposer le risque
+     contentieux et les sanctions intermédiaires de l'échelle, documenter
+     l'analyse de proportionnalité, sans se substituer à la décision ; ne pas
+     présenter l'avis du conseil de discipline comme liant
+     (`references/carriere-paie/statut-discipline.md` §5.5).
+16. **Enregistrement fait par un agent** pris pour faute en soi ou pour
+    preuve unique (`references/carriere-paie/statut-discipline.md` §5.5.6).
 
 ## 9. Valeurs chiffrées (cf. socle §6)
 
@@ -132,6 +141,10 @@ Appliquer le noyau de vérification (matrice §2.2 du SKILL.md) dès que :
   C'est un **aide-mémoire de maintenance, jamais une source** : toujours
   reconfirmer la valeur en vigueur avant usage en acte, et **ne pas le citer**
   comme référence dans un livrable formel.
+- **Textes en abrogation différée relevés le 07/12/2026** : CGFP L532-2
+  (délai d'engagement des poursuites disciplinaires) et code de procédure
+  pénale, art. 40, au 01/01/2029 ; relire la version applicable à la date
+  du dossier (`references/carriere-paie/statut-discipline.md` §5.5).
 
 ## 10. Livrables (classés par niveau)
 
@@ -141,8 +154,10 @@ Appliquer le noyau de vérification (matrice §2.2 du SKILL.md) dès que :
    légalité.
 2. **Organisation** — fiche de procédure (tableau d'avancement, campagne de
    promotion interne, procédure disciplinaire).
-3. **Pilotage** — note au DGS/Maire sur une situation de carrière ;
-   délibération RIFSEEP/ISFE ou ratios promus-promouvables.
+3. **Pilotage** — note au DGS/Maire sur une situation de carrière ; note
+   d'aide à la décision sur le choix d'une sanction
+   (`assets/note-sanction-disciplinaire.md`) ; délibération RIFSEEP/ISFE ou
+   ratios promus-promouvables.
 4. **Communication** — courrier de réponse à une demande d'agent (disponibilité,
    temps partiel, mobilité ; pour la mobilité, voir `references/carriere-paie/mobilite.md` §10).
 
@@ -187,3 +202,8 @@ une condition ou une autorité non vérifiée ne répare pas son affirmation.
    CNFPT/CDG, effet différé tous vérifiés avant toute décharge ?
 8. Fin de fonctions : impact budgétaire du chômage (auto-assurance) évalué et
    signalé au décideur ?
+9. Absence constatée : preuve de l'absence réunie, arrêt de travail tardif
+   écarté, calcul proportionnel montré, signataire compétent ?
+10. Discipline : faits établis par pièces, délai d'engagement compté depuis
+    la connaissance des faits, sanctions de l'échelle comparées, procédure
+    requise identifiée, proportionnalité documentée ?

@@ -237,6 +237,21 @@ un agent relève de `drh-fpt` (renvoi de `SKILL.md` §5.5).
 |---|---|---|---|---|
 | Absence d'indemnité de départ à la retraite instituée ; repère CIA strictement conditionnel et renvoi vers drh-fpt | Réponse du ministère de l'action publique, de la fonction publique et de la simplification du 22/05/2025 à la question écrite n° 01222 — [Sénat](https://www.senat.fr/questions/base/2024/qSEQ241001222.html) | sans identifiant Légifrance, senat.fr | 2026-10-21 | consultée — doctrine administrative ; vérifications d'applicabilité à reprendre côté drh-fpt |
 
+
+## 9. Instruction budgétaire et comptable M57 consultée hors Légifrance
+
+L'instruction M57 a été consultée sur le site officiel des collectivités
+locales, non sur Légifrance. Cette section consigne les passages
+réellement consultés, avec leur mode de lecture. Aucun numéro de compte
+détaillé n'y figure (`nomenclature-m57.md`, en-tête) : seuls les chapitres
+globalisés sont nommés. L'[article 1er de l'arrêté du 30 décembre 2025](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000053229606), consulté le 07/12/2026, fixe la composition de l'instruction à compter de l'exercice 2026 ; cadres comptable et budgétaire en annexes 1 et 2.
+
+| Objet | Référence | Identifiant | Date de vérification | Statut |
+|---|---|---|---|---|
+| Chapitres globalisés de la section de fonctionnement : chapitre de recettes « Atténuations de charges » codifié 013 (et chapitre de dépenses « Charges de personnel et frais assimilés » codifié 012, déjà cité au §5.5 de `SKILL.md`) | Instruction budgétaire et comptable M57, **tome II** « Le cadre budgétaire », titre 1, chap. 3, §1.3.2.1 « Les chapitres globalisés de dépenses et de recettes », p. 52, version applicable au 01/01/2026 — [DGCL](https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/budget/instructions-budgetaires-et-comptables/le-referentiel-m57/le-referentiel-budgetaire-et-comptable-m57) | sans identifiant Légifrance ; PDF « M57 tome II cadre budgétaire 2026 » | 2026-12-07 | consultée — lecture visuelle du PDF officiel dans le navigateur ; liste des comptes du chapitre à relire à chaque exercice |
+| Comptes de remboursements sur rémunérations et sur charges de personnel : crédités des remboursements des organismes sociaux et du personnel (dont le trop versé sur rémunérations, écriture type) ; critère « à l'euro » (atténuation de charges) / forfaitaire (subvention ou participation) | Instruction budgétaire et comptable M57, **tome I**, commentaire des comptes de charges de personnel, encadré « Remarque sur les remboursements sur charges de personnel » et « Technique budgétaire et comptable », p. 256-259, version 01/01/2026 | sans identifiant Légifrance ; PDF « M57_Tome_1_01012026_vdef » | 2026-12-07 | consultée — lecture visuelle, extraits concordants par WebFetch (relus par le relecteur le 07/12/2026, synthèse WebFetch, non au mot près) ; imputation des remboursements d'un assureur statutaire **non trouvée** ; l'écriture du trop-versé ne tranche pas le choix du circuit pour un cas individuel |
+| Rectification d'un mandat : correction sur l'exercice en cours ou titre sur exercice clos ; ne pas assimiler cette opération à tout remboursement sur rémunération | [Instruction M57 2026, tome II](https://www.collectivites-locales.gouv.fr/files/files/2.%20G%C3%A9rer%20les%20finances%20publiques%20locales/1.%20Le%20budget/3.%20Instructions%20budg%C3%A9taires%20et%20comptables/Le%20r%C3%A9f%C3%A9rentiel%20M57/2026/M57%20tome%20II%20cadre%20budg%C3%A9taire%202026.pdf#page=129), rubrique « Réductions et annulations de mandats », p. 129-130 | annexe 2 de l'arrêté du 30 décembre 2025 | 2026-12-07 | passages officiels lus ; qualifier l'opération avant imputation |
+
 ---
 
 ## Procédure de mise à jour

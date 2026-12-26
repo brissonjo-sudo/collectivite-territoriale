@@ -11,6 +11,47 @@ conservés tels quels pour ne pas casser les liens publiés.
 
 ---
 
+### [3.7.1] — 2026-12-07
+
+Correctif (références seulement), issu d'un retour d'expérience terrain.
+Étiquette `skill-v3.7.1` à poser à la fusion ; aucune mesure modèle. Le
+noyau et les quatre déclinaisons (Gemini, Grok, Manus, Vibe) passent en
+3.7.1. Aucune règle de droit ajoutée, aucun mode d'erreur ajouté ni renommé :
+principes, étapes, modules et 18 modes inchangés.
+
+- `gabarits-requetes.md` : § 3 bis, séquence outillée pour un article
+  codifié (`search_articles` avec code et numéro, `get_article` par
+  identifiant, contrôle de `applicable_at_as_of_date`) ; paramètre de date,
+  y compris future, à passer aux deux outils ; `fetch` sans date. Patterns
+  de refus : demander le PDF ou l'adresse du Journal officiel.
+- `checklist-vigueur.md`, point 5 : date de référence autre qu'aujourd'hui
+  ou future ; distinguer avertissement, applicabilité et début de version.
+- `modes-erreur.md`, modes 4 et 12 : numéro d'article d'une source
+  secondaire contrôlé sur le texte primaire ; chapitre ou titre parcouru en
+  entier avant de conclure qu'un mécanisme est introuvable.
+- `sources-autorisees.md` : statut « pièce fournie, non confirmée par
+  l'outil » pour un texte du Journal officiel pas encore accessible par les
+  outils (lecture descriptive, abstention sur le fond) ; rapport de
+  recherche automatisée ou sortie d'un autre agent = piste à relire par outil.
+- Copies `grok_skill/` et `vibe_skill/` alignées ; correspondance
+  `tests/fixtures/rj-correspondance.csv` recalée (numéros de ligne seuls).
+  `gemini_skill/` et `manus_skill/`, adaptations manuelles : numéro de
+  version seul, contenu non modifié.
+
+### [Non publié : plugin 0.9.1, connexion au pont] - 2026-12-01
+
+Concerne le plugin ; le skill reste en 3.7.0. Aucune mesure modèle.
+
+- **Changement cassant** : le `.mcp.json` du plugin (Claude Code et Codex) vise
+  `https://droit-francais-pont.onrender.com/mcp` au lieu du service historique,
+  réservé au mainteneur. Chaque utilisateur se connecte avec un compte à e-mail
+  vérifié et enregistre **ses propres clés PISTE** (voir `docs/guide-pont.md`).
+- Il déclare un client OAuth public et un port de retour fixe (44956), sans
+  secret, comme le plugin collectivite-territoriale. Issue 88 : préparée, pas
+  close. La connexion complète depuis Claude Code et Codex reste à vérifier.
+- Manifestes et `SERVER_VERSION` en 0.9.1 : Claude Code garde la version
+  installée tant que ce numéro ne change pas. Aucun autre changement du serveur.
+
 ### [3.7.0] — 2026-11-24
 
 Publiée le 2026-11-26 (étiquette `skill-v3.7.0`) ; aucune mesure modèle.

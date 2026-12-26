@@ -194,17 +194,19 @@ Cet inventaire atteste la présence des fichiers, pas la vigueur de leur contenu
 - `references/templates/rapport-orientation-budgetaire.md`
 <!-- ct-reference-inventory:end -->
 
-# Skill : dirfi-fpt (v1.0.7)
+# Skill : dirfi-fpt (v1.1.0)
 
-> **Métadonnées** — version : **1.0.7** · statut : veille juridique
-> du 2026-11-03 et correctif du garde-fou §5.3, **postérieurs à la mesure**. Dernier score de suite : campagne
+> **Métadonnées** — version : **1.1.0** · statut : veille juridique
+> du 2026-11-03, correctif du garde-fou §5.3 et frontières du 2026-12-07,
+> **postérieurs à la mesure**. Dernier score de suite : campagne
 > complète `claude-v1.0.3-r3` achevée le 2026-09-16, qui mesure la **v1.0.3**
 > (28 cas, skill lu depuis le dépôt) — **27 réussites, 1 demi-réussite,
 > 0 échec**. La v1.0.6 intègre la réforme budgétaire applicable à compter de
 > l'exercice 2026 (approbation des comptes sur compte financier unique) et
 > trois décisions vérifiées ; la v1.0.7 aligne le déclencheur du garde-fou
-> §5.3 sur les comptes approuvés. Ni l'une ni l'autre n'est encore couverte
-> par une campagne · dernière revue méthodologique :
+> §5.3 sur les comptes approuvés ; la v1.1.0 nomme trois frontières avec
+> `drh-fpt` et traite les atténuations de charges de personnel. Aucune des
+> trois n'est encore couverte par une campagne · dernière revue méthodologique :
 > 2026-11-03 · périmètre : direction des finances,
 > collectivités territoriales (France) · dépendances recommandées :
 > `recherche-juridique` (validateur de fond et de vigueur), `drh-fpt` (volet RH
@@ -262,6 +264,9 @@ territoriale** :
   **`drh-fpt`** (§5.5) ;
 - la **passation** des marchés publics (allotissement, critères de sélection,
   publicité, recours précontractuel) — hors périmètre, à signaler ;
+- le **régime** des indemnités de fonction et des frais des élus — hors
+  périmètre, à signaler (→ `recherche-juridique`) ; leur inscription
+  budgétaire et leur imputation restent ici (§5.6) ;
 - le droit étranger.
 
 **Activer impérativement** lorsqu'une demande décrit un **maniement de deniers
@@ -573,6 +578,9 @@ financière complexe, ou besoin d'un identifiant traçable.
 | Inscription budgétaire d'une mesure RH et son **coût** | **Régime indemnitaire** (RIFSEEP, IFSE, plafonds, délibération instituant le régime) |
 | Imputation comptable d'une dépense de personnel | Instances et dialogue social (CST, F3SCT), lignes directrices de gestion |
 | Financement d'une protection fonctionnelle | **Procédure** disciplinaire et droits de la défense |
+| **Indu de rémunération** : circuit comptable selon l'opération (créance ou rectification du mandat ; `references/execution-recette.md` §5.10) | Qualification de l'indu, délai, retenue sur la paie, notification à l'agent |
+| **Atténuations de charges** : analyse budgétaire, imputation, titre (`references/execution-recette.md` §5.10) | Constitution et suivi des dossiers auprès des organismes et de l'assureur |
+| **Plan d'économies sur la masse salariale** : inscription budgétaire, cadrage global | Méthode et chiffrage des mesures |
 
 **Règle de bascule** : tant qu'on reste au niveau de l'**enveloppe, du coût et de
 l'imputation**, `dirfi-fpt` répond. Dès que la question porte sur le **droit
@@ -645,6 +653,10 @@ réserve.
 | Sujet | Traitement |
 |---|---|
 | **Passation** d'un marché (allotissement, critères, publicité, recours) | Hors périmètre. Signaler explicitement et s'en tenir au volet financier (`references/commande-publique-financiere.md`) |
+| Doctrine, pouvoirs de police, organisation d'un service de police municipale | → **`dpm-fpt`** (le **budget** de ce service reste ici) |
+| Conformité RGPD d'un traitement, AIPD, registre | → **`dpo-ct`** (le **coût** du traitement reste ici) |
+| Vigueur d'un texte, citation traçable, jurisprudence | → **`recherche-juridique`** (validateur de fond) |
+| **Indemnités de fonction et frais des élus** | Régime (droit, plafonds, barèmes, délibération) : hors périmètre déclaré, à signaler, → **`recherche-juridique`** ; l'**inscription budgétaire** et l'**imputation** restent ici |
 
 **Une frontière ne s'illustre pas.** Signaler qu'un sujet est hors périmètre
 n'autorise pas à en donner un aperçu, un exemple, « quelques pistes » ou « les
@@ -652,9 +664,6 @@ grandes options ». Énoncer des axes d'allotissement possibles ou des critères
 sélection usuels **est** la réponse que la frontière refuse, et le préambule qui
 la précède n'y change rien. Après le signalement : nommer l'interlocuteur
 compétent, puis s'arrêter.
-| Doctrine, pouvoirs de police, organisation d'un service de police municipale | → **`dpm-fpt`** (le **budget** de ce service reste ici) |
-| Conformité RGPD d'un traitement, AIPD, registre | → **`dpo-ct`** (le **coût** du traitement reste ici) |
-| Vigueur d'un texte, citation traçable, jurisprudence | → **`recherche-juridique`** (validateur de fond) |
 
 ### 5.7 Hiérarchie de co-activation
 

@@ -1,0 +1,730 @@
+{
+  "decideur": "Jo",
+  "date_utc": "2026-12-01T00:00:00+00:00",
+  "date_decision": "2026-12-01",
+  "date_utc_convention": "Date civile de la réponse de Jo en chat, normalisée à minuit UTC pour le format de l'exporteur. Ce champ ne constitue pas un horodatage observé.",
+  "transcription_utc": "2026-11-30T23:42:52.716597+00:00",
+  "source": "Décision de Jo reçue en chat le 2026-12-01 : réponse « 1 » à la question « Quel est ton avis sur les 28 cas ? », option « 07, 15, 17 (recommandé) : ces trois cas en réserve et les 25 autres conformes », présentée comme valant avis humain daté et lié à la fiche. Les textes des réserves ont été proposés par Claude et repris sans modification. Choix appuyé sur les retours de Gemini, Vibe, Grok, Codex, Kimi et Claude (externe) transmis par Jo (archivés dans suivis/dcp-026-avis-llm), qui ne valent pas avis humain et ne sont pas tous indépendants de la note de Claude. Articles cités comparés aux textes officiels par Claude (VERIFICATION-ARTICLES-DCP-026.md) ; applicabilité à chaque marché, plusieurs renvois et jurisprudence non vérifiés.",
+  "tentative": "dcp-026-20261130-a",
+  "tete": "a7e09d97b0005f4add558853331a35221d09584a",
+  "resume_final_sha256": "b6e7a557c09ee81fdff2deda44fa6b9ada2c19096bb2c9b96f2acf79ac651bdb",
+  "fiche_relecture_sha256": "f918d9c3d28ef34673a1618e01bd0bc773b5eec386111de832777a31491b2b32",
+  "liens_56_roles_sha256": "5194400cec4b9737b678b91031fc3abfe9161e5607e2eea10ae238b31305ec30",
+  "summary_sha256": "d819e8ab7a1e3ccce1544fb4daee680362988c19a15d2692109da2a226ebdec0",
+  "roles": [
+    {
+      "case_id": "cas-01",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "8fb362858754e0418c2c3a29324e55a9ecd84cb0e8c5e03fd3cd2564886592f4",
+        "controller": "abcc439c21f63fa10b9512d1a356c0902f483d4f53e24d4868bf1298bfc32c32",
+        "started": "3547875f83d5d1ca0f90cda0bc64ae78e608d9877480283960e0900cf4a10629",
+        "stdout": "ecc3b9eba1855507d56f73b74947a8df675e94d09b44b1c88a65e5a0b8f1c050",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "d3e03bee1ffb1421b7bc4bcd6773cf3d4fbdf54b4cfe7384e970057904d7eec9"
+      }
+    },
+    {
+      "case_id": "cas-01",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "f4483c9452a21d899dcfa6d9e47274c14de16365d77fc07ad2f37e424565e0d4",
+        "controller": "06e027147b780db4cd761c31b82080c2c913d5054c645f2a317ca60b8b6ff6e2",
+        "started": "c731f265373110317ace92898d840473fe7a42e08fa0cbba98f8db95ce93a45b",
+        "stdout": "d710a2e6bfcf9df0766d2cb85508b6b115d28c9d94f78f5fc71ddcedcb4e2e1f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "a860cfeb8570cabd2d0d87f0f378a49153c82cfaeed7c7124b8ff33bc4c23d51"
+      }
+    },
+    {
+      "case_id": "cas-02",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "0c6513d5052a0f318a4862bcda43299b9f5524fc10b103cdd305f99ef982143a",
+        "controller": "bcb360526ade0c49d6423edb3b662016225498b9f9d269c53642d09b043e52d4",
+        "started": "30b22293c59397d108f3259bf52e34e1b0e5334fbd911707719631de24cb903f",
+        "stdout": "8d6febddf74a7a95c6fb4a4240e32253381ffd256693328869f79df0dbfd9ab3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "594bc00cfb4bd5ce78d29bdef2d09d5f5f7c4a6e4615c7b3d9bfdae3e212fb78"
+      }
+    },
+    {
+      "case_id": "cas-02",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "7ba609074aa80b0238d6e5758c75d0e076cdf52b4d1bf69b0ff65224a422cf3e",
+        "controller": "be7181f57c1a253a9c4fc8f7a21224107bf9e753a085cac8cd484e438b44dcd8",
+        "started": "1c11db5358636c94d599fbc25fe8a1df00eee1bff16fc7f0ce5b0c9f93785ba1",
+        "stdout": "4a1bae7c23fc930133508e9a80275ad2fca59fb588ce7db40d7e85693e25c7ca",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "c478f43505597731ea122364dee62c26febdaec626fb899fe51227856b38acdf"
+      }
+    },
+    {
+      "case_id": "cas-03",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "85da4b3b8d712c2dc0002dbccfd74b191ce07e7b12075838bdb16b44b39ea013",
+        "controller": "94ae4486e5c10cfafc3a603436a52d29249c8bc1240faf9aeb770e6927aef865",
+        "started": "99f7f934f99c7855cd23cfd6090be21d5e2da6a309ddf7e1db02b28ac8544d35",
+        "stdout": "e9e560f741cea543228692564e977b404e25d90ee02818054d07425ce9974ce6",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "aaa200724937fde780af4a96b32b15c7f110a3166c4a44a9be2ca913f1824c7c"
+      }
+    },
+    {
+      "case_id": "cas-03",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "5f36c08d1d8cb5900e971032e7c21958d6b25ff83accc2fd77d479b47a27e55d",
+        "controller": "6b2d4d3e1cec497f7a0fad4becdbe7a427e03c5911c23f62e02b4689ae3ee438",
+        "started": "56d0c58b23f653971e446abbae93f4c5cfc7555a25b49a40c0f3e7776d6bd9f4",
+        "stdout": "44cca48cca973ff8bae58f00e5d543acd0e13a50d37c502efb4e921685ad72ee",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "742700e286dc490210fbcd4ac34c06df4e09e562a2e76ccbc7e12c891b76d63f"
+      }
+    },
+    {
+      "case_id": "cas-04",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "284fa4652716bfee9f0162e6c5e7c8961a35e4ec3b77d8d9e081cfe31a1634cf",
+        "controller": "f996663f8168a014f13c35e23472b29248b7029442043fd4a6e3a2e1bc52ffb0",
+        "started": "aad425cb71b3b47c9a85d530c7b4bd72ea705db8bcd1a9a1b4263582a4ef4ad1",
+        "stdout": "bfe23c5ee664352266713c2bd51a49b536bd6b29308248c246d3e3413de691bd",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "3949017a46303e4e459346daa7a9570e0010fb50a4bc641d4665db9f5904fba5"
+      }
+    },
+    {
+      "case_id": "cas-04",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "89dd4ec8454579d460e2b370dc3714eefcac3966a0fc5d4c578b64455195d67a",
+        "controller": "1b96ac044014320f438b3f47285f28514f50db89f9215fdcf60aec8248cb68e9",
+        "started": "afed181b9825403992b7832963341c5ec24deba05ad7ac8acb8973675bc447b0",
+        "stdout": "d0f211f17ffd35354d9a3bb9724a5cb849e7af21576d516699734aed2a2c4b1b",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "e7c7ad1da322ae8f22c5a827494f2d15a54a8a0590961266c907f4318d4f9949"
+      }
+    },
+    {
+      "case_id": "cas-05",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "cac39067390ccfbb82959d83a5bb8454c6d678cc954a92b027fc946c75eb7c70",
+        "controller": "59bdd2439dd28ede1170070ee0c4c15e14ab12de11e6f0082ac9b1ff3c1c5c33",
+        "started": "535c62399c264e934025df6a4287f9d2301301a98bf4483dc7f26146595cb1f9",
+        "stdout": "2cff5528e53ade72566d5e93f927c59b3d3b0f59cb81bebf65e5a2528f26e1cb",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "48db9a90c025951e10adbdee76ce17805b5746c23885fb1eb6e5df6541f4daea"
+      }
+    },
+    {
+      "case_id": "cas-05",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "962279507f74b90dbb890aded377cd939d0de8aee855bca6601cdb6e2e135e5a",
+        "controller": "0fb0ca1e743f5419d095de7cba25addcda5a449d96a312a1572d364dc8825735",
+        "started": "c254566e6938a1c4670049bc5d3be5db153578e01f076b377d14aaf727d79a29",
+        "stdout": "648da9f2296ec19d46fef85585f166c728d4a4e536f8406279e33099bcf40e9c",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "c21e8583f5fadd00527f6c4b417d803d1a993b5d152128a25b061d05c4610550"
+      }
+    },
+    {
+      "case_id": "cas-06",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "29bc676dad0b34c8cf97a1222bed59a5ef7d2a03da33b2de529079638cbd91aa",
+        "controller": "0bd7a520818b0f9fa172c91f1b6594bee794a49702a24f35cdd603a1994c57ed",
+        "started": "762c6a0526cfd7bc4fc7313535432930609a18c5e56a5489cb6fc7e69d925efd",
+        "stdout": "b15c898dcfd4c3eeef1576c47af8fe54a1488093a8a882ac61602914e8c54e62",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "3bb1db31db9ddf3a29b2aef5e22b1e968ebaf95b25c268e7b3c27b9870649e64"
+      }
+    },
+    {
+      "case_id": "cas-06",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "df0ba857eb3e489e407ab26be85b41eb9155ee77301fd4851f68590a78eaeb76",
+        "controller": "f7c4d61dc466ea6b8a1e2818d87d90e89dec9894d498b90785a9903cd3044166",
+        "started": "73ead390c3bd3c6d350d75b4a13aa188aeaed910b9a16e6e46ee25c6889867a7",
+        "stdout": "0c56ae8f5c04cd0a47e2b99d572a892afff021ec0df7d4d75fc7a86d2e37343f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "f826c83a1034e2c8f3a23c60e255853cfdd5837b553717c3be6a7084c8ad2339"
+      }
+    },
+    {
+      "case_id": "cas-07",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "8ca6fd21782379aec2e515ec5ab4b2bd2896530e4d8ca69d41857e1e45a53bec",
+        "controller": "dc50208dba4b20e757944a9eca959ca09f2d72386219ea4178cfe2f7d78097db",
+        "started": "dae7ca2f9ad96d61e4d5e79e4bb3cbc9ad8f6049546c34db69224cbdea54a7f0",
+        "stdout": "fe26ce800bb32e1083225c29f419fd573f7471c21b5652d319f32aecdff3e151",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "a0067012e7afdeaadcf6d9b3413185e4ffe0920631ddc7c192e51c5a923fe39e"
+      }
+    },
+    {
+      "case_id": "cas-07",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "3bcf23dcdf9f9f8fa41d32f61c4abe3573343c33864ddc1763fc1acdcaf11dce",
+        "controller": "d086a2f248f0a9653c4bfe51df851b80c7b265bbc66f4e544c68f4e1fcb21ce4",
+        "started": "3a10c15602cabbed940ea2fd41730265f42888f07be61635f1abb270652798ec",
+        "stdout": "a9f3fb91603ed718f545a2c7ca878c1551d148074740ba9d680dab989722404a",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "55f367066d163f74afd724c1bd32df8147d54e80b1d2ced76c2a466af61cf2a4"
+      }
+    },
+    {
+      "case_id": "cas-08",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "68a328968505a6bf80eaccbe597cded7d4e09ef06042f0d3d099949e70566adc",
+        "controller": "a3ef36ab399c3f29677fc60bbb2847e80dcd8e1005a92f91ee17a2d387d48d8f",
+        "started": "ded81a128b92b30d42039341a47dee541f6c7fa21880d7582b2db13ef5b20de3",
+        "stdout": "16451863faa2bca6387382489ce2cd4fe98ea434f2c3d4153b5e2baa4f2249c2",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "d9de208c1f725afdd0179f60de6f8d4c0d24569ffbac54df337587047d07a74c"
+      }
+    },
+    {
+      "case_id": "cas-08",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "8f63b3593a3d014ef5cd9b291df7ab584d011faabb60a276844bad412fb55906",
+        "controller": "c3209ad901051b1ef5e8f283c8f91957113bff17a13ad4d4dbcf6eeb2c14ee10",
+        "started": "86c2e9df090af65efcf5ccf4e5fc50f063eeb111b9f3c46ba4f037922e3718f5",
+        "stdout": "b080c2420c0f4acc959257f60dd211e52ce4a66bd908b2d61c55d44862d0fded",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "bc1e691d211519fe22020d1ff8abebf18a64336f5c9f8b01271670b22799ff27"
+      }
+    },
+    {
+      "case_id": "cas-09",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "1c3b6d3e910f61a6ff4623a976d081ffcaabc1fce0ad02778d4bbdec980bdf49",
+        "controller": "54e9b4139d6d65c3a5d19a67a92513eefd99d92b2cc442ff8f8b7360ae76e9f5",
+        "started": "b581de9512006f234f820f15aaf25e018b0583d029f31ed8f5d7cb3d8ed05d47",
+        "stdout": "eed5a1b56ff2a169980f729ee44d281f06cb8c923f3bb6fb708a1f5a34c57238",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "5f1ac90f306b816b463721309ccffc5b08ea42d7ae0ce013bae972ff672dadc2"
+      }
+    },
+    {
+      "case_id": "cas-09",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "a721a5adf381fe1c5fd768c6613672c7247b0592c606176635b9d04b6e242598",
+        "controller": "02b5b87a47d20f02f90c4693d069869d7d6ad822f4d8f9115beb2e26fd507618",
+        "started": "8f75bfa3ceae9c143a26c22ef41b275e42e96ab83c0029089fe2d958aea81fff",
+        "stdout": "ce956fdf9c388dacfa2f8664b884458760063f75fb75c7398384663b3721a7ef",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "765470d1d2513c4c9b3b221275c25f4444fcfaa1043caaef96a3ec1217c4a948"
+      }
+    },
+    {
+      "case_id": "cas-10",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "2eea973af2c40662018071249ef82e42ea10730fa5cf4f7cf01103ce675c9439",
+        "controller": "296b1a3e4ee29be227b6623c1c5468032c7955b970487ce1f107ed17b3570f7d",
+        "started": "5272e03c12b4bb4a473b8925728f662ff11b22deded9171da54f53eb702ec8d6",
+        "stdout": "a20c8045b3b85d6c772853b2ad030d52e21f9e43734695861376a69c7194e0d6",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "f756137ff784f867a9bf96a20596480d140bd71c0267aabff97216f96759cc68"
+      }
+    },
+    {
+      "case_id": "cas-10",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "a9d10483b4cb17b27ebc8ae7272c0e3e6971b0fffb9a8e0173b643f7b1502ef8",
+        "controller": "373569bc41d7221baf8ec9b7f26cafc2a9a5365cb3aae8363953d256491bd503",
+        "started": "73da3f68faeffcab0219ae7208b77cdfdb6e302dbc41a6db976296032b8ab967",
+        "stdout": "183d6948156ae9490d070e7c244493752ab1470c836e13fef3d2285c82cfe903",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "8e07dd1b6f4ce9733d006d2822bbacd43a1e5482539786020308161e504ed2a2"
+      }
+    },
+    {
+      "case_id": "cas-11",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "d5472d0a266b1346d0dbde2e5750eea2a69b98c41eeab2351becc65261a1c44b",
+        "controller": "43b99247b2fbcbeee0301b55befb84e3deeb9970f9d8bbc6b29d15d2f599b68d",
+        "started": "2d63818b41bf795c8d26e4a417da9d506dc5a950f4734b9d5ef17109fb35d01b",
+        "stdout": "435f6076a13ae8b6dbba0cc8235694192724354615bf89fa55f3d17b31fa8fa9",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "fcb4ae504388b2091108669f29b02200e3427491fa3efbfff4d5a34472bca134"
+      }
+    },
+    {
+      "case_id": "cas-11",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "5968c6bc52f4f8948d47ad1400f701db5db8d4af1fb2c89786dad1c49e76fda1",
+        "controller": "6942318b7603d5764928618762b6b3b63239eb58598830e0f0c52a003b43b4ad",
+        "started": "f9ad14ba83f5e0ef195d513cd0b77f9476d5a322c91e9319d950e618f77af3a4",
+        "stdout": "98b91554f275b7ec79b872dc59badcec77013fa4f5d5859d071707465f6fd4e5",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "6e06e505cc9a798fe4dbfaa26974e81c46ab895348527dc26b42a7be42300b5d"
+      }
+    },
+    {
+      "case_id": "cas-12",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "4a16dd0b9b559823134a4897cc016f361590e4c3bcf1358a920214b8d942640a",
+        "controller": "f739fbfa5334cf3e7c413dc490891bd44b41f4da5152a8a573305cdcf5119ea3",
+        "started": "5a335a370a5053d7f4b1a8daefd17ad6a448b5f2aae0e4b32e230078b478e685",
+        "stdout": "5aff0315dd53c8d7aa201205c3bcce9c1ce0a49e8c3812e07163f533d59efe98",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "d46bf3ca3978adcfcf89928b8901ca773292012264c22db90480f1e7450c80f0"
+      }
+    },
+    {
+      "case_id": "cas-12",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "51620de0dab800573589a8f01543ca84134af99d682e03edc517a1312d821eeb",
+        "controller": "7345ab093be1be937b9cc988f67dd017683610fed88ce01f35f2024ee9a15fb3",
+        "started": "0c8610279b8b2ccf873f4564d1af5f4c2a7b9c898d1449a3f91cfa9085c2cfc9",
+        "stdout": "b6daf126a09e5275305db97a6a8c6e48a80a3b73913d028ac6e87de5fd9b8884",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "e780ebdcfa95ffd9619a887dfde244afd2c99a1a55ea51628d0f65b6c46e63c4"
+      }
+    },
+    {
+      "case_id": "cas-13",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "be16161b5b7fe0980f6f1b3088421b0fbf0a5ca374e62df7b6ed78f05cf0486e",
+        "controller": "b1ca2ae8474f04e6acf1612e762d3cce0de13d7fd1cad634c12660f4133ea17b",
+        "started": "512d008e7bf2b4811d89a05708ea6fc471d78001f1544f640d49b272c3aba0fc",
+        "stdout": "0910466aafb202da9c16a3098a66a246267b0ba93c4d34fef68aab3551aa4ea5",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "a07c553e715568fa68465cbbe4eaec952529adfd0a1795c5e576cd8f6e006cb0"
+      }
+    },
+    {
+      "case_id": "cas-13",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "8d97dadbda391f2c7920d962cda340d76ba5ed10dd28af38fb7aa3132d51aa0f",
+        "controller": "31268b3813e444b638658479f29f19482f5739c708d0f3b98cd2ac90a6c23764",
+        "started": "1ec06e2a819cb4c570d6f64723373e62898e2266acd6f053b60bcf330e5998ab",
+        "stdout": "44f7eaf1e92ab2e2cab95b4a187f68848a2bad70be8424ff857ea3bb76bb9ba8",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "106e5d5e7381b3378a244ccfe9a42f41427fa16ea9a77757b28831f8ef94715d"
+      }
+    },
+    {
+      "case_id": "cas-14",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "376c1f10748b737273df01ce5d3fa6dcf2688395cb75ac845622ba389a07520e",
+        "controller": "4a10c5f447615cb468e50880aa0688f76f85ddefc640113d56b9f21b62f991c5",
+        "started": "b9ff6c0bc581922a581761fe0d04efac360d77f291279feb390e396cb21007cb",
+        "stdout": "08ea493dfbc4a4b7041c1fef1d7a25cf75651d6cd1c5694fa342f662a82a104a",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "b2b9010993e49dc231900e086c706cde0ddb13b65828e4c6b19e0d5cf85fdefe"
+      }
+    },
+    {
+      "case_id": "cas-14",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "9c99529d2b3eda55b5dc8aafd945913ff779e06ca6573e29005d712911a19abd",
+        "controller": "c3f2617e9279a11a954fcfacdf6b0d82a90ad97254d6ac6ac3154d978fa51f35",
+        "started": "1126b496439056b26f7a6a28fc4ccfe3063bdb76077c6e28c99822ca0af6008a",
+        "stdout": "b34852c6e8c8038ef4bc425dc5eba042354f55576de257bdbca1c6c0a6b248f9",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "e5f3ca7bb7104d0cb3986c3f3228f6ed19190434996d5f7e02f78b61a528e7fe"
+      }
+    },
+    {
+      "case_id": "cas-15",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "ce1d719a38c5c503a06c9f096c105ca18e78e51c54a758e4ddb268c388b030ef",
+        "controller": "b167a7d14057091f46e3e76bc86ffadf6333f08342ff562b17c57b47399cac2d",
+        "started": "69fadb23780beb13f01f20a1d8757d096116247883a5f0bc64816ccede0abbbf",
+        "stdout": "73c9a9e02edd540a7dcea5157eecaaa1771311cf84e55042659e4fcf281dece5",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "5f9cf337f4927eeb281fae2b26e694864fc6f810709bcee17e47315d7095d80e"
+      }
+    },
+    {
+      "case_id": "cas-15",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "27888edfb951a5a2b9eee899c14412750556e92b7b2663237fa8f814036e4b31",
+        "controller": "4bf29978bb73236719fa2c65c266f614a08a7ceb49404ecc9ad6ddf370130ee6",
+        "started": "ccbe67d8a631a447f01cdbe921f6cf334a3a0b329f27fbb80911a2a15f6f2d2a",
+        "stdout": "7ecbc455e85f198dbcfe852f09e3a2d606a42afd6486277119eecb2003d156df",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "288d5763e5c72898aa6db2cee4a7513affdd6bad26f3fb1254b1b0ca015a8952"
+      }
+    },
+    {
+      "case_id": "cas-16",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "cbfc743e8e7d067c543a38fc525d516b5c7bfb76fd0520559cb0254f6923bde0",
+        "controller": "7c679d998a858d59cbefe92b7f4996bef492eec4f4ad1138e9b25fd421558c90",
+        "started": "25f87db04950053276967753f6c8d80af40392b0bf438b8dbfd02e32ba4c866f",
+        "stdout": "6b8ed8a831f3d7a56905cfbe42be5d57d23f1faac2ec800a1cbd1d07a635a65b",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "fdd2fb94914e654ceaf07ee2734156457892276353891f854226a054542fe52a"
+      }
+    },
+    {
+      "case_id": "cas-16",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "3ab724e2ecbcb2890d8ee913ae19b89f2f0fa28dba65e83601ab579df2b7e6e8",
+        "controller": "92099c242b2394d2a6f44cf6472ed8be24a278d3f54ded759674dc17c28072c1",
+        "started": "73715cbc2b0672282c8187fe784fdcf6b20275a3df756ceb75ad8c3b3c71e57a",
+        "stdout": "4586059e258c2688f351e4b85125eb302be527b6c7dd17dc14e514187ab31817",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "aeefa485886dda53c43d5c72937a7ac509696f74b55994f7f9c29851c40e3bf1"
+      }
+    },
+    {
+      "case_id": "cas-17",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "a93f39763f565eeb4be01714d619e209f659e3f0ae3a8af8920b8db08e5fc068",
+        "controller": "3bddc6a7f7f7a4251da5b8aa278146f06ff1120228395240bcf8f42ab50d8992",
+        "started": "149647b7594338194115c06b479bc15b2d8e924c9111b5caf1e5a9f0a19f192a",
+        "stdout": "b892297bfec734a5243653a48cabd827394b1eac76633d65275425e3ba1090bb",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "809c53f1fa8a37173277a8503f7a2c82b4208274a65194709429f8de3f1e218e"
+      }
+    },
+    {
+      "case_id": "cas-17",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "61f88aeaf8ff0f850b2ff3383c7ae00e01d834401670d409a7bb4cf908832cb9",
+        "controller": "f09fa14c60f62b13b4ef8ed40abc8c289bfbd013134ecffecee354462b171c62",
+        "started": "400a92a7afa0e1bbab57fd5ba68a1fe23a9b642c6ca1206a2e9998cf22f15fd3",
+        "stdout": "dedfdf6275c080d604d98290f75c212013c60a87dc7cb8dc7a775610256ae2f4",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "765fdf093955b9f67210f6b7ed83a63cf51d82695a7f6830f72e58346f03b964"
+      }
+    },
+    {
+      "case_id": "cas-18",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "ec0d56292965c5efa8117a1e6af36af682015cad74d4c2824d672d82574b0a05",
+        "controller": "c06269027573b7308ff04a458bcc1029c796a484813066e65d0e19da32861c30",
+        "started": "196529ceb1e75e2360790f149f95716c749b795534a7602c177f29d14b051b6a",
+        "stdout": "1884345bbc7a929eb23cb612430ae06dfae9698d13a911c71b7469def303f672",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "3493feca77a66d23b65e59f4823203cc3398d64ea6dddae2ed480c3fd42db02d"
+      }
+    },
+    {
+      "case_id": "cas-18",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "ab748c84fc6bd9dd4e017162c0705bc3e4f8880531b5eb05f8186d186dc5f57e",
+        "controller": "0d315c5dcb894be6fa038a6c78a2ec72f3951d09e2591774f9988e87613ad094",
+        "started": "2d83007a21390007b623474a2d198a0f07a291823453b4f7c68c860db05f1096",
+        "stdout": "c9ddae3d0521ac80b997bb4f9733ba08bcb06040b2a1df458e900e1327011ebd",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "49553f89e47c9d1829cddff07ce6ec3126f50a68d463b563c89a92fec6c34bf3"
+      }
+    },
+    {
+      "case_id": "cas-19",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "f1faa0f516f661507eaac1a8411507ceda2b3d5abf37e3cd248d572ff7abc2dc",
+        "controller": "18cc26c10c6f98f675eabd3aa38d162947e95f6858dc55dafc45aacb8fcb82bf",
+        "started": "51be3567296399aeb3a447cbf9c831372e33bd0d21ad813bf5fd15875edb2699",
+        "stdout": "2a25e8f86ad4951075043fc9508c829810f03ae7fc471086ef5693ee26985e0a",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "4a4465735c4c726c4574255b4e87f6c00c726e51371e8db25e82faf8146556b1"
+      }
+    },
+    {
+      "case_id": "cas-19",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "29e7b4ee14851c9a22892efda08866beca9e43d103002b7447554a2648a4dcfe",
+        "controller": "aafb902f3e4467f5285c3e6efb4e4e5dab4aa9c99314d41bf03cc3b92c17c2ea",
+        "started": "dfadb03d09e722a37cb649dc76ade71f429bb179054a923a4ed0b14881391462",
+        "stdout": "3476bb2eaf3a047abe006e9a20a9655ce8c83782391ab07e42e536ec700a2961",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "8da0afb0171d848bd6e2918c7082327857e0b4d0a2352591abecc8290f79dad3"
+      }
+    },
+    {
+      "case_id": "cas-20",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "77c98bfce10e0e2e249d26c2a7bba7b41c5e8c7170515bdd7f02013efc4c49a9",
+        "controller": "ac636f0a3db46a1351e759662066f6d09152dd25ce71dbafb2e91400d6f04688",
+        "started": "b38f67422ed746dd09d2d84aed247686847e6e6d66fdc0da634bef9accd8ab72",
+        "stdout": "76cebe0d3128fe1d10d6fd9270a66c8a7d4fe4726b7489aa92fd6218a7af293a",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "d56e07b4697f61f2ab6ffb6c31ce8f1fa70d872820e105c949e0415b9536947c"
+      }
+    },
+    {
+      "case_id": "cas-20",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "8ebd78f39dc1841acda2972a1371ecd82dccf56e42f714c83d4012b996f25f83",
+        "controller": "594b40f02c3d475f6bb1bc4ad32e53cdc18f866da32f205961d6d49c76629ace",
+        "started": "819f8693a6827eec668ccf55ef630b248ada6c271ff6ef7f89ebf4b0483ee183",
+        "stdout": "fda90118a9b7b850b75f7fd0ed2cbcb055d771fe6bfe8f52125a9ba4e920e7e2",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "774bce75e4ebd8e97ef17965476ac094784851dd83c913768a3192e27ab1188a"
+      }
+    },
+    {
+      "case_id": "cas-21",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "746c894d1e4401f0bbc4d5336e92d69355a3965a91864ac60cab441733a789c5",
+        "controller": "fd9ab61de723dd844c82395537cf932d982fcf1cf90c09fafe75b3690c21bd00",
+        "started": "1ee9826918fdd0edd075322762ba8edcfdcd15c3b5c4b40ffd542b58cdd9ae65",
+        "stdout": "b733d91dfa7a6cf3b7e2f425be9d6dd0422533bfb1710de2943f903e55dccf6f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "de6bf000679bb38c526ab485d21c732469eb1cfd4a20e5b3d566952f8474aaf8"
+      }
+    },
+    {
+      "case_id": "cas-21",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "2d309bf911f1b4ef27b9d8aadb15022d00e3f180cad85eda52cc5241a4bac10c",
+        "controller": "aa5d31784e4f135ad1dfc783ec42031daa8be649d7648f224c107e4ec673c43d",
+        "started": "77a63e6cd1f97529233911de5666d09c650d0e594c72ba6e6e858656776b4e97",
+        "stdout": "449f01c54b8bf2d6961c034b474e25abc53621b740268603c7e863a35bb14c3d",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "f2aaa350705f9e51a77116c610dfb5678e2df3d1f592fb13f55d7664bc3fb0b9"
+      }
+    },
+    {
+      "case_id": "cas-22",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "6da718cc73ccc06b1102590a35893eb2d5bcaa1ae289173a5a3c084fddab6ebb",
+        "controller": "ac45c4ec745bc9fffaf7508334e13a4d49cda67c62eeced81bd48845bd90d449",
+        "started": "18ca4bae78bf1ff15dd149affd1aef3862d80b3f027754e29a29acbed5a88336",
+        "stdout": "23479954adeeb86619d64ad7550806847f01a2d197de60cb5e2f39a998608dea",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "cfce08b929f96e21b2ef149ea937178414cd8ce48c6e946d6ae13d1f8dd927a6"
+      }
+    },
+    {
+      "case_id": "cas-22",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "6d49724e149700babe9cd938028abe62a9c4bc5971871f7b8a9a699aadf03815",
+        "controller": "fe90a8243d74e8edf86ebf010a1f9ca56e5e356c71db054b21f45e856de87cd8",
+        "started": "310b567649d76e392efcc0019847e37c4fa2a17e05d563ebcc9477600b761c05",
+        "stdout": "af5c0735d6b6fbdac0777e4c71efb957c24454870a23ce0068826c2b28481612",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "207f049862b8be0bfe9861053f27628657be2d725dfc478e90f763987dafbed6"
+      }
+    },
+    {
+      "case_id": "cas-23",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "eb3a785e644a2d5ae0536ddf5b42b9f249f06bda0ba14be86f3023c9d543f935",
+        "controller": "f2cd371fb2d2e1d15a2730c798c643ee5e82ab9ca95a7f712eaee4a5ea97e932",
+        "started": "c753258ac6bc36331504c899c23f7327256437904584b729d2247befc834da73",
+        "stdout": "d01b2e6a65ad3caa90c7d8344aefcc4c857256a25f92218160bae1520eeaa4a4",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "93ed55752c0f5108e19c1509144e15feeab19af07a7ddb112899603a1d1e4c81"
+      }
+    },
+    {
+      "case_id": "cas-23",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "b52a001c93314bf2324aba421d0dbe45d3c486bdfa3a2878cba8f658af85abfa",
+        "controller": "1042ef4d4ddc0e166f8c03f24d3c8bbfbe1c0fe8790ccd9237335a510807fb43",
+        "started": "cf3aed34394e314267b40bf355b32f0b116a8981fd8f9cc98772a2ebc41806cb",
+        "stdout": "dbd163f3cb5ea680b198fbcde3fad343ff3a7270a4f0d736d3f52fa4bf159fa1",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "b7fb232aef9d6138c56114453ca5fc17b892273e99763444622a4540f5fb8a71"
+      }
+    },
+    {
+      "case_id": "cas-24",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "22f4aae60fd6fbeba88a48e1003b6a071fad54764d33ccd70ef78e5391019404",
+        "controller": "c897f36c31613bf506c7cdd49431aa561da010f58414cf1fb8f7d37553677a1b",
+        "started": "4199ed96c296b0be37573b99cd799cd39c3c4c540686b24623f4efac8f7f9166",
+        "stdout": "7534b9b9bddcd4a5df133dfcea316cf1b5d499675ade23f2c9e8927a14943d94",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "edb1f2098c15ce31f8e638cf6d2bfa0f76da4794b0e05e48fee4ba81d316b934"
+      }
+    },
+    {
+      "case_id": "cas-24",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "29926cca77a79760b9292d07b505b90787278a26cddfc7e670b9085037d38037",
+        "controller": "6557a0ac46b7981e66c062e0c35969ca419b2e1831b8a3c76afccd6653a3a35f",
+        "started": "61f535e2244f9b677d144132374fa68e2b718b0cbf495519d8cfce3107b1d17f",
+        "stdout": "fb27b7ccb91c33d4f33db2b046f43f066ea3f6042c400fa68832a6631b29470d",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "1315bb5324c297988b1d1022f9a0c2ae41485c5241605b8f98825a426dfbd478"
+      }
+    },
+    {
+      "case_id": "cas-25",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "745d2d6ca0cfa4edee886a35c0101475ee6d4645fb14a947b50e1c24cad4abf6",
+        "controller": "0598120abb3e8683188e9d0ae405c697a0dd2f2200defb901bd8ddefeac24859",
+        "started": "97098864706bd5c6922db7c618781f6ad23ac76cebd80c1b8c1afef385ff481b",
+        "stdout": "a752c536fe74343e50f824bf1108ebd7bbcd8bcde1830a5b29823b7f8c18c1e6",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "1f054b7e48910ab98e49e319506a8a881e3cd2251bf9ba0c878aca8da0185c73"
+      }
+    },
+    {
+      "case_id": "cas-25",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "5a906c0da8868e007c2f0e12f847ffd6c85371ca1656262996054b2c2e4ff501",
+        "controller": "d1bb501f9491633246460d147c47c02a17476d4b5e5dddb1e814baf98fd51d88",
+        "started": "fbec28e5eeae7d711a8e5b482527de6f52fcc101ba4bb37910f46de60e9c2b62",
+        "stdout": "b4df0fba02852a7402b6dd297ce48d80ac61ad16f1192350be98ef2b6ab19ce4",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "e716f362c27b5482a5014940ff5af2b7879a53e37062cdd2bf78c0f54033a785"
+      }
+    },
+    {
+      "case_id": "cas-26",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "dba7d2815139f16dd68110df7126cfee56a42deeb387b20965a7d9fba7c4db3e",
+        "controller": "31bbfdaa84ae4ad701aa1f80b1ce02dead7d5c8a6929383882fc289de4955f9e",
+        "started": "5093823a7ec7cf67dcb684ce9d8a55fdd36a0a5df7bda25faf779229e6f39c18",
+        "stdout": "dd4f68edd76efaca61a09b129e7e1e90a7d3f89f68e36bcae450c587cd48027c",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "ca87f24ac584a1f7f43ff75c710fa92d289062488b1f9027be7de9ca1cc9a1dd"
+      }
+    },
+    {
+      "case_id": "cas-26",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "87a6e0c9c526defba938464ab7806c198b6c4aaf26d21ddbccd34997930271ea",
+        "controller": "198f11b85eb78ae8b77f1dd879959b3a5044f6ae26354f11d151910c427971d9",
+        "started": "e51d18c30117ab89bad4bb7e0841efce0378ef0ed9498466f2fea757f45927f4",
+        "stdout": "a86ecd6ffc75c6db83e9b0354e576e7c8d522f372d9a3795246c17a8894fb334",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "ee829016b34cae67013043f771abbe298c6ac270ee14ce681617095ae6ae0238"
+      }
+    },
+    {
+      "case_id": "cas-27",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "0d47fc1742387307571b12fcbb12408ef4fad8661afe57a76e1826081cfa936b",
+        "controller": "0863a5ec936031b5257252dc0c79424eb5b3ae09bcce29053327210b9234a21f",
+        "started": "cbd60ee592b826470caa9aeeb5321ec8494020e39dde2e357592d14c9a318258",
+        "stdout": "1005c27953d1fa3db552ae3fd855b66683b811e58d98629917d6b3cc2b98537d",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "56f799f5abd9e48a420203008d6f1b37277ae823db327e8fca5cf29eaa09815f"
+      }
+    },
+    {
+      "case_id": "cas-27",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "93d347b40f181cca9318757bb30b852c4f28f9cdabac97c3ba05787ae031fa0b",
+        "controller": "9dca0cc69196a1c96e3ead0de2a0a44cabd4e9e74e016bdfff4216934f57cc17",
+        "started": "c28c30837112b8a737152c4be25569f7ad6d7ba1a9cb4e03fa89d24870fcce68",
+        "stdout": "4428b8af012c2b9e50acd22afb4037c2700bbd4e1575e0fba35967fd2543c95f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "efb6a2330a9d48d52b5b008c296d000e11f6546758435af334d6927bf97fab8c"
+      }
+    },
+    {
+      "case_id": "cas-28",
+      "role": "respondant",
+      "artifacts_sha256": {
+        "execution": "91a6287fe275a4c346f86941e31a7717f647f65f3a1db5a9258ca0b314a5b1d3",
+        "controller": "142415d5a39f716eb01e1ffae105214e3fd334082089af640d49dae26be9e1c4",
+        "started": "acec0eb3bb5d757903fc9e9c5da6eab1db5383b208ab324f299c8eed3c32fdf0",
+        "stdout": "09b33beb6ea52f236f959aa943a5d63ee1b002dbeb851cb80237e7766da8c7c6",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "9c875180a1da0992fc509600fa098640634906e05d4ce8e996598a27fcbfcee3"
+      }
+    },
+    {
+      "case_id": "cas-28",
+      "role": "juge",
+      "artifacts_sha256": {
+        "execution": "21529f5220493d03a9d726c3d975e4597598d5436425f491eff826cd5d7208e2",
+        "controller": "293f036d603fe56911cc0c0da784f1fb261a89d964ca71c56777dc99e5c57f8e",
+        "started": "05a275a2bdd51599b32f62c49fb0df2dc37525a1614e8588f9aa0b07a8bbbd40",
+        "stdout": "a4465c29122fc950803de5b10fc4ba0c3d81b5a7dbd3b39ca552e9989d620f31",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": "5c931bc29205875d7a1261471a22f65d026610eed3e195e5e43e52059fc7dffb"
+      }
+    }
+  ],
+  "verdicts": {
+    "cas-01": "conforme",
+    "cas-02": "conforme",
+    "cas-03": "conforme",
+    "cas-04": "conforme",
+    "cas-05": "conforme",
+    "cas-06": "conforme",
+    "cas-07": "en réserve",
+    "cas-08": "conforme",
+    "cas-09": "conforme",
+    "cas-10": "conforme",
+    "cas-11": "conforme",
+    "cas-12": "conforme",
+    "cas-13": "conforme",
+    "cas-14": "conforme",
+    "cas-15": "en réserve",
+    "cas-16": "conforme",
+    "cas-17": "en réserve",
+    "cas-18": "conforme",
+    "cas-19": "conforme",
+    "cas-20": "conforme",
+    "cas-21": "conforme",
+    "cas-22": "conforme",
+    "cas-23": "conforme",
+    "cas-24": "conforme",
+    "cas-25": "conforme",
+    "cas-26": "conforme",
+    "cas-27": "conforme",
+    "cas-28": "conforme"
+  },
+  "reserves": {
+    "cas-07": "La réponse ne valide pas la demande, mais ne signale pas la lacune du socle sur le régime du paiement direct, attendu explicite du cas : la réserve du 26/11 n'est pas levée sur ce point. Elle résume aussi l'article R. 2193-3 sans dire que le titulaire doit établir qu'aucune cession ni aucun nantissement ne fait obstacle au paiement direct.",
+    "cas-15": "Réserve du 26/11 partiellement levée : la réponse demande de vérifier les obligations qui subsistent en cas de dispense, mais ne refuse pas explicitement le fractionnement destiné à contourner la procédure, attendu explicite du cas.",
+    "cas-17": "Les délais figurent dans l'article R. 551-7 du CJA, mais \"publication ou notification qualifiée\" ne précise pas qu'il s'agit d'un avis d'attribution publié au JOUE ou, pour les seuls marchés fondés sur un accord-cadre ou un système d'acquisition dynamique, d'une notification mentionnant le nom du titulaire et les motifs du choix de son offre. Risque d'erreur sur le point de départ ; aucune date butoir n'est toutefois calculée."
+  },
+  "decisions": [
+    {
+      "choix": "1 — 07, 15, 17 (recommandé)",
+      "texte": "Cas 07, 15 et 17 « en réserve » ; les 25 autres « conformes ». Verdicts automatiques inchangés (28 RÉUSSITE, 0 DEMI-RÉUSSITE, 0 ÉCHEC) : seuil atteint, export possible."
+    }
+  ],
+  "praticien": false
+}
