@@ -1,7 +1,11 @@
 name: Validation du plugin
 
 on:
+  # Une branche est contrôlée par sa PR : sans cette limite, chaque commit de PR passait deux fois.
   push:
+    branches: [main]
+    # Une étiquette distribuée reste contrôlée à sa publication.
+    tags: ['**']
   pull_request:
 
 # Jeton en lecture seule : aucune étape ne pousse, ne commente ni ne publie.
