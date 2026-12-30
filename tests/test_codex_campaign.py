@@ -106,6 +106,73 @@ class CodexCampaignTests(unittest.TestCase):
             self.assertEqual(campaign.read_command_paths(command+suffix),[])
         self.assertEqual(campaign.read_command_paths(command.replace('/references/','/../../')),[])
 
+    def test_erroraction_stop_exact_tolere_sans_elargir_la_lecture(self):
+        entree = ".agents/skills/dcp-fpt/SKILL.md"
+        reference = ".agents/skills/dcp-fpt/references/references-verifiees.md"
+        lire = lambda path: f"Get-Content -LiteralPath '{path}' -Encoding utf8 -ErrorAction Stop"
+        self.assertEqual(campaign.read_command_paths(lire(reference)), [reference])
+        self.assertEqual(campaign.read_command_paths(lire(reference) + " | Select-Object -First 65"), [reference])
+        self.assertEqual(campaign.read_chunk(lire(entree) + " | Select-Object -Skip 0 -First 9"),
+                         {"path": entree, "start": 0, "count": 9})
+        base = f"Get-Content -LiteralPath '{reference}'"
+        for text in (lire(reference) + "; Write-Output secret", lire(reference) + " -Tail 1",
+                     base + " -Encoding utf8 -ErrorAction SilentlyContinue",
+                     base + " -ErrorAction Stop", base + " -Encoding utf8 -EA Stop",
+                     lire(reference) + " -ErrorAction Stop", lire(".agents/skills/../../secret")):
+            with self.subTest(commande=text):
+                self.assertEqual(campaign.read_command_paths(text), [])
+
+    def test_erroraction_stop_dans_le_flux_complet_memes_verdicts(self):
+        """Témoin synthétique du refus du 30 décembre : sanitize puis failures, contenu figé."""
+        cas = next(c for c in campaign.load_cycle_cases(campaign.ROOT, "scripts/cas-plugin-cycle-v4.json")
+                   if c["id"] == "plugin-violation-donnees")
+        entrees = [f".agents/skills/{nom}/SKILL.md" for nom in cas["activation_sequence"]]
+        reference = ".agents/skills/dpo-ct/references/analyse-situation.md"
+        texte = (campaign.ROOT / "skills/dpo-ct/references/analyse-situation.md").read_text(encoding="utf-8")
+        nominale = f"Get-Content -LiteralPath '{reference}' -Encoding utf8"
+
+        def cellule(identite, item):
+            exec_ = {"id": "exec-" + identite, "type": "tool_call", "tool": "exec"}
+            return [{"type": "item.started", "item": exec_}, {"type": "item.started", "item": {**item, "id": identite}},
+                    {"type": "item.completed", "item": {**item, "id": identite}}, {"type": "item.completed", "item": exec_}]
+
+        def lecture(identite, commande, sortie):
+            return cellule(identite, {"type": "command_execution", "command": commande,
+                                      "aggregated_output": sortie, "status": "completed", "exit_code": 0})
+
+        def trace(commande_reference, *, tronquer=None, inachevee=False, autre=None):
+            evenements = []
+            for i, c in enumerate(c for e in entrees for c in campaign.entry_chunks(e)):
+                commande = f"Get-Content -LiteralPath '{c['path']}' -Encoding utf8 | Select-Object -Skip {c['start']} -First {c['count']}"
+                evenements += lecture(f"e{i}", commande, "Extrait" if tronquer == "entree" and i == 0 else c["content"])
+            lue = lecture("r", commande_reference, "Extrait" if tronquer == "reference" else texte)
+            evenements += [e for e in lue if not (inachevee and e["type"] == "item.completed"
+                                                  and e["item"]["type"] == "command_execution")]
+            if autre:
+                evenements += lecture("h", autre, "x")
+            evenements += cellule("m", {"type": "mcp_tool_call", "server": "droit-francais", "tool": "search",
+                                        "status": "completed", "result": {"content": []}, "error": None, "arguments": {}})
+            page = "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+            evenements += cellule("w", {"type": "web_search", "status": "completed",
+                                        "action": {"type": "open_page", "url": page}, "results": [{"url": page}]})
+            evenements += [{"type": "item.completed", "item": {"id": "f", "type": "agent_message", "text": "Réponse factice."}},
+                           {"type": "turn.completed", "usage": {}}]
+            clean = campaign.sanitize(evenements, chronology=True)
+            return clean, campaign.failures(clean, cas, 0, campaign.PROFILE)
+
+        for commande in (nominale, nominale + " -ErrorAction Stop"):
+            with self.subTest(commande=commande):
+                clean, echecs = trace(commande)
+                self.assertEqual(echecs, [])
+                self.assertEqual([e["complete_content_verified"] for e in clean
+                                  if e["type"] == "native_read" and e["paths"] == [reference]], [[reference]])
+                clean, _ = trace(commande, tronquer="reference")
+                self.assertEqual([e["complete_content_verified"] for e in clean
+                                  if e["type"] == "native_read" and e["paths"] == [reference]], [[]])
+                self.assertIn("native_entry_content_unverified", trace(commande, tronquer="entree")[1])
+                self.assertNotEqual(trace(commande, inachevee=True)[1], [])
+                self.assertIn("unexpected_command", trace(commande, autre="Get-ChildItem .agents")[1])
+
     def test_preuves_exportees_rattachees_aux_cas_et_runtime(self):
         root = campaign.ROOT
         folder = root / "tests/evidence/2026-10-07-codex-natif"

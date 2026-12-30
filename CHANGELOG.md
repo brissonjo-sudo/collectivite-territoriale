@@ -74,6 +74,8 @@ catalogues restent sur la 1.5.4 publiée. Serveur MCP inchangé.
   fermée à la place de la 0044, jamais fermée. Le runtime change : cycle complet (campagne
   18 cas, relecture, H2, smoke, H3). La preuve 1.5.4 n'est pas réutilisée ; la barrière de
   release reste rouge jusqu'au H3. Le H1 précédent (`185167c`) n'a pas été mesuré.
+- Lecture de campagne : la suite exacte `-ErrorAction Stop` après `-Encoding utf8` est tolérée,
+  après le refus d'une sonde sur une lecture autorisée (ADR 0047, amendement du 30 décembre 2026).
 - **Non couverts** : les six contrôles de comportement demandés (cinq par la seconde
   relecture amont, un avec dirfi-fpt 1.1.0) : objets connectés sans surveillance, attribution indirecte d'un appareil, STOP en
   premier sur une demande mixte, activation réelle de `dpo-ct` sur un enregistrement de

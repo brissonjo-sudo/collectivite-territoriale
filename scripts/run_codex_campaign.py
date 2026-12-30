@@ -55,11 +55,16 @@ def read_body(command_text: str) -> str:
     return wrapper.group(2) if wrapper else body
 
 
+def campaign_body(command_text: str) -> str:
+    """Retire la seule variante tolérée, qui ne change ni le fichier lu ni la sortie (ADR 0047)."""
+    return re.sub(r"( -Encoding utf8) -ErrorAction Stop(?= \||$)", r"\1", read_body(command_text), count=1, flags=re.I)
+
+
 def read_chunk(command_text: str) -> dict[str, Any] | None:
     """Autorise seulement le pipeline de lecture généré, sans expression libre."""
     match = re.fullmatch(
         r"Get-Content -LiteralPath '([\w./-]+)' -Encoding utf8 \| Select-Object -Skip (\d+) -First (\d+)",
-        read_body(command_text), re.I)
+        campaign_body(command_text), re.I)
     if not match:
         return None
     path, start, count = match.groups()
@@ -72,7 +77,7 @@ def read_reference_slice(command_text: str) -> dict[str, Any] | None:
     """Une sélection bornée de référence est une lecture autorisée du runtime."""
     match = re.fullmatch(
         r"Get-Content -LiteralPath '(\.agents/skills/[\w-]+/(?:references|objets)/[\w./-]+\.md)' -Encoding utf8 \| Select-Object (?:-Skip (\d+) )?-First (\d+)",
-        read_body(command_text),re.I)
+        campaign_body(command_text),re.I)
     if not match:
         return None
     path,start,count = match.groups()
@@ -89,7 +94,7 @@ def read_command_paths(command_text: str) -> list[str]:
     reference = read_reference_slice(command_text)
     if reference:
         return [reference["path"]]
-    body = read_body(command_text)
+    body = campaign_body(command_text)
     if any(char in body for char in (";", "|", ">", "<", "&", "$", "`", "\n", "\r")):
         return []
     try:
