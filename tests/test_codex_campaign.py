@@ -106,6 +106,22 @@ class CodexCampaignTests(unittest.TestCase):
             self.assertEqual(campaign.read_command_paths(command+suffix),[])
         self.assertEqual(campaign.read_command_paths(command.replace('/references/','/../../')),[])
 
+    def test_erroraction_stop_exact_tolere_sans_elargir_la_lecture(self):
+        entree = ".agents/skills/dcp-fpt/SKILL.md"
+        reference = ".agents/skills/dcp-fpt/references/references-verifiees.md"
+        lire = lambda path: f"Get-Content -LiteralPath '{path}' -Encoding utf8 -ErrorAction Stop"
+        self.assertEqual(campaign.read_command_paths(lire(reference)), [reference])
+        self.assertEqual(campaign.read_command_paths(lire(reference) + " | Select-Object -First 65"), [reference])
+        self.assertEqual(campaign.read_chunk(lire(entree) + " | Select-Object -Skip 0 -First 9"),
+                         {"path": entree, "start": 0, "count": 9})
+        base = f"Get-Content -LiteralPath '{reference}'"
+        for text in (lire(reference) + "; Write-Output secret", lire(reference) + " -Tail 1",
+                     base + " -Encoding utf8 -ErrorAction SilentlyContinue",
+                     base + " -ErrorAction Stop", base + " -Encoding utf8 -EA Stop",
+                     lire(reference) + " -ErrorAction Stop", lire(".agents/skills/../../secret")):
+            with self.subTest(commande=text):
+                self.assertEqual(campaign.read_command_paths(text), [])
+
     def test_preuves_exportees_rattachees_aux_cas_et_runtime(self):
         root = campaign.ROOT
         folder = root / "tests/evidence/2026-10-07-codex-natif"

@@ -266,6 +266,16 @@ réelle n'a montré la forme de ces actions groupées.
 
 Contre-épreuves : `tests/test_code_mode_events.py`.
 
+## Amendement du 30 décembre 2026 : `-ErrorAction Stop` toléré
+
+La sonde du 30 décembre sur `e1c27b8` a été refusée pour une commande sur 30 : la lecture d'une
+référence autorisée, suivie de `-ErrorAction Stop`, sortie identique au fichier figé. La campagne
+s'arrête au premier échec. Le lecteur de la campagne retire cette seule suite, placée juste après
+`-Encoding utf8`, avant d'appliquer les mêmes contrôles de chemin, de forme et de contenu. Toute
+autre valeur, position, abréviation ou répétition reste refusée. La consigne donnée au modèle ne
+change pas. Le contrat de lecture du smoke (ADR 0014) n'est pas modifié. La modification crée un
+nouveau H1 ; la sonde du 30 décembre ne vaut pas pour lui.
+
 ## Points ouverts pour Jo
 
 - **Compatibilité de la 0.179.0** : une session réelle préalable, à autoriser, avant de
