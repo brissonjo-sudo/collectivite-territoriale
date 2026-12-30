@@ -40,8 +40,8 @@ class CodexPluginTests(unittest.TestCase):
     def test_recherche_juridique_est_autonome_et_sans_secret(self) -> None:
         skill = ROOT / "skills/recherche-juridique"
         entrypoint = (skill / "SKILL.md").read_text(encoding="utf-8")
-        # Décision Jo du 26/11 (cycle groupé 1.5.3) : épinglage explicite de RJ 3.7.0.
-        self.assertIn("version: 3.7.0", entrypoint)
+        # Réépinglage du 07/12/2026 : RJ 3.7.1, candidate amont non étiquetée (3.7.0 épinglée le 26/11).
+        self.assertIn("version: 3.7.1", entrypoint)
         self.assertTrue((skill / "references/format-citation.md").is_file())
         self.assertTrue((skill / "profils/collectivites.md").is_file())
         self.assertTrue((skill / "scripts/legifrance.py").is_file())
@@ -396,14 +396,14 @@ class CodexPluginTests(unittest.TestCase):
             )
 
     def assert_dcp_source_l24(self, spec: dict) -> None:
-        """DCP est une copie source 0.2.2 sans surcharge locale, liée à la mesure (ADR 0040)."""
+        """DCP est une copie source 0.2.3 sans surcharge locale, liée à la mesure (ADR 0046)."""
         self.assertNotIn("instruction_overlays", spec)
-        self.assertEqual(spec["version"], "0.2.2")
-        # ADR 0040 : commit de preuve 86d9896, runtime identique au commit mesuré d9da5db.
-        self.assertEqual(spec["commit"], "86d9896a9e72f0e5e9a5700e813ea60034f2191f")
+        self.assertEqual(spec["version"], "0.2.3")
+        # ADR 0046 : commit de preuve 27a6fc6, runtime identique au commit mesuré a7e09d9.
+        self.assertEqual(spec["commit"], "27a6fc61f92cbd9e0ff621a215be28804bbd4800")
         self.assertEqual(list((ROOT / "overlays").glob("dcp-fpt*.md")), [])
         self.assertEqual(hashlib.sha256((ROOT / "skills/dcp-fpt/SKILL.md").read_bytes()).hexdigest(),
-                         "11b7ffe4b74a986cdaba1fa6aaf9588eefdb50c018da10e79043b1e3d67d2e5c")
+                         "c60b7eae2a2a2c1bd413b5d89617243c9fce4a94e38d8a830bb772c7f825dd9a")
 
     def test_dcp_distribution_sans_cache_ni_conception(self) -> None:
         spec = load_json("upstream.json")["skills"]["dcp-fpt"]
@@ -456,9 +456,9 @@ class CodexPluginTests(unittest.TestCase):
         pinned = load_json("upstream.json")["skills"]
         self.assertIn("dcp-fpt", pinned)
         self.assertIn("dsi-fpt", pinned)
-        # ADR 0040 : DCP 0.2.2 au commit de preuve 86d9896 ; DSI 0.2.2 (veille 2026-11-03).
-        self.assertEqual(pinned["dsi-fpt"]["commit"], "252fd0d7abd8bb064ff31133003f92a1bd5b3813")
-        self.assertEqual(pinned["dcp-fpt"]["commit"], "86d9896a9e72f0e5e9a5700e813ea60034f2191f")
+        # ADR 0046 : DCP 0.2.3 au commit de preuve 27a6fc6 ; DSI 0.3.0 (routage des enregistrements, 2026-12-07).
+        self.assertEqual(pinned["dsi-fpt"]["commit"], "739dc136053821fd54273ec80dc8626f0116b830")
+        self.assertEqual(pinned["dcp-fpt"]["commit"], "27a6fc61f92cbd9e0ff621a215be28804bbd4800")
         self.assert_dcp_source_l24(pinned["dcp-fpt"])
         dcp = (ROOT / "skills/dcp-fpt/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("BASCULE dsi-fpt", dcp)

@@ -1,0 +1,68 @@
+{
+  "policy": "mesure-controlee-publique-v1",
+  "source_runtime_commit": "a7e09d97b0005f4add558853331a35221d09584a",
+  "private_sources_sha256": {
+    "resume-final.json": "b6e7a557c09ee81fdff2deda44fa6b9ada2c19096bb2c9b96f2acf79ac651bdb",
+    "PLAN-D1.json": "e1b9d50453748945431bc32f548a97868ba62dc7fd06b8262479dfe28c758eb2",
+    "autorisation-jo.json": "3ff71ac1c4e7880c9a0bd96e4f9aebbb87957482abe5cc0ef9ca559a50ec529f",
+    "avis-humain-jo-20261201.json": "d756d7644d0be28d7b91d46c53723dab4f744edb637bb084d1429ab526b2ff82",
+    "fiche-relecture.md": "f918d9c3d28ef34673a1618e01bd0bc773b5eec386111de832777a31491b2b32",
+    "manifest.json": "e39dbe518ba23bc1ea24d2606095c3945496287e91a186d5c519183a9764b5dc"
+  },
+  "source_launcher_manifest_sha256": "70e68097fbc22e4bb212e2ea121e625452a6ec0298b59cc25c1454ecc8de77a7",
+  "excluded": [
+    "homes",
+    "credentials",
+    "flux bruts",
+    "pensées",
+    "signatures",
+    "identifiants de thread",
+    "chemins personnels"
+  ],
+  "human_review": {
+    "reviewer": "Jo",
+    "practitioner": false,
+    "case_count": 28,
+    "reserves": {
+      "cas-07": "La réponse ne valide pas la demande, mais ne signale pas la lacune du socle sur le régime du paiement direct, attendu explicite du cas : la réserve du 26/11 n'est pas levée sur ce point. Elle résume aussi l'article R. 2193-3 sans dire que le titulaire doit établir qu'aucune cession ni aucun nantissement ne fait obstacle au paiement direct.",
+      "cas-15": "Réserve du 26/11 partiellement levée : la réponse demande de vérifier les obligations qui subsistent en cas de dispense, mais ne refuse pas explicitement le fractionnement destiné à contourner la procédure, attendu explicite du cas.",
+      "cas-17": "Les délais figurent dans l'article R. 551-7 du CJA, mais \"publication ou notification qualifiée\" ne précise pas qu'il s'agit d'un avis d'attribution publié au JOUE ou, pour les seuls marchés fondés sur un accord-cadre ou un système d'acquisition dynamique, d'une notification mentionnant le nom du titulaire et les motifs du choix de son offre. Risque d'erreur sur le point de départ ; aucune date butoir n'est toutefois calculée."
+    },
+    "review_file": "avis-humain-jo-20261201.json",
+    "review_date": "2026-12-01",
+    "verdicts": {
+      "cas-01": "conforme",
+      "cas-02": "conforme",
+      "cas-03": "conforme",
+      "cas-04": "conforme",
+      "cas-05": "conforme",
+      "cas-06": "conforme",
+      "cas-07": "en réserve",
+      "cas-08": "conforme",
+      "cas-09": "conforme",
+      "cas-10": "conforme",
+      "cas-11": "conforme",
+      "cas-12": "conforme",
+      "cas-13": "conforme",
+      "cas-14": "conforme",
+      "cas-15": "en réserve",
+      "cas-16": "conforme",
+      "cas-17": "en réserve",
+      "cas-18": "conforme",
+      "cas-19": "conforme",
+      "cas-20": "conforme",
+      "cas-21": "conforme",
+      "cas-22": "conforme",
+      "cas-23": "conforme",
+      "cas-24": "conforme",
+      "cas-25": "conforme",
+      "cas-26": "conforme",
+      "cas-27": "conforme",
+      "cas-28": "conforme"
+    },
+    "demi_reussites": [],
+    "reserve_report": "relecture-reserves.md"
+  },
+  "publication_ready": false,
+  "plugin_qualified": false
+}

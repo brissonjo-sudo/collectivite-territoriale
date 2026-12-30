@@ -1,0 +1,22 @@
+{
+  "adr": "docs/adr/0047-mesure-1-5-5-cli-0179-gpt-6-2-sol.md",
+  "measurement_commit": null,
+  "case_contract_sha256": "be70f64b4650a72c15a33e477c81f84c61c602ceb22ad23cc1783c3412888f24",
+  "campaign_cli": {
+    "version": "codex-cli 0.179.0",
+    "sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "companions_sha256": {
+      "codex-code-mode-host.exe": "99dda69333934211bbe36af14bd281dfd9627f82926bb383dd48d40758217cfa",
+      "codex-command-runner.exe": "3ad337c73777210c366cb95898b62e95bcc131fb37025088b1780d9ec71f6eb4",
+      "codex-windows-sandbox-setup.exe": "234e98f05228836f1702e1fa0046f1a30d5222ad20ebda6f76b3ed76d18b5040"
+    }
+  },
+  "source_files_sha256": {
+    "scripts/cli_toolchains.py": null,
+    "scripts/measurement-cli.json": null
+  },
+  "target_files_sha256": {
+    "scripts/cli_toolchains.py": null,
+    "scripts/measurement-cli.json": null
+  }
+}

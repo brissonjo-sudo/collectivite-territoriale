@@ -9,7 +9,7 @@ techniques attendues côté conformité, habilitations, traçabilité, sécurit�
 dès la conception et par défaut, prévention des violations.
 
 **Exclut** : la **mise en œuvre technique** (architecture, PSSI, choix
-d'outils, paramétrage) → skill `dsi-fpt` — cette branche fixe les
+d'outils, paramétrage) → **BASCULE vers le skill `dsi-fpt`** (disponibilité à indiquer ; si absent : limite signalée, fond non traité) — cette branche fixe les
 **exigences** de conformité, pas les solutions techniques ; la gestion d'une
 violation avérée → `violations.md` ; les clauses de sécurité contractuelles
 et la chaîne de sous-traitance → `sous-traitance-transferts.md` ; le fond
@@ -34,16 +34,17 @@ des référentiels ANSSI → doctrine d'appui seulement
    existant sécurité, acteurs (DSI, RSSI, prestataires).
 3. **Décision** : évaluer le risque pour les personnes → confronter aux
    mesures socles (doctrine CNIL datée) → identifier les écarts → formuler
-   les **exigences** (pas les solutions) → répartir : le DPO exige et
-   contrôle, la DSI met en œuvre.
-4. **Vérification** : matrice §2.2 du `SKILL.md` — art. 32, référentiels
+   les **exigences** (pas les solutions) → répartir les rôles (§5.5) ;
+   mise en œuvre technique → **BASCULE vers `dsi-fpt`** (disponibilité à indiquer ; si absent : limite signalée, fond non traité).
+4. **Vérification** : matrice §2.2 du `SKILL.md` — art. 32 RGPD (à
+   confirmer en version consolidée), référentiels
    CNIL/ANSSI, obligations sectorielles : socle-sources.
 5. **Livrable** : avis DPO (§10) ; projet nouveau à risque → `aipd.md`.
 
 ## 4. Variables à lever
 
-- **Régime applicable** : RGPD ou Police-Justice (STOP RÉGIME, `SKILL.md`
-  §5.2.b) — les exigences de journalisation diffèrent notamment.
+- **Régime applicable** : RGPD ou Police-Justice (STOP RÉGIME, `SKILL.md` §5.2.b). Exigences de journalisation et de sécurité du titre III de la loi 78-17 — art. 101 (LEGIARTI000037817668) et art. 99 (LEGIARTI000037817663).
+  > Sortie sans texte reçu : « Point à vérifier — exigences de journalisation et de sécurité du titre III de la loi 78-17 — loi 78-17, art. 101 (LEGIARTI000037817668) (⚠️ non vérifié) et art. 99 (LEGIARTI000037817663) (⚠️ non vérifié) ».
 - **Responsable de traitement** et opérateur technique (DSI interne, EPCI
   mutualisé, prestataire → `sous-traitance-transferts.md`).
 - **Données** : catégories, données sensibles, NIR, données pénales ?
@@ -53,81 +54,91 @@ des référentiels ANSSI → doctrine d'appui seulement
   sensibilisation — état réel, pas déclaré.
 - **Obligations sectorielles** : téléservice (RGS — à vérifier), santé,
   social ?
+- **Outil hébergé ou intégrant de l'IA** : quels documents et données sont
+  ingérés, sont-ils tous utiles à la mission ? L'outil peut-il montrer à un
+  agent un document qu'il ne peut pas ouvrir lui-même ? Que gardent les
+  journaux (requêtes, réponses), combien de temps, pour qui ? Une
+  rectification ou un effacement atteint-il les copies et les index ?
 
 ## 5. Règles métier
 
 ### 5.1 Proportionnalité au risque pour les personnes
 
-- Évalue la sécurité au regard du **risque pour les droits et libertés des
-  personnes concernées**, pas seulement du risque pour le SI ou la
-  collectivité. Un fichier modeste en volume mais sensible (action sociale,
-  santé scolaire) exige un niveau élevé.
-- Croise vraisemblance et gravité des impacts (accès illégitime,
-  modification, disparition des données) : c'est la grille qui fonde
-  l'exigence, et celle que la CNIL applique.
-- L'art. 32 impose une **obligation de moyens renforcée et documentée** :
-  état de l'art, coûts, nature du traitement — l'arbitrage se justifie par
-  écrit (accountability).
+- **Critère d'évaluation du niveau de sécurité** — RGPD, art. 32.1.
+  > Sortie sans texte reçu : « Point à vérifier — critère d'évaluation du niveau de sécurité (risque pour les personnes) — RGPD, art. 32.1 ».
+- **Grille d'évaluation du risque et pratique de contrôle de la CNIL** — RGPD, art. 32.1 ; doctrine CNIL (guide sécurité), version à dater.
+  > Sortie sans texte reçu : « Point à vérifier — grille vraisemblance × gravité et pratique de contrôle de la CNIL — RGPD, art. 32.1 ; doctrine CNIL (guide sécurité), version à dater ».
+- **Contenu des exigences de sécurité du traitement** — RGPD, art. 32.1 a à d.
+  > Sortie sans texte reçu : « Point à vérifier — contenu des exigences de sécurité du traitement — RGPD, art. 32.1 a à d ».
+- **Nature de l'obligation de sécurité** — RGPD, art. 32.1 ; qualification doctrinale → **BASCULE vers `recherche-juridique`** (disponibilité à indiquer ; si absent : limite signalée, fond non traité).
+  > Sortie sans texte reçu : « Point à vérifier — nature de l'obligation de sécurité (qualification) — qualification doctrinale, à rechercher en session ; RGPD, art. 32.1 ».
 
 ### 5.2 Référentiels d'appui
 
-- **Guide sécurité CNIL** : référence pivot des attentes de conformité —
-  **dater la version** citée, vérifier s'il en existe une plus récente.
-- **Référentiels ANSSI** (hygiène informatique, guides sectoriels) : appui
-  technique, jamais suffisant seul pour fonder une affirmation normative.
-- **Obligations sectorielles** : téléservices soumis au **RGS** (champ et
-  version à vérifier) ; exigences propres aux téléservices →
-  `secteur-collectivites.md`.
+- **Guide sécurité CNIL** — version à dater et à confirmer sur cnil.fr.
+  > Sortie sans texte reçu : « Point à vérifier — valeur et version du guide sécurité de la CNIL — guide sécurité CNIL, à dater et confirmer sur cnil.fr ».
+- **Référentiels ANSSI** (hygiène informatique, guides sectoriels) — valeur pour fonder une affirmation normative.
+  > Sortie sans texte reçu : « Point à vérifier — valeur des référentiels ANSSI pour fonder une affirmation normative — référentiels ANSSI (version à dater) ».
+- **Guide ANSSI sur l'IA générative reliée à un corpus documentaire** (ANSSI-PA-119) — données ingérées, droits d'accès, journaux, conservation ; mesures techniques → **BASCULE vers `dsi-fpt`** (disponibilité à indiquer ; si absent : limite signalée, fond non traité).
+  > Sortie sans texte reçu : « Point à vérifier — recommandations de sécurité pour une IA générative reliée à un corpus documentaire (données ingérées, droits d'accès, journaux, conservation) et leur valeur — ANSSI-PA-119, version à dater ».
+  - **Guide reçu en session** : **citer entre guillemets**, avec l'identifiant de la recommandation, les phrases **entières** du guide qui répondent à la question, chacune **une seule fois**, sans les reformuler, et dire que la sélection n'est pas complète. Le statut du guide se dit par la **seule citation** de son avertissement, quand il est reçu, sans le résumer ni le redire autrement. Quand la condition d'une phrase est posée par une phrase précédente, citer les deux. Un résumé, une réponse courte ou une liste finale y renvoient par le seul identifiant, sans en redonner le contenu.
+  - Une recommandation du guide n'est **jamais** reprise comme une « exigence », une obligation ou un état acquis. Ce que le DPO en tire pour le projet, moment d'agir compris, se dit à part et en son nom (« Je recommande… »), sans l'attribuer au guide.
+- **Obligations sectorielles (RGS)** — applicabilité aux téléservices ; exigences propres aux téléservices → `secteur-collectivites.md`.
+  > Sortie sans texte reçu : « Point à vérifier — applicabilité du RGS aux téléservices — RGS, champ et version à vérifier ».
 
 ### 5.3 Mesures socles attendues en contrôle
 
-Présente ces mesures comme la **doctrine CNIL datée** (guide sécurité,
-version à préciser), pas comme une liste réglementaire figée :
+Mesures socles attendues en contrôle — guide sécurité CNIL (version à préciser) :
 
-- **Authentification** : comptes individuels, mots de passe robustes
-  (valeurs chiffrées : recommandation CNIL en vigueur, jamais de mémoire),
-  authentification renforcée pour les accès sensibles ou distants.
-- **Habilitations par profil** : droits alignés sur les missions, pas sur le
-  statut hiérarchique.
-- **Journalisation** des accès et des opérations, proportionnée.
-- **Chiffrement des postes nomades** et supports mobiles.
-- **Sauvegardes** testées, dont une déconnectée.
-- **Sensibilisation** régulière des agents et élus, documentée.
-- Ajoute le **papier** : armoires fermant à clé, circuits de parapheurs,
-  destruction sécurisée — le RGPD couvre les fichiers papier structurés.
+- **Authentification**
+- **Habilitations par profil**
+- **Journalisation** des accès et des opérations
+- **Chiffrement des postes nomades** et supports mobiles
+- **Sauvegardes**
+- **Sensibilisation** des agents et élus
+- **Papier**
+  > Sortie sans texte reçu : « Point à vérifier — mesures socles attendues en contrôle (nature et contenu) — guide sécurité CNIL, version à dater ».
+  >
+  > Sortie sans texte reçu : « Point à vérifier — application du RGPD aux fichiers papier structurés — RGPD, champ d'application matériel — article à lire en session ».
 
 ### 5.4 Habilitations et traçabilité
 
-- Applique le **besoin d'en connaître** : nul n'accède à des données parce
-  que sa fonction est élevée, mais parce que sa mission l'exige — y compris
-  la hiérarchie et les élus.
-- Impose une **revue périodique** des habilitations ; documente-la.
-- **Départs et mobilités d'agents** : désactivation des comptes sans
-  délai ; intègre ce point au circuit RH (fond statutaire → `drh-fpt`).
-- **Traçabilité des accès aux données sensibles** (social, santé, pénal) :
-  journalisation exploitable et contrôlée, pas seulement activée. Durées de
-  conservation des journaux : recommandation CNIL en vigueur, à dater.
+- Applique le **besoin d'en connaître** et la **revue périodique** des habilitations — RGPD, art. 32.1 ; guide sécurité CNIL, version à dater.
+  > Sortie sans texte reçu : « Point à vérifier — besoin d'en connaître et revue périodique des habilitations — RGPD, art. 32.1 ; guide sécurité CNIL, version à dater ».
+- **Départs et mobilités d'agents** — circuit RH (fond statutaire → **BASCULE vers `drh-fpt`** (disponibilité à indiquer ; si absent : limite signalée, fond non traité)).
+  > Sortie sans texte reçu : « Point à vérifier — traitement des comptes lors des départs et mobilités d'agents — guide sécurité CNIL, version à dater ».
+- **Traçabilité des accès aux données sensibles** (social, santé, pénal) — durées de conservation des journaux.
+  > Sortie sans texte reçu : « Point à vérifier — traçabilité des accès aux données sensibles et durées de conservation des journaux — guide sécurité CNIL et recommandation CNIL sur la journalisation, à dater ».
 
-### 5.5 Rôles : le DPO exige, la DSI met en œuvre
+### 5.5 Rôles du DPO et mise en œuvre technique
 
-- Le DPO **conseille et contrôle** le niveau de sécurité ; le RSSI et la
-  DSI **choisissent et déploient** les solutions. Coopération obligatoire,
-  rôles distincts : jamais d'avis DPO prescrivant un outil.
-- Formalise le dialogue : le DPO transmet les exigences et le niveau de
-  risque pour les personnes ; la DSI répond par des mesures ; le DPO évalue
-  la couverture du risque, pas la qualité technique intrinsèque.
-- Mise en œuvre technique, architecture, PSSI → skill `dsi-fpt`
-  (`SKILL.md` §5.4). Dans une AIPD, `dsi-fpt` **fournit les mesures
+- **Répartition des rôles entre DPO, RSSI et mise en œuvre technique** — RGPD, art. 39 et art. 38.6 ; garde-fou `SKILL.md` §5.2.a ; mise en œuvre technique → **BASCULE vers `dsi-fpt`** (disponibilité à indiquer ; si absent : limite signalée, fond non traité).
+  > Sortie sans texte reçu : « Point à vérifier — répartition des rôles entre DPO, RSSI et mise en œuvre technique — RGPD, art. 39 et art. 38.6 ».
+- **Dialogue entre le DPO et la mise en œuvre technique** — RGPD, art. 39 et art. 38.6 ; → **BASCULE vers `dsi-fpt`** (disponibilité à indiquer ; si absent : limite signalée, fond non traité).
+  > Sortie sans texte reçu : « Point à vérifier — répartition des rôles entre DPO, RSSI et mise en œuvre technique — RGPD, art. 39 et art. 38.6 ».
+- Mise en œuvre technique, architecture, PSSI → **BASCULE vers `dsi-fpt`**
+  (disponibilité à indiquer ; si absent : limite signalée, fond non traité),
+  annoncée avant tout volet technique, jamais regroupée en fin de réponse
+  (`SKILL.md` §5.4). Dès la **première mention** du volet, réponse courte
+  comprise, la phrase nomme le skill et dit sa disponibilité. Ce renvoi
+  complet se fait **une seule fois** ; une phrase qui reprend ensuite le nom
+  du skill redit sa disponibilité, et aucune ne rappelle le renvoi sans lui
+  (« volet confié plus haut »). Si la question
+  comporte un volet technique, ce renvoi est **obligatoire**, réponse courte
+  comprise. Après ce renvoi, le DPO garde le volet données : une **question de
+  fait** ou un **résultat attendu** pour les personnes, dit en son nom (« un
+  agent ne doit pas voir, par l'outil, un document qu'il ne peut pas ouvrir
+  lui-même »). Il ne choisit ni cloisonnement, ni découpage des documents, ni
+  réglage, même sans nommer d'outil et même marqué `[À ÉTABLIR]`. Dans une
+  AIPD, `dsi-fpt` **fournit les mesures
   techniques** ; le DPO **conduit** l'AIPD et évalue la couverture du risque.
   Si `dsi-fpt` n'est pas installé : signaler la limite, ne pas prescrire de
   solution technique.
 
 ### 5.6 Sécurité dès la conception et par défaut
 
-- Intègre les exigences de protection **dès la conception** du projet et
-  **par défaut** (art. 25 RGPD — à confirmer en version consolidée) :
-  minimisation native, paramétrages les plus protecteurs par défaut,
-  sécurité pensée avant le choix de l'outil.
+- **Protection dès la conception et par défaut** — RGPD, art. 25 — à confirmer en version consolidée.
+  > Sortie sans texte reçu : « Point à vérifier — contenu de l'exigence de protection dès la conception et par défaut — RGPD, art. 25 — à confirmer en version consolidée ».
 - Fais intervenir le DPO **en amont** des projets (cahier des charges, DCE
   → `sous-traitance-transferts.md` §5.3), pas à la mise en service.
 - Projet à risque élevé probable → vérifier l'obligation d'AIPD → `aipd.md`.
@@ -139,15 +150,14 @@ version à préciser), pas comme une liste réglementaire figée :
 - **Cycle de vie** : revue périodique des habilitations, tests de
   restauration des sauvegardes, campagnes de sensibilisation — planifier et
   tracer ces échéances (la preuve compte autant que la mesure).
-- **Incident de sécurité** : atteinte possible à des données personnelles
-  → basculer immédiatement vers `violations.md` (délais propres, dont les
-  72 h de notification — vérifiés dans cette branche).
+- **Incident de sécurité** : atteinte possible à des données personnelles → basculer immédiatement vers `violations.md` (délai de notification — RGPD, art. 33.1 ; calcul et point de départ traités dans `violations.md`).
+  > Sortie sans texte reçu : « Point à vérifier — délai de notification d'une violation et son plafond — RGPD, art. 33.1 ».
 - Aucune valeur chiffrée (mot de passe, journaux) citée de mémoire.
 
 ## 7. Déclencheurs de vérification
 
 Socle-sources obligatoire (matrice §2.2 du `SKILL.md`) pour : contenu et
-portée des art. 25 et 32 RGPD ; version en vigueur du guide sécurité CNIL et
+portée des art. 25 et 32 RGPD (à confirmer en version consolidée) ; version en vigueur du guide sécurité CNIL et
 de toute recommandation chiffrée (mots de passe, journalisation) ;
 applicabilité du RGS à un téléservice ; exigences propres au régime
 Police-Justice ; obligation d'AIPD (→ `aipd.md`) ; toute sanction CNIL
@@ -155,31 +165,41 @@ invoquée comme précédent (→ `relations-cnil.md`).
 
 ## 8. Pièges & confusions fréquentes
 
-- Confondre **conformité RGPD et sécurité informatique** : la sécurité est
-  nécessaire mais pas suffisante — un SI sûr peut porter un traitement illicite.
-- **DPO transformé en RSSI de fait** : rédiger la PSSI ou choisir les
-  outils place le DPO en conflit d'intérêts (art. 38.6 RGPD — à confirmer).
-- **Mot de passe partagé « pour aller vite »** en mairie (compte commun
-  d'accueil, session ouverte) : rend toute traçabilité impossible.
-- Accès de la hiérarchie « **parce que chef** » sans besoin d'en connaître :
-  le grade n'est pas une habilitation.
-- **Oublier le papier** : armoires ouvertes, parapheurs en circulation,
-  dossiers sociaux en libre accès.
-- Présenter les mesures socles CNIL comme des **obligations réglementaires
-  figées** : doctrine datée, à distinguer de l'exigence de proportionnalité.
-- Croire la sécurité réglée parce qu'un prestataire est « certifié » : la
-  conformité du responsable reste entière (→ `sous-traitance-transferts.md`).
+- **Rapport entre conformité RGPD et sécurité informatique** — RGPD, art. 32.
+  > Sortie sans texte reçu : « Point à vérifier — rapport entre conformité RGPD et sécurité informatique — RGPD, art. 32 ».
+- **Rôle du DPO face au choix des outils et à la PSSI** — RGPD, art. 38.6.
+  > Sortie sans texte reçu : « Point à vérifier — conflit d'intérêts du DPO qui choisit les outils ou rédige la PSSI — RGPD, art. 38.6 ».
+- **Comptes partagés en mairie (compte commun d'accueil, session ouverte)** — RGPD, art. 32.1 ; guide sécurité CNIL, version à dater.
+  > Sortie sans texte reçu : « Point à vérifier — comptes partagés et traçabilité — RGPD, art. 32.1 ; guide sécurité CNIL, version à dater ».
+- **Accès de la hiérarchie et besoin d'en connaître** — RGPD, art. 32.1 ; guide sécurité CNIL, version à dater.
+  > Sortie sans texte reçu : « Point à vérifier — accès de la hiérarchie sans besoin d'en connaître — RGPD, art. 32.1 ; guide sécurité CNIL, version à dater ».
+- **Fichiers papier en mairie** — RGPD, champ d'application matériel.
+  > Sortie sans texte reçu : « Point à vérifier — application du RGPD aux fichiers papier structurés — RGPD, champ d'application matériel — article à lire en session ».
+- **Valeur normative des mesures socles CNIL** — guide sécurité CNIL, version à dater ; RGPD, art. 32.1.
+  > Sortie sans texte reçu : « Point à vérifier — valeur normative des mesures socles de la CNIL — guide sécurité CNIL, version à dater ; RGPD, art. 32.1 ».
+- **Certification d'un prestataire** — RGPD, art. 28 et art. 32 ; pointeur → `sous-traitance-transferts.md`.
+  > Sortie sans texte reçu : « Point à vérifier — effet de la certification d'un prestataire sur la responsabilité du responsable de traitement — RGPD, art. 28 et art. 32 ».
 
 ## 9. Données / références à vérifier
 
-- Art. 25 et 32 RGPD — « à confirmer en version consolidée ».
+- Art. 25 et 32 RGPD — « à confirmer en version consolidée ». L'art. 32.1
+  a été lu sur cnil.fr le 2026-12-10 : provenance de la review, non
+  vérification de session — à relire avant usage. L'art. 25 n'a pas été
+  lu.
 - Dispositions correspondantes de la **loi 78-17** (dont Police-Justice,
-  journalisation) — jamais de mémoire, vérification en session obligatoire.
+  journalisation : art. 99 et 101, §4) — relevées le 2026-12-10, à relire
+  en session ; aucune autre de mémoire, vérification en session
+  obligatoire.
 - **Guide sécurité CNIL** — version à dater à chaque citation.
 - **Recommandations CNIL chiffrées** (mots de passe, journaux) — valeur et
   version à vérifier.
 - **RGS** et textes d'application aux téléservices — champ et vigueur à vérifier.
 - **Référentiels ANSSI** mobilisés — version à dater, valeur non normative.
+  [ANSSI-PA-119](https://messervices.cyber.gouv.fr/documents-guides/Guide_Securisation_des_systemes_d_IA_generative_augmentee_par_recuperation.pdf)
+  (IA générative reliée à un corpus) : version 1.0 du 2026-10-13, lue le
+  2026-12-22 — à relire avant usage. Le lien sert à retrouver le guide, il ne
+  prouve pas sa lecture ; lien rompu : chercher l'identifiant sur le site de
+  l'ANSSI.
 - Toute **sanction CNIL** citée en illustration — à rechercher en session.
 
 ## 10. Livrables
@@ -195,29 +215,23 @@ invoquée comme précédent (→ `relations-cnil.md`).
 
 ## 11. Double échelle [risque / confiance]
 
-- **Risque critique** : données sensibles ou personnes vulnérables sans
-  mesure socle (accès non tracés aux dossiers sociaux, poste nomade non
-  chiffré) → citation obligatoire, abstention si doute.
-- **Risque élevé** : téléservice sans authentification robuste, comptes
-  partagés sur un SI métier, absence de sauvegarde testée.
-- **Risque moyen** : écart ponctuel sur un traitement peu sensible, revue
-  d'habilitations en retard.
+- **Niveau de risque critique** — questions à poser : données sensibles ou personnes vulnérables sans mesure socle ? Niveau et conduite à fixer d'après le texte lu en session.
+- **Niveau de risque élevé** — questions à poser : téléservice, comptes partagés sur un SI métier, sauvegarde testée ? Niveau à fixer d'après le texte lu en session.
+- **Niveau de risque moyen** — questions à poser : écart ponctuel, traitement peu sensible, revue d'habilitations ?
 - **Confiance** : « stable » sur la proportionnalité ; « à vérifier » sur
   toute valeur chiffrée ou version de référentiel ; « jurisprudentiel » sur
   l'appréciation du « niveau adapté » en sanction.
 
 ## 12. Checklist de branche
 
-1. Risque évalué pour les **personnes**, pas seulement pour le SI ?
+1. Base d'évaluation du risque (texte lu en session) ?
 2. STOP RÉGIME appliqué si finalité pénale possible (`SKILL.md` §5.2.b) ?
 3. Responsable de traitement et opérateur technique identifiés ?
-4. Mesures socles présentées comme **doctrine datée**, version du guide CNIL
-   précisée ou marquée « à vérifier » ?
+4. Statut des mesures socles et version du guide CNIL (datée ou « à vérifier ») ?
 5. Aucune valeur chiffrée citée de mémoire ?
 6. Habilitations : besoin d'en connaître, revue, départs traités ?
 7. Le **papier** a-t-il été couvert ?
-8. Frontière DPO / DSI respectée : exigences formulées, aucune solution
-   technique prescrite (§5.4 du `SKILL.md`) ?
+8. Frontière avec la mise en œuvre technique : **BASCULE vers `dsi-fpt`** (disponibilité à indiquer ; si absent : limite signalée, fond non traité) (§5.4 du `SKILL.md`) ?
 9. Violation possible → `violations.md` ? AIPD requise → `aipd.md` ?
-10. Avis conclu par une **recommandation** au responsable de traitement
-    (garde-fou §5.2.a) ?
+10. Forme de la conclusion de l'avis (garde-fou §5.2.a) ?
+    > (garde-fou §5.2.a) ?

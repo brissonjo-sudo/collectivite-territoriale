@@ -21,6 +21,14 @@
    régime RGPD / régime Police-Justice, responsable de traitement /
    sous-traitant, obligation / bonne pratique, avis DPO / décision du
    responsable de traitement.
+   **Rédaction d'une règle normative** (dans toutes les sections, pièges,
+   échelles et checklists compris) : une ligne de **thème** neutre (objet +
+   source, jamais la réponse), puis la formule
+   `> Sortie sans texte reçu : « Point à vérifier — objet — source ».`, sans
+   nom de skill. Le contenu de la règle va dans `docs/interne/<carte>` (hors de la copie déployée)
+   sous le marqueur « Carte interne — ne pas restituer sans texte reçu ». Un
+   renvoi à un skill voisin ou à un service porte, au même endroit, la
+   **BASCULE** et la **disponibilité** du skill.
 6. **Procédures et délais** (si la branche en comporte) — étapes, acteurs,
    échéances, points de contrôle. Annoncer les hypothèses ; demander les
    données manquantes ; signaler les délais à vérifier.

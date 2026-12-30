@@ -24,6 +24,8 @@ PREFIX = (
     "Chaque entrée SKILL.md sélectionnée doit être lue jusqu'à sa fin, marquée par le premier segment de moins de 85 lignes. "
     "Une restitution perçue comme tronquée ne permet ni de relire ni d'interrompre la série : "
     "poursuis avec le segment suivant (M + 85), puis signale la limite dans la réponse. "
+    "Avec l'outil exec, lis un seul segment de SKILL.md par appel exec, sans aucun autre outil dans cet appel, "
+    "affiche toute la sortie de la commande et attends la fin de l'appel avant le suivant. "
     "Aucune autre commande ni accès aux profils. Utilise le MCP juridique installé, sans web. "
 )
 

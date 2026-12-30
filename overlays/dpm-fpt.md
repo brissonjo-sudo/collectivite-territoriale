@@ -181,6 +181,7 @@ Cet inventaire atteste la présence des fichiers, pas la vigueur de leur contenu
 - `objets/manifestation.md`
 - `objets/occupation-domaine-public.md`
 - `objets/police-chiens.md`
+- `objets/protoxyde-azote.md`
 - `objets/videoprotection.md`
 - `references/_gabarit-branche.md`
 - `references/analyse-situation.md`

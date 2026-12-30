@@ -250,6 +250,30 @@ class HumanBundleTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             human.load_bundle(self.historical_root, bundle, self.baseline)
 
+    def test_version_anterieure_sous_gpt_62_refusee_a_la_resolution(self) -> None:
+        for role in ('reponse', 'relecture'):
+            bundle = self.copied()
+            relative = f'campagne/plugin-prime-depart-retraite/{role}/session.json'
+            value = self.original(bundle, relative)
+            self.assertEqual(value['model_requested'], 'gpt-6.1-sol')
+            value.pop('payload_sha256')
+            value['model_requested'] = 'gpt-6.2-sol'
+            self.replace_piece(bundle, relative, common.seal(value))
+            with self.subTest(role=role), self.assertRaisesRegex(ValueError, 'Modèle de mesure différent'):
+                human.load_bundle(self.historical_root, bundle, self.baseline)
+            shutil.rmtree(bundle)
+
+    def test_155_sous_gpt_61_refusee_a_la_resolution(self) -> None:
+        # Contrefactuel en mémoire : seule la version lue change ; le contrôle de cycle est neutralisé
+        # pour atteindre celui du modèle. Aucune pièce 1.5.5 n'existe.
+        manifest = self.historical_root / '.codex-plugin/plugin.json'
+        raw = json.dumps({**json.loads(manifest.read_bytes()), 'version': '1.5.5'}).encode()
+        original = Path.read_bytes
+        with patch.object(Path, 'read_bytes', lambda p: raw if p == manifest else original(p)), \
+                patch.object(human, 'require_cycle_version'), \
+                self.assertRaisesRegex(ValueError, 'Modèle de mesure différent'):
+            human.load_bundle(self.historical_root, BUNDLE, self.baseline)
+
     def test_original_decompresse_empreinte_divergente_refusee(self) -> None:
         index = json.loads((BUNDLE / 'liaisons-humaines.json').read_bytes())
         stored = 'avis-humain-jo-20261018.json.gz'
@@ -263,6 +287,43 @@ class HumanBundleTests(unittest.TestCase):
         binding = {'evidence_path': stored, **index['files'][stored], 'original_octets': 1}
         with self.assertRaisesRegex(ValueError, 'décompressée altérée'):
             human.original_bytes(BUNDLE, binding)
+
+
+class AssemblyModelTests(unittest.TestCase):
+    """ADR 0047 : le modèle admis à l'assemblage suit la version ; fixtures en mémoire, aucune mesure."""
+
+    def refusal(self, version: str, model: str) -> str:
+        temporary = tempfile.TemporaryDirectory(prefix='assemblage-modele-synthetique-')
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        cases = {c['id']: c for c in json.loads((ROOT / 'tests/cas-plugin.json').read_bytes())}
+        for name, value in [('.codex-plugin/plugin.json', {'version': version}),
+                            ('tests/cas-plugin.json', list(cases.values())),
+                            ('summary.json', {'runs': [{'case_id': n, 'evidence_path': n, 'evidence_sha256': ''}
+                                                       for n in cases]})]:
+            (root / name).parent.mkdir(exist_ok=True)
+            (root / name).write_text(json.dumps(value), encoding='utf-8')
+        first = next(iter(cases.values()))
+        proof = {'events': [], 'events_sha256': common.digest(common.canonical([])), 'model_requested': model,
+                 'case_sha256': common.digest(json.dumps(first, sort_keys=True, ensure_ascii=False).encode()),
+                 'origin': {'prompt_sha256': common.digest(b'consigne')}, 'runner_sha256': '0' * 64}
+        (root / 'scripts').mkdir()
+        (root / 'scripts/run_codex_campaign.py').write_bytes(b'lanceur factice')
+        with patch.object(assembly, 'checked', side_effect=[{}, proof]), \
+                patch.object(assembly, 'bound', return_value=root / 'piece'), \
+                patch.object(assembly, 'measurement_cases', return_value=cases), \
+                patch.object(assembly.campaign, 'prompt', return_value='consigne'), \
+                self.assertRaises(ValueError) as caught:
+            assembly.campaign_inputs(root, SOURCE, root, {})
+        return str(caught.exception)
+
+    def test_modele_exact_de_la_version_seul_admis(self) -> None:
+        for version, good, bad in (('1.5.5', 'gpt-6.2-sol', 'gpt-6.1-sol'),
+                                   ('1.5.4', 'gpt-6.1-sol', 'gpt-6.2-sol')):
+            with self.subTest(version=version):
+                self.assertEqual(self.refusal(version, bad), 'Modèle ou entrée de campagne divergent')
+                # Témoin : le bon modèle franchit ce contrôle et s'arrête au suivant.
+                self.assertEqual(self.refusal(version, good), 'Lanceur de mesure divergent')
 
 
 class MechanicalAttestationTests(unittest.TestCase):

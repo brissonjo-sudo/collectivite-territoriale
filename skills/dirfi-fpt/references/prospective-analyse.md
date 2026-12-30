@@ -247,6 +247,14 @@ explicitement plutôt que de supposer un périmètre par défaut.
   périmètre par intégration ou sortie d'un budget annexe), signaler tout
   changement de nomenclature ou de règle comptable affectant la
   comparabilité d'une année sur l'autre.
+- **Périodes égales** : comparer des périodes de même durée — à date égale,
+  ou après proratisation explicite d'un exercice incomplet, hypothèse
+  annoncée.
+- **Régularisations et recouvrements exceptionnels** : isoler les produits
+  relatifs à des exercices antérieurs et les recouvrements ponctuels avant de
+  conclure à une tendance ; ne pas calibrer une prévision sur une année
+  exceptionnelle (sincérité, `budget-cycle.md` §5.8). Cas des atténuations de
+  charges de personnel : `execution-recette.md` §5.10.
 - **Comparaison à la strate** : rapprocher les ratios de la collectivité de
   ceux d'un groupe de comparaison pertinent (collectivités de même
   catégorie et de taille comparable), en vérifiant à chaque fois la
